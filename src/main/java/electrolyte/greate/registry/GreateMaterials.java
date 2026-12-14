@@ -59,9 +59,8 @@ public class GreateMaterials {
 				.buildAndRegister()
 				.setFormula(ChromaticCompound.getChemicalFormula() + Sp.symbol());
 
-		// [PACK PATCH] 转速上限改为 ×4 阶梯（16→262144，对齐整合包 8 时代转速带），原版为线性 +25（25→256）。
-		// 时代映射: 安山岩=e0 / 青铜=e1(新增档) / 钢=e2 / 铝=e3 / 不锈钢=e4 / 钛=e5 / 钨钢·铑钯=e6 / 纳夸达·𫟼·中子素=e7。
-		// 建议上游：将此表外置为配置文件。
+		// [PACK PATCH] 8 档 = 8 时代，转速上限 ×4（16→262144）。tier 编号必须对齐 GreateValues.TM 下标。
+		// 时代映射: 安山岩=e0 / 青铜=e1 / 钢=e2 / 铝=e3 / 不锈钢=e4 / 钛=e5 / 钨钢=e6 / 中子素=e7。
 		AndesiteAlloy.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(0, 16));
 		Bronze.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(1, 64));
 		Steel.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(2, 256));
@@ -69,10 +68,7 @@ public class GreateMaterials {
 		StainlessSteel.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(4, 4096));
 		Titanium.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(5, 16384));
 		TungstenSteel.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(6, 65536));
-		RhodiumPlatedPalladium.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(7, 65536));
-		NaquadahAlloy.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(8, 262144));
-		Darmstadtium.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(9, 262144));
-		Neutronium.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(10, 262144));
+		Neutronium.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(7, 262144));
 
 		AndesiteAlloy.setProperty(GreatePropertyKeys.CHAIN_CONVEYOR, new ChainConveyorProperty(2, 8));
 		Steel.setProperty(GreatePropertyKeys.CHAIN_CONVEYOR, new ChainConveyorProperty(3, 16));

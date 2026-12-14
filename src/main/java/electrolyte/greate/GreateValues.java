@@ -45,10 +45,7 @@ public class GreateValues {
             GOLD + "HS",
             DARK_PURPLE + "ES",
             BLUE + "IS",
-            LIGHT_PURPLE + "LuS",
             RED + "ZPMS",
-            DARK_AQUA + "US",
-            DARK_RED + "UHS",
     };
 
     /**
@@ -118,9 +115,6 @@ public class GreateValues {
             StainlessSteel,
             Titanium,
             TungstenSteel,
-            RhodiumPlatedPalladium,
-            NaquadahAlloy,
-            Darmstadtium,
             Neutronium,
     };
 
