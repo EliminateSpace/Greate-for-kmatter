@@ -39,6 +39,7 @@ public class GreateValues {
      */
     public static final String[] SNF = new String[]{
             DARK_GRAY + "ULS",
+            GRAY + "LLS",
             GRAY + "LS",
             AQUA + "MS",
             GOLD + "HS",
@@ -111,6 +112,7 @@ public class GreateValues {
      */
     public static Material[] TM = new Material[]{
             AndesiteAlloy,
+            Bronze,
             Steel,
             Aluminium,
             StainlessSteel,

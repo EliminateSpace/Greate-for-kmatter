@@ -111,6 +111,7 @@ repositories {
         }
     }
     maven { url = 'https://maven.parchmentmc.org' }
+    maven { url = 'https://maven.minecraftforge.net' } // [PACK PATCH] maven.neoforged.net 不可达时的后备源
     maven { url = 'https://maven.neoforged.net/releases' }
     maven { url = 'https://maven.quiltmc.org/repository/release/' }
 
