@@ -69,6 +69,11 @@ public class GreateMaterials {
 		Titanium.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(5, 16384));
 		TungstenSteel.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(6, 65536));
 		Neutronium.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(7, 262144));
+		// [PACK PATCH] 非传动阶梯材料补 KINETIC：CogwheelProperty.verifyProperty 会 ensureSet(KINETIC)，
+		// 自定义属性无默认工厂时会塞 null 引发 NPE。这仨不进 TM，数值仅防崩。
+		RhodiumPlatedPalladium.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(7, 262144));
+		NaquadahAlloy.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(7, 262144));
+		Darmstadtium.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(7, 262144));
 
 		AndesiteAlloy.setProperty(GreatePropertyKeys.CHAIN_CONVEYOR, new ChainConveyorProperty(2, 8));
 		Steel.setProperty(GreatePropertyKeys.CHAIN_CONVEYOR, new ChainConveyorProperty(3, 16));
