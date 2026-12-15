@@ -39,7 +39,6 @@
     "MixinStockTickerBlockEntity",
     "MixinTorquePropagatorAccessor",
     "MixinWoodMachineRecipesAccessor",
-    "belt.MixinAllArmInteractionPointTypes$BeltType",
     "belt.MixinAssemblyOperatorBlockItem",
     "belt.MixinBeltBlock",
     "belt.MixinBeltBlockEntity",
@@ -53,7 +52,6 @@
     "belt.MixinBlockHelper",
     "belt.MixinBlockMovementChecksImpl",
     "belt.MixinDeployerMovementBehaviour",
-    "belt.MixinLaunchedItem$ForBelt",
     "belt.MixinSchematicannonBlockEntity"
   ],
   "client": [
