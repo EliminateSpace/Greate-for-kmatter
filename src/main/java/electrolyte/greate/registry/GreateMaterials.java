@@ -87,8 +87,8 @@ public class GreateMaterials {
 		Neutronium.setProperty(GreatePropertyKeys.CHAIN_CONVEYOR, new ChainConveyorProperty(11, 256));
 
 		AndesiteAlloy.setProperty(GreatePropertyKeys.COGWHEEL, new CogwheelProperty(Wood));
-		Bronze.setProperty(GreatePropertyKeys.COGWHEEL, new CogwheelProperty(AndesiteAlloy));
-		Steel.setProperty(GreatePropertyKeys.COGWHEEL, new CogwheelProperty(Bronze));
+		Brass.setProperty(GreatePropertyKeys.COGWHEEL, new CogwheelProperty(AndesiteAlloy));
+		Steel.setProperty(GreatePropertyKeys.COGWHEEL, new CogwheelProperty(Brass));
 		Aluminium.setProperty(GreatePropertyKeys.COGWHEEL, new CogwheelProperty(Steel));
 		StainlessSteel.setProperty(GreatePropertyKeys.COGWHEEL, new CogwheelProperty(Aluminium));
 		Titanium.setProperty(GreatePropertyKeys.COGWHEEL, new CogwheelProperty(StainlessSteel));

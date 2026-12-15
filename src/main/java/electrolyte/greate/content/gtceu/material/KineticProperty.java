@@ -11,6 +11,15 @@ public class KineticProperty implements IMaterialProperty {
     private int tier;
     private float maxSpeed;
 
+    /**
+     * 无参构造：PropertyKey.constructDefault() 走 Class.newInstance()，
+     * 缺它就会返回 null，进而 ensureSet 往 propertyMap 里塞 null → verify() NPE。
+     * 默认值取最低档，防崩而非用于正常流程。
+     */
+    public KineticProperty() {
+        this(0, 16);
+    }
+
     public KineticProperty(int tier, int maxSpeed) {
         this.tier = tier;
         this.maxSpeed = maxSpeed;
