@@ -59,20 +59,20 @@ public class GreateMaterials {
 				.buildAndRegister()
 				.setFormula(ChromaticCompound.getChemicalFormula() + Sp.symbol());
 
-		// [PACK PATCH] 8 档 = 8 时代，转速上限 ×4（16→262144）。tier 编号必须对齐 GreateValues.TM 下标。
-		// 时代映射: 安山岩=e0 / 青铜=e1 / 钢=e2 / 铝=e3 / 不锈钢=e4 / 钛=e5 / 钨钢=e6 / 中子素=e7。
+		// [PACK PATCH] 传动阶梯 10 档（tier=TM 下标），转速 ×4 阶梯（16→262144）。
+		// 8 时代映射 10 档: e0安山岩16 / e1青铜64 / e2钢256 / e3铝1024 / e4不锈钢4096 / e5钛16384 /
+		// e6钨钢·铑钯65536 / e7纳夸达·中子素262144。𫟼退出阶梯（纯零件超市）。
 		AndesiteAlloy.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(0, 16));
-		Bronze.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(1, 64));
+		Brass.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(1, 64));
 		Steel.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(2, 256));
 		Aluminium.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(3, 1024));
 		StainlessSteel.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(4, 4096));
 		Titanium.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(5, 16384));
 		TungstenSteel.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(6, 65536));
-		Neutronium.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(7, 262144));
-		// [PACK PATCH] 非传动阶梯材料补 KINETIC：CogwheelProperty.verifyProperty 会 ensureSet(KINETIC)，
-		// 自定义属性无默认工厂时会塞 null 引发 NPE。这仨不进 TM，数值仅防崩。
-		RhodiumPlatedPalladium.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(7, 262144));
-		NaquadahAlloy.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(7, 262144));
+		RhodiumPlatedPalladium.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(7, 65536));
+		NaquadahAlloy.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(8, 262144));
+		Neutronium.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(9, 262144));
+		// [PACK PATCH] 非阶梯材料补 KINETIC（防 ensureSet null NPE，数值仅防崩）
 		Darmstadtium.setProperty(GreatePropertyKeys.KINETIC, new KineticProperty(7, 262144));
 
 		AndesiteAlloy.setProperty(GreatePropertyKeys.CHAIN_CONVEYOR, new ChainConveyorProperty(2, 8));
@@ -120,6 +120,7 @@ public class GreateMaterials {
 		alloy.setIgnored(WroughtIron, () -> AllItems.ANDESITE_ALLOY);
 		block.setIgnored(AndesiteAlloy, () -> AllBlocks.ANDESITE_ALLOY_BLOCK);
 		ingot.setIgnored(AndesiteAlloy, () -> AllItems.ANDESITE_ALLOY);
+		ingot.setIgnored(Brass, () -> AllItems.BRASS_INGOT);  // [PACK PATCH] 黄铜=Create 自带（青铜退役）
 		gem.setIgnored(RoseQuartz, () -> AllItems.ROSE_QUARTZ);
 
 		if(Greate.CONFIG.useCreateItemsInRecipes) {

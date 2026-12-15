@@ -45,7 +45,9 @@ public class GreateValues {
             GOLD + "HS",
             DARK_PURPLE + "ES",
             BLUE + "IS",
+            LIGHT_PURPLE + "LuS",
             RED + "ZPMS",
+            DARK_AQUA + "US",
     };
 
     /**
@@ -109,12 +111,14 @@ public class GreateValues {
      */
     public static Material[] TM = new Material[]{
             AndesiteAlloy,
-            Bronze,
+            Brass,
             Steel,
             Aluminium,
             StainlessSteel,
             Titanium,
             TungstenSteel,
+            RhodiumPlatedPalladium,
+            NaquadahAlloy,
             Neutronium,
     };
 
