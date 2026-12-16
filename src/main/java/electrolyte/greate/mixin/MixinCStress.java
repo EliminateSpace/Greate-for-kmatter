@@ -19,18 +19,23 @@ import java.util.Map;
 public class MixinCStress {
 
     @Shadow(remap = false) @Final protected Map<ResourceLocation, ConfigValue<Double>> capacities;
-    @Unique private static final Map<ResourceLocation, Double> greate_NEW_DEFAULT_CAPACITIES = Map.ofEntries(
-            Map.entry(Create.asResource("hand_crank"), 0.25d),
-            Map.entry(Create.asResource("copper_valve_handle"), 0.25d),
-            Map.entry(Create.asResource("water_wheel"), 1d),
-            Map.entry(Create.asResource("large_water_wheel"), 8d),
-            Map.entry(Create.asResource("windmill_bearing"), 128d),
-            Map.entry(Create.asResource("steam_engine"), 256d),
-            Map.entry(Create.asResource("creative_motor"), 2097152d)
+
+    // [PACK PATCH] 手摇/水车不再覆盖默认容量：
+    // 原实现会重复 define 同一配置路径，导致 create-server.toml 里的值读不到
+    // （实测恒为 hand_crank=0.25 / water_wheel=1 / large_water_wheel=8）。
+    // 包内需要靠配置文件调容量（手摇 128 / 小水车 256 / 大水车 1024），
+    // 所以这三个键交还给 Create 自己的原始 ConfigValue。
+    // 注意：路径必须写死字符串，不能调 ResourceLocation.getPath()
+    //      （本 fork 用官方 mappings 编译，MC 方法名与运行时 SRG 不一致会 NoSuchMethodError）。
+    @Unique private static final Map<String, Double> greate_NEW_DEFAULT_CAPACITIES = Map.of(
+            "windmill_bearing", 128d,
+            "steam_engine", 256d,
+            "creative_motor", 2097152d
     );
 
     @Inject(method = "registerAll", at = @At("RETURN"), remap = false)
     private void greate_setDefaultCapacity(Builder builder, CallbackInfo ci) {
-        greate_NEW_DEFAULT_CAPACITIES.forEach((id, value) -> this.capacities.put(id, builder.define(id.getPath(), value)));
+        greate_NEW_DEFAULT_CAPACITIES.forEach((path, value) ->
+                this.capacities.put(Create.asResource(path), builder.define(path, value)));
     }
 }
