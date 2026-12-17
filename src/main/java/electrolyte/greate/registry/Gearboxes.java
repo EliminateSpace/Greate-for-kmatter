@@ -18,12 +18,19 @@ import electrolyte.greate.Greate;
 import electrolyte.greate.GreateRegistries;
 import electrolyte.greate.content.gtceu.material.GreatePropertyKeys;
 import electrolyte.greate.content.gtceu.material.KineticProperty;
+import electrolyte.greate.content.kinetics.gearbox.TieredAdvancedGearboxBlock;
+import electrolyte.greate.content.kinetics.gearbox.TieredElbowGearboxBlock;
 import electrolyte.greate.content.kinetics.gearbox.TieredGearboxBlock;
 import electrolyte.greate.content.kinetics.gearbox.TieredVerticalGearboxItem;
+import electrolyte.greate.content.kinetics.gearbox.TieredVerticalSpecialGearboxItem;
+import electrolyte.greate.foundation.client.models.SpecialGearboxModel;
 import electrolyte.greate.foundation.client.models.GearboxModel;
 import electrolyte.greate.infrastructure.config.GStress;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 import static electrolyte.greate.registry.GreateTagPrefixes.gearbox;
 import static electrolyte.greate.registry.GreateTagPrefixes.verticalGearbox;
@@ -35,10 +42,18 @@ public class Gearboxes {
     public static Table<TagPrefix, Material, BlockEntry<TieredGearboxBlock>> GEARBOXES;
     public static Table<TagPrefix, Material, ItemEntry<TieredVerticalGearboxItem>> VERTICAL_GEARBOXES;
 
+    public static final Map<Material, BlockEntry<TieredAdvancedGearboxBlock>> PARALLEL_GEARBOXES = new LinkedHashMap<>();
+    public static final Map<Material, BlockEntry<TieredAdvancedGearboxBlock>> SIX_WAY_GEARBOXES = new LinkedHashMap<>();
+    public static final Map<Material, BlockEntry<TieredAdvancedGearboxBlock>> INVERTED_GEARBOXES = new LinkedHashMap<>();
+    public static final Map<Material, BlockEntry<TieredElbowGearboxBlock>> ELBOW_GEARBOXES = new LinkedHashMap<>();
+    public static final Map<Material, ItemEntry<TieredVerticalSpecialGearboxItem>> VERTICAL_PARALLEL_GEARBOXES = new LinkedHashMap<>();
+    public static final Map<Material, ItemEntry<TieredVerticalSpecialGearboxItem>> VERTICAL_SIX_WAY_GEARBOXES = new LinkedHashMap<>();
+
     public static void register() {
         GreateRegistries.REGISTRATE.creativeModeTab(Greate.GREATE_TAB);
         generateGearboxes();
         generateVerticalGearboxes();
+        generateSpecialGearboxes();
     }
 
     public static void generateGearboxes() {
@@ -79,5 +94,68 @@ public class Gearboxes {
             VERTICAL_GEARBOXES_BUILDER.put(verticalGearbox, mat, gearboxEntry);
         }
         VERTICAL_GEARBOXES = VERTICAL_GEARBOXES_BUILDER.build();
+    }
+
+    private static void generateSpecialGearboxes() {
+        for (Material mat : GTCEuAPI.materialManager.getRegisteredMaterials()) {
+            if (!mat.hasProperty(GreatePropertyKeys.KINETIC)) continue;
+            if (!mat.hasProperty(GreatePropertyKeys.COGWHEEL)) continue;
+            int tier = mat.getProperty(GreatePropertyKeys.KINETIC).getTier();
+
+            BlockEntry<TieredAdvancedGearboxBlock> parallel = registerAdvancedGearbox(
+                    mat, tier, "parallel_gearbox", TieredAdvancedGearboxBlock.Type.PARALLEL, true);
+            PARALLEL_GEARBOXES.put(mat, parallel);
+
+            BlockEntry<TieredAdvancedGearboxBlock> sixWay = registerAdvancedGearbox(
+                    mat, tier, "six_way_gearbox", TieredAdvancedGearboxBlock.Type.SIX_WAY, true);
+            SIX_WAY_GEARBOXES.put(mat, sixWay);
+
+            BlockEntry<TieredAdvancedGearboxBlock> inverted = registerAdvancedGearbox(
+                    mat, tier, "inverted_gearbox", TieredAdvancedGearboxBlock.Type.INVERTED, false);
+            INVERTED_GEARBOXES.put(mat, inverted);
+
+            BlockEntry<TieredElbowGearboxBlock> elbow = GreateRegistries.REGISTRATE
+                    .block(mat.getName() + "_l_shaped_gearbox", p -> new TieredElbowGearboxBlock(p, mat))
+                    .blockstate(NonNullBiConsumer.noop())
+                    .initialProperties(SharedProperties::stone)
+                    .properties(p -> p.noOcclusion().mapColor(MapColor.PODZOL).pushReaction(PushReaction.PUSH_ONLY).noLootTable())
+                    .transform(GStress.setNoImpact())
+                    .onRegister(c -> c.setTier(tier))
+                    .onRegister(c -> SpecialGearboxModel.create(c, mat, "l_shaped_gearbox", false, false))
+                    .item()
+                    .model(NonNullBiConsumer.noop()).build()
+                    .register();
+            ELBOW_GEARBOXES.put(mat, elbow);
+        }
+    }
+
+    private static BlockEntry<TieredAdvancedGearboxBlock> registerAdvancedGearbox(
+            Material mat, int tier, String suffix, TieredAdvancedGearboxBlock.Type type, boolean vertical) {
+        BlockEntry<TieredAdvancedGearboxBlock> block = GreateRegistries.REGISTRATE
+                .block(mat.getName() + "_" + suffix, p -> new TieredAdvancedGearboxBlock(p, mat, type))
+                .blockstate(NonNullBiConsumer.noop())
+                .initialProperties(SharedProperties::stone)
+                .properties(p -> p.noOcclusion().mapColor(MapColor.PODZOL).pushReaction(PushReaction.PUSH_ONLY).noLootTable())
+                .transform(GStress.setNoImpact())
+                .onRegister(c -> c.setTier(tier))
+                .onRegister(c -> SpecialGearboxModel.create(c, mat, suffix, true, vertical))
+                .item()
+                .model(NonNullBiConsumer.noop()).build()
+                .register();
+
+        if (vertical) {
+            ItemEntry<TieredVerticalSpecialGearboxItem> item = GreateRegistries.REGISTRATE
+                    .item(mat.getName() + "_vertical_" + suffix,
+                            p -> new TieredVerticalSpecialGearboxItem(p, mat, block.get()))
+                    .model(NonNullBiConsumer.noop())
+                    .onRegister(i -> block.get().setVerticalItem(() -> i))
+                    .register();
+            if (type == TieredAdvancedGearboxBlock.Type.PARALLEL) {
+                VERTICAL_PARALLEL_GEARBOXES.put(mat, item);
+            } else if (type == TieredAdvancedGearboxBlock.Type.SIX_WAY) {
+                VERTICAL_SIX_WAY_GEARBOXES.put(mat, item);
+            }
+        }
+        return block;
     }
 }

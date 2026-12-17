@@ -100,6 +100,7 @@ public class GreateMaterials {
 
 		AndesiteAlloy.addFlags(GENERATE_WHISK, DISABLE_DECOMPOSITION);
 		WroughtIron.addFlags(GENERATE_ALLOY);
+		Brass.addFlags(GENERATE_WHISK);
 		Steel.addFlags(GENERATE_WHISK, GENERATE_ALLOY);
 		Aluminium.addFlags(GENERATE_ROTOR, GENERATE_WHISK, GENERATE_ALLOY);
 		StainlessSteel.addFlags(GENERATE_WHISK, GENERATE_ALLOY);

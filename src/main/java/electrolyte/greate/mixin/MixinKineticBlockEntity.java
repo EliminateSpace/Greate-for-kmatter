@@ -61,7 +61,7 @@ public abstract class MixinKineticBlockEntity extends SmartBlockEntity implement
         this.sendData();
     }
 
-    @Inject(method = "read", at = @At(value = "INVOKE", target = "Lnet/minecraft/nbt/CompoundTag;getCompound(Ljava/lang/String;)Lnet/minecraft/nbt/CompoundTag;", ordinal = 2), remap = false)
+    @Inject(method = "read", at = @At(value = "INVOKE", target = "Lnet/minecraft/nbt/CompoundTag;getCompound(Ljava/lang/String;)Lnet/minecraft/nbt/CompoundTag;", ordinal = 2, remap = true), remap = false)
     private void great_read(CompoundTag compound, boolean clientPacket, CallbackInfo ci) {
         CompoundTag networkTag = compound.getCompound("Network");
         this.greate_largeWaterWheelCount = networkTag.getInt("LargeWaterWheelCount");
@@ -73,7 +73,7 @@ public abstract class MixinKineticBlockEntity extends SmartBlockEntity implement
         }
     }
 
-    @Inject(method = "write", at = @At(value = "INVOKE", target = "Lnet/minecraft/nbt/CompoundTag;put(Ljava/lang/String;Lnet/minecraft/nbt/Tag;)Lnet/minecraft/nbt/Tag;", ordinal = 2), remap = false)
+    @Inject(method = "write", at = @At(value = "INVOKE", target = "Lnet/minecraft/nbt/CompoundTag;put(Ljava/lang/String;Lnet/minecraft/nbt/Tag;)Lnet/minecraft/nbt/Tag;", ordinal = 2, remap = true), remap = false)
     private void greate_write(CompoundTag compound, boolean clientPacket, CallbackInfo ci, @Local(name = "networkTag") CompoundTag networkTag) {
         networkTag.putInt("WaterWheelCount", this.greate_waterWheelCount);
         networkTag.putInt("LargeWaterWheelCount", this.greate_largeWaterWheelCount);

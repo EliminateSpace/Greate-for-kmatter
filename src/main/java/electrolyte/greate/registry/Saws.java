@@ -19,6 +19,7 @@ import static com.gregtechceu.gtceu.api.GTValues.*;
 import static com.gregtechceu.gtceu.common.data.GTMaterials.*;
 import static com.simibubi.create.api.behaviour.movement.MovementBehaviour.movementBehaviour;
 import static electrolyte.greate.registry.GreateMaterials.AndesiteAlloy;
+import static electrolyte.greate.GreateValues.TM;
 
 public class Saws {
 
@@ -39,15 +40,15 @@ public class Saws {
         GreateRegistries.REGISTRATE.creativeModeTab(Greate.GREATE_TAB);
 
         SAWS[ULV] = ANDESITE_SAW = saw(ULV, 1.0, AndesiteAlloy);
-        SAWS[LV] = STEEL_SAW = saw(LV, 2.0, Steel);
-        SAWS[MV] = ALUMINIUM_SAW = saw(MV, 3.0, Aluminium);
-        SAWS[HV] = STAINLESS_STEEL_SAW = saw(HV, 4.0, StainlessSteel);
-        SAWS[EV] = TITANIUM_SAW = saw(EV, 5.0, Titanium);
-        SAWS[IV] = TUNGSTENSTEEL_SAW = saw(IV, 6.0, TungstenSteel);
-        SAWS[LuV] = PALLADIUM_SAW = saw(LuV, 7.0, RhodiumPlatedPalladium);
-        SAWS[ZPM] = NAQUADAH_SAW = saw(ZPM, 8.0, NaquadahAlloy);
-        SAWS[UV] = DARMSTADTIUM_SAW = saw(UV, 9.0, Darmstadtium);
-        SAWS[UHV] = NEUTRONIUM_SAW = saw(UHV, 10.0, Neutronium);
+        SAWS[LV] = STEEL_SAW = saw(LV, 2.0, TM[LV]);
+        SAWS[MV] = ALUMINIUM_SAW = saw(MV, 3.0, TM[MV]);
+        SAWS[HV] = STAINLESS_STEEL_SAW = saw(HV, 4.0, TM[HV]);
+        SAWS[EV] = TITANIUM_SAW = saw(EV, 5.0, TM[EV]);
+        SAWS[IV] = TUNGSTENSTEEL_SAW = saw(IV, 6.0, TM[IV]);
+        SAWS[LuV] = PALLADIUM_SAW = saw(LuV, 7.0, TM[LuV]);
+        SAWS[ZPM] = NAQUADAH_SAW = saw(ZPM, 8.0, TM[ZPM]);
+        SAWS[UV] = DARMSTADTIUM_SAW = saw(UV, 9.0, TM[UV]);
+        SAWS[UHV] = NEUTRONIUM_SAW = saw(UHV, 10.0, TM[UHV]);
     }
 
     public static BlockEntry<TieredSawBlock> saw(int tier, double stressImpact, Material mat) {

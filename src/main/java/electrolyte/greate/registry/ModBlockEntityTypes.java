@@ -20,6 +20,7 @@ import electrolyte.greate.content.kinetics.crusher.TieredCrushingWheelController
 import electrolyte.greate.content.kinetics.fan.TieredEncasedFanBlockEntity;
 import electrolyte.greate.content.kinetics.fan.TieredEncasedFanBlockRenderer;
 import electrolyte.greate.content.kinetics.fan.TieredEncasedFanVisual;
+import electrolyte.greate.content.kinetics.gearbox.TieredAdvancedGearboxBlockEntity;
 import electrolyte.greate.content.kinetics.gearbox.TieredGearboxBlockEntity;
 import electrolyte.greate.content.kinetics.gearbox.TieredGearboxRenderer;
 import electrolyte.greate.content.kinetics.gearbox.TieredGearboxVisual;
@@ -84,6 +85,14 @@ public class ModBlockEntityTypes {
             .blockEntity("tiered_gearbox", TieredGearboxBlockEntity::new)
             .renderer(() -> TieredGearboxRenderer::new)
             .validBlocks(getBlocks(Gearboxes.GEARBOXES.values()))
+            .register();
+
+    public static final BlockEntityEntry<TieredAdvancedGearboxBlockEntity> TIERED_SPECIAL_GEARBOX = GreateRegistries.REGISTRATE
+            .blockEntity("tiered_special_gearbox", TieredAdvancedGearboxBlockEntity::new)
+            .validBlocks(getBlocks(Gearboxes.PARALLEL_GEARBOXES.values()))
+            .validBlocks(getBlocks(Gearboxes.SIX_WAY_GEARBOXES.values()))
+            .validBlocks(getBlocks(Gearboxes.ELBOW_GEARBOXES.values()))
+            .validBlocks(getBlocks(Gearboxes.INVERTED_GEARBOXES.values()))
             .register();
 
     public static final BlockEntityEntry<TieredPoweredShaftBlockEntity> TIERED_POWERED_SHAFT = GreateRegistries.REGISTRATE

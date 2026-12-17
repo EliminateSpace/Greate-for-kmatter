@@ -1,5 +1,6 @@
 package electrolyte.greate.mixin;
 
+import electrolyte.greate.foundation.client.models.SpecialGearboxModel;
 import electrolyte.greate.Greate;
 import electrolyte.greate.foundation.client.models.*;
 import net.minecraft.client.resources.model.ModelManager;
@@ -28,6 +29,7 @@ public class MixinModelManager {
         ChainConveyorModel.reinitModels();
         CogwheelModel.reinitModels();
         GearboxModel.reinitModels();
+        SpecialGearboxModel.reinitModels();
         Greate.LOGGER.info("Greate model loading took {}ms", System.currentTimeMillis() - startTime);
     }
 }
