@@ -111,11 +111,11 @@ public class GreateMaterials {
 		Darmstadtium.addFlags(GENERATE_WHISK, GENERATE_ALLOY);
 		Neutronium.addFlags(GENERATE_ROTOR, GENERATE_WHISK, GENERATE_ALLOY);
 
-		Rubber.setProperty(GreatePropertyKeys.BELT, new BeltProperty(List.of(AndesiteAlloy, Steel)));
-		SiliconeRubber.setProperty(GreatePropertyKeys.BELT, new BeltProperty(List.of(Aluminium, StainlessSteel)));
-		Polyethylene.setProperty(GreatePropertyKeys.BELT, new BeltProperty(List.of(Titanium, TungstenSteel)));
-		Polytetrafluoroethylene.setProperty(GreatePropertyKeys.BELT, new BeltProperty(List.of(RhodiumPlatedPalladium, NaquadahAlloy)));
-		Polybenzimidazole.setProperty(GreatePropertyKeys.BELT, new BeltProperty(List.of(Darmstadtium, Neutronium)));
+		// KMatter：8 级传动材料，两两对应四种传送带；移除聚苯并咪唑传送带。
+		Rubber.setProperty(GreatePropertyKeys.BELT, new BeltProperty(List.of(AndesiteAlloy, Brass)));
+		SiliconeRubber.setProperty(GreatePropertyKeys.BELT, new BeltProperty(List.of(Steel, Aluminium)));
+		Polyethylene.setProperty(GreatePropertyKeys.BELT, new BeltProperty(List.of(StainlessSteel, Titanium)));
+		Polytetrafluoroethylene.setProperty(GreatePropertyKeys.BELT, new BeltProperty(List.of(TungstenSteel, Neutronium)));
 
 		alloy.addSecondaryMaterial(new MaterialStack(Andesite, M));
 		alloy.setIgnored(WroughtIron, () -> AllItems.ANDESITE_ALLOY);
