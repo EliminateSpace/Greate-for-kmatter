@@ -109,11 +109,16 @@ public class KineticEnergyHatchBlockEntity extends KineticBlockEntity implements
     protected void write(net.minecraft.nbt.CompoundTag tag, boolean clientPacket) {
         super.write(tag, clientPacket);
         tag.putLong("KmEu", energyContainer.getEnergyStored());
+        tag.putLong("KmEuCap", energyContainer.getEnergyCapacity());
     }
 
     @Override
     protected void read(net.minecraft.nbt.CompoundTag tag, boolean clientPacket) {
         super.read(tag, clientPacket);
+        if (tag.contains("KmEuCap")) {
+            long capacity = tag.getLong("KmEuCap");
+            energyContainer.resetBasicInfo(capacity, tier.voltage(), tier.amperage(), 0L, 0L);
+        }
         if (tag.contains("KmEu")) {
             energyContainer.setEnergyStored(tag.getLong("KmEu"));
         }
