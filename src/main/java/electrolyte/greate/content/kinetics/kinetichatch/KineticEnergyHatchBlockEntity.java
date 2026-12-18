@@ -6,8 +6,10 @@ import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiController;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiPart;
+import com.gregtechceu.gtceu.api.machine.multiblock.WorkableMultiblockMachine;
 import com.gregtechceu.gtceu.api.machine.trait.NotifiableEnergyContainer;
 import com.gregtechceu.gtceu.api.machine.trait.RecipeHandlerList;
+import com.gregtechceu.gtceu.api.machine.trait.RecipeLogic;
 import com.gregtechceu.gtceu.client.model.machine.MachineRenderState;
 import net.minecraft.core.Direction;
 import com.lowdragmc.lowdraglib.syncdata.managed.MultiManagedStorage;
@@ -59,10 +61,22 @@ public class KineticEnergyHatchBlockEntity extends KineticBlockEntity implements
     public void tick() {
         super.tick();
         if (level == null || level.isClientSide) return;
+
+        long capacity = dynamicCapacity();
+        if (energyContainer.getEnergyCapacity() != capacity) {
+            energyContainer.resetBasicInfo(capacity, tier.voltage(), tier.amperage(), 0L, 0L);
+            if (energyContainer.getEnergyStored() > capacity) {
+                energyContainer.setEnergyStored(capacity);
+            }
+        }
+        if (capacity <= 0) {
+            energyContainer.setEnergyStored(0L);
+            return;
+        }
         if (getSpeed() == 0 || isOverStressed()) return;
 
         long euPerTick = Math.round(tier.euPerTickAt64Rpm() * Math.abs(getSpeed()) / 64.0);
-        euPerTick = Math.min(euPerTick, tier.voltage() * tier.amperage());
+        euPerTick = Math.min(euPerTick, capacity);
         if (euPerTick > 0) {
             energyContainer.addEnergy(euPerTick);
             // 护目镜/客户端需要看到真实储量，每秒同步一次即可
@@ -70,6 +84,25 @@ public class KineticEnergyHatchBlockEntity extends KineticBlockEntity implements
                 sendData();
             }
         }
+    }
+
+    /**
+     * 缓冲容量：
+     * - 没有控制器：0
+     * - 控制器空闲/搜索配方：用本等级的满输入（保证能搜到并启动配方）
+     * - 配方运行中：等于配方每 tick 消耗的 EU
+     */
+    private long dynamicCapacity() {
+        for (IMultiController controller : controllers) {
+            if (!(controller.self() instanceof WorkableMultiblockMachine workable)) continue;
+            RecipeLogic logic = workable.getRecipeLogic();
+            if (logic.getStatus() == RecipeLogic.Status.WORKING && logic.getLastRecipe() != null) {
+                long euPerTick = logic.getLastRecipe().getInputEUt().getTotalEU();
+                return Math.max(1L, euPerTick);
+            }
+            return tier.voltage() * tier.amperage();
+        }
+        return 0L;
     }
 
     @Override
