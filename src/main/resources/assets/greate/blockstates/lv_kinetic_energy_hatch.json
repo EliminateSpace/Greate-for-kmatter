@@ -1,0 +1,17 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "greate:block/lv_kinetic_energy_hatch",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "greate:block/lv_kinetic_energy_hatch"
+    },
+    "axis=z": {
+      "model": "greate:block/lv_kinetic_energy_hatch",
+      "x": 90,
+      "y": 180
+    }
+  }
+}

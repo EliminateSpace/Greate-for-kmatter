@@ -55,6 +55,7 @@ public final class GreateRegistries {
 		Saws.register();
 		Windows.register();
 		ModBlockEntityTypes.register();
+		KineticEnergyHatches.register();
 	}
 
 	@SubscribeEvent

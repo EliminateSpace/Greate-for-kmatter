@@ -4,11 +4,17 @@ import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.CoilWorkableElectricMultiblockMachine;
+import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
 import com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern;
 import com.gregtechceu.gtceu.api.pattern.Predicates;
 import com.gregtechceu.gtceu.api.recipe.OverclockingLogic;
 import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
+import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
+import com.lowdragmc.lowdraglib.utils.BlockInfo;
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.Create;
+import electrolyte.greate.content.kinetics.kinetichatch.KineticEnergyHatchBlockEntity;
+import electrolyte.greate.registry.KineticEnergyHatches;
 import net.minecraft.network.chat.Component;
 
 import static com.gregtechceu.gtceu.api.pattern.Predicates.*;
@@ -52,5 +58,26 @@ public class GreateMultiblockMachines {
             //TODO: fix model
             .workableCasingModel(GTCEu.id("block/casings/gcym/watertight_casing"),
                     GTCEu.id("block/multiblock/gcym/large_wiremill"))
+            .register();
+
+    /** 原型验证用：3×3×3 多方块，任意外壳位置可放动能能量仓/输入输出仓。 */
+    public static final MultiblockMachineDefinition KINETIC_TEST = REGISTRATE
+            .multiblock("kinetic_test", WorkableElectricMultiblockMachine::new)
+            .langValue("Kinetic Test Multiblock")
+            .recipeType(GTRecipeTypes.MACERATOR_RECIPES)
+            .appearanceBlock(AllBlocks.ANDESITE_CASING)
+            .pattern(d -> FactoryBlockPattern.start()
+                    .aisle("XXX", "XXX", "XXX")
+                    .aisle("XSX", "X#X", "XXX")
+                    .aisle("XXX", "XXX", "XXX")
+                    .where('S', controller(blocks(d.get())))
+                    .where('X', blocks(AllBlocks.ANDESITE_CASING.get())
+                            .or(autoAbilities(d.getRecipeTypes()))
+                            .or(custom(state -> state.getTileEntity() instanceof KineticEnergyHatchBlockEntity,
+                                    () -> new BlockInfo[]{BlockInfo.fromBlock(KineticEnergyHatches.LV.get())})))
+                    .where('#', Predicates.air())
+                    .build())
+            .workableCasingModel(Create.asResource("block/andesite_casing"),
+                    Create.asResource("block/andesite_casing"))
             .register();
 }

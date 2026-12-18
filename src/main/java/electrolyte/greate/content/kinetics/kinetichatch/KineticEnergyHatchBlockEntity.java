@@ -1,0 +1,167 @@
+package electrolyte.greate.content.kinetics.kinetichatch;
+
+import com.gregtechceu.gtceu.api.capability.recipe.IO;
+import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;
+import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiController;
+import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiPart;
+import com.gregtechceu.gtceu.api.machine.trait.NotifiableEnergyContainer;
+import com.gregtechceu.gtceu.api.machine.trait.RecipeHandlerList;
+import com.gregtechceu.gtceu.client.model.machine.MachineRenderState;
+import com.lowdragmc.lowdraglib.syncdata.managed.MultiManagedStorage;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.Comparator;
+import java.util.List;
+import java.util.SortedSet;
+import java.util.TreeSet;
+
+/**
+ * 单方块动能能量仓原型：
+ * - 继承 KineticBlockEntity，接入 Create 动力网络并消耗应力
+ * - 实现 IMachineBlockEntity，向 GT 暴露一个 MetaMachine 代理
+ * - 代理实现 IMultiPart，让 GT 多方块把它当成能量仓部件
+ */
+public class KineticEnergyHatchBlockEntity extends KineticBlockEntity implements IMachineBlockEntity {
+
+    private final KineticHatchTier tier;
+    private final KineticHatchMetaMachine metaMachine;
+    private final NotifiableEnergyContainer energyContainer;
+    private final SortedSet<IMultiController> controllers =
+            new TreeSet<>(Comparator.comparing(controller -> controller.self().getPos()));
+
+    private MachineRenderState renderState;
+
+    public KineticEnergyHatchBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
+        this.tier = ((KineticEnergyHatchBlock) state.getBlock()).getHatchTier();
+        this.metaMachine = new KineticHatchMetaMachine(this);
+        this.energyContainer = NotifiableEnergyContainer.receiverContainer(
+                metaMachine, tier.capacity(), tier.voltage(), tier.amperage());
+    }
+
+    public KineticHatchTier getHatchTier() {
+        return tier;
+    }
+
+    public NotifiableEnergyContainer getEnergyContainer() {
+        return energyContainer;
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (level == null || level.isClientSide) return;
+        if (getSpeed() == 0 || isOverStressed()) return;
+
+        long euPerTick = Math.round(tier.euPerTickAt64Rpm() * Math.abs(getSpeed()) / 64.0);
+        euPerTick = Math.min(euPerTick, tier.voltage() * tier.amperage());
+        if (euPerTick > 0) {
+            energyContainer.addEnergy(euPerTick);
+        }
+    }
+
+    @Override
+    public float calculateStressApplied() {
+        this.lastStressApplied = tier.stressImpact();
+        return tier.stressImpact();
+    }
+
+    // ---- IMachineBlockEntity ----
+
+    @Override
+    public MetaMachine getMetaMachine() {
+        return metaMachine;
+    }
+
+    @Override
+    public MachineRenderState getRenderState() {
+        return renderState;
+    }
+
+    @Override
+    public void setRenderState(MachineRenderState renderState) {
+        this.renderState = renderState;
+    }
+
+    @Override
+    public long getOffset() {
+        return 0;
+    }
+
+    @Override
+    public MultiManagedStorage getRootStorage() {
+        return null;
+    }
+
+    // ---- 供代理调用的多方块部件状态 ----
+
+    public boolean hasController(BlockPos controllerPos) {
+        return controllers.stream().anyMatch(controller -> controller.self().getPos().equals(controllerPos));
+    }
+
+    public boolean isFormed() {
+        return controllers.stream().anyMatch(IMultiController::isFormed);
+    }
+
+    public SortedSet<IMultiController> getControllers() {
+        return controllers;
+    }
+
+    public void addedToController(IMultiController controller) {
+        controllers.add(controller);
+    }
+
+    public void removedFromController(IMultiController controller) {
+        controllers.remove(controller);
+    }
+
+    /** 代理：让 GT 看到一个 MetaMachine + IMultiPart。 */
+    public static class KineticHatchMetaMachine extends MetaMachine implements IMultiPart {
+
+        private final KineticEnergyHatchBlockEntity hatch;
+
+        public KineticHatchMetaMachine(KineticEnergyHatchBlockEntity hatch) {
+            super(hatch);
+            this.hatch = hatch;
+        }
+
+        @Override
+        public boolean hasController(BlockPos controllerPos) {
+            return hatch.hasController(controllerPos);
+        }
+
+        @Override
+        public boolean isFormed() {
+            return hatch.isFormed();
+        }
+
+        @Override
+        public SortedSet<IMultiController> getControllers() {
+            return hatch.getControllers();
+        }
+
+        @Override
+        public void removedFromController(IMultiController controller) {
+            hatch.removedFromController(controller);
+        }
+
+        @Override
+        public void addedToController(IMultiController controller) {
+            hatch.addedToController(controller);
+        }
+
+        @Override
+        public List<RecipeHandlerList> getRecipeHandlers() {
+            return List.of(RecipeHandlerList.of(IO.IN, hatch.getEnergyContainer()));
+        }
+
+        @Override
+        public boolean replacePartModelWhenFormed() {
+            return false;
+        }
+    }
+}

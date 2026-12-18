@@ -1,0 +1,6 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "greate:block/lv_kinetic_energy_hatch"
+  }
+}

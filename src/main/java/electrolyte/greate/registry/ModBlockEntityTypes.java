@@ -22,6 +22,7 @@ import electrolyte.greate.content.kinetics.fan.TieredEncasedFanBlockRenderer;
 import electrolyte.greate.content.kinetics.fan.TieredEncasedFanVisual;
 import com.simibubi.create.content.kinetics.deployer.DeployerRenderer;
 import electrolyte.greate.content.kinetics.deployer.TieredDeployerBlockEntity;
+import electrolyte.greate.content.kinetics.kinetichatch.KineticEnergyHatchBlockEntity;
 import electrolyte.greate.content.kinetics.sequencer.TieredSequencedGearshiftBlockEntity;
 import electrolyte.greate.content.kinetics.gearbox.TieredAdvancedGearboxBlockEntity;
 import electrolyte.greate.content.kinetics.gearbox.TieredGearboxBlockEntity;
@@ -113,6 +114,11 @@ public class ModBlockEntityTypes {
             .blockEntity("tiered_powered_shaft", TieredPoweredShaftBlockEntity::new)
             .renderer(() -> KineticBlockEntityRenderer::new)
             .validBlocks(getBlocks(Shafts.POWERED_SHAFTS.values()))
+            .register();
+
+    public static final BlockEntityEntry<KineticEnergyHatchBlockEntity> KINETIC_ENERGY_HATCH = GreateRegistries.REGISTRATE
+            .blockEntity("kinetic_energy_hatch", KineticEnergyHatchBlockEntity::new)
+            .validBlocks(KineticEnergyHatches.LV)
             .register();
 
     public static final BlockEntityEntry<TieredMillstoneBlockEntity> TIERED_MILLSTONE = GreateRegistries.REGISTRATE
