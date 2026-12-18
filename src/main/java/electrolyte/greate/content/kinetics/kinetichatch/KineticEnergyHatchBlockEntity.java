@@ -88,21 +88,28 @@ public class KineticEnergyHatchBlockEntity extends KineticBlockEntity implements
 
     /**
      * 缓冲容量：
-     * - 没有控制器：0
-     * - 控制器空闲/搜索配方：用本等级的满输入（保证能搜到并启动配方）
-     * - 配方运行中：等于配方每 tick 消耗的 EU
+     * - 没有运行中的配方：0
+     * - 配方运行中/等待能量：等于配方每 tick 消耗的 EU
      */
     private long dynamicCapacity() {
+        RecipeLogic logic = activeRecipeLogic();
+        if (logic == null) {
+            return 0L;
+        }
+        return Math.max(1L, logic.getLastRecipe().getInputEUt().getTotalEU());
+    }
+
+    private RecipeLogic activeRecipeLogic() {
         for (IMultiController controller : controllers) {
             if (!(controller.self() instanceof WorkableMultiblockMachine workable)) continue;
             RecipeLogic logic = workable.getRecipeLogic();
-            if (logic.getStatus() == RecipeLogic.Status.WORKING && logic.getLastRecipe() != null) {
-                long euPerTick = logic.getLastRecipe().getInputEUt().getTotalEU();
-                return Math.max(1L, euPerTick);
+            if (logic.getLastRecipe() == null) continue;
+            if (logic.getStatus() == RecipeLogic.Status.WORKING
+                    || logic.getStatus() == RecipeLogic.Status.WAITING) {
+                return logic;
             }
-            return tier.voltage() * tier.amperage();
         }
-        return 0L;
+        return null;
     }
 
     @Override
@@ -126,8 +133,9 @@ public class KineticEnergyHatchBlockEntity extends KineticBlockEntity implements
 
     @Override
     public float calculateStressApplied() {
-        this.lastStressApplied = tier.stressImpact();
-        return tier.stressImpact();
+        float impact = activeRecipeLogic() != null ? tier.stressImpact() : 0.0f;
+        this.lastStressApplied = impact;
+        return impact;
     }
 
     @Override
