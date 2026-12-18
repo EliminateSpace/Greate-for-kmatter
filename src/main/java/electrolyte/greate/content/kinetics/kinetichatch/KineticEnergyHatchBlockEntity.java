@@ -1,5 +1,6 @@
 package electrolyte.greate.content.kinetics.kinetichatch;
 
+import com.gregtechceu.gtceu.api.capability.IEnergyContainer;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
@@ -8,9 +9,11 @@ import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiPart;
 import com.gregtechceu.gtceu.api.machine.trait.NotifiableEnergyContainer;
 import com.gregtechceu.gtceu.api.machine.trait.RecipeHandlerList;
 import com.gregtechceu.gtceu.client.model.machine.MachineRenderState;
+import net.minecraft.core.Direction;
 import com.lowdragmc.lowdraglib.syncdata.managed.MultiManagedStorage;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -71,6 +74,14 @@ public class KineticEnergyHatchBlockEntity extends KineticBlockEntity implements
         return tier.stressImpact();
     }
 
+    @Override
+    public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
+        boolean added = super.addToGoggleTooltip(tooltip, isPlayerSneaking);
+        tooltip.add(Component.literal("EU: " + energyContainer.getEnergyStored()
+                + " / " + energyContainer.getEnergyCapacity()));
+        return true;
+    }
+
     // ---- IMachineBlockEntity ----
 
     @Override
@@ -120,8 +131,8 @@ public class KineticEnergyHatchBlockEntity extends KineticBlockEntity implements
         controllers.remove(controller);
     }
 
-    /** 代理：让 GT 看到一个 MetaMachine + IMultiPart。 */
-    public static class KineticHatchMetaMachine extends MetaMachine implements IMultiPart {
+    /** 代理：让 GT 看到一个 MetaMachine + IMultiPart + IEnergyContainer。 */
+    public static class KineticHatchMetaMachine extends MetaMachine implements IMultiPart, IEnergyContainer {
 
         private final KineticEnergyHatchBlockEntity hatch;
 
@@ -163,6 +174,43 @@ public class KineticEnergyHatchBlockEntity extends KineticBlockEntity implements
         @Override
         public boolean replacePartModelWhenFormed() {
             return false;
+        }
+
+        // ---- IEnergyContainer：让 WorkableElectricMultiblockMachine 的 getEnergyContainer() 能收集到 ----
+
+        @Override
+        public long acceptEnergyFromNetwork(Direction side, long voltage, long amperage) {
+            return hatch.getEnergyContainer().acceptEnergyFromNetwork(side, voltage, amperage);
+        }
+
+        @Override
+        public boolean inputsEnergy(Direction side) {
+            return hatch.getEnergyContainer().inputsEnergy(side);
+        }
+
+        @Override
+        public long changeEnergy(long amount) {
+            return hatch.getEnergyContainer().changeEnergy(amount);
+        }
+
+        @Override
+        public long getEnergyStored() {
+            return hatch.getEnergyContainer().getEnergyStored();
+        }
+
+        @Override
+        public long getEnergyCapacity() {
+            return hatch.getEnergyContainer().getEnergyCapacity();
+        }
+
+        @Override
+        public long getInputAmperage() {
+            return hatch.getEnergyContainer().getInputAmperage();
+        }
+
+        @Override
+        public long getInputVoltage() {
+            return hatch.getEnergyContainer().getInputVoltage();
         }
     }
 }
