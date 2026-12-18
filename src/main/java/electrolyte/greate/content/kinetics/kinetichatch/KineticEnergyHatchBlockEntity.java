@@ -65,6 +65,24 @@ public class KineticEnergyHatchBlockEntity extends KineticBlockEntity implements
         euPerTick = Math.min(euPerTick, tier.voltage() * tier.amperage());
         if (euPerTick > 0) {
             energyContainer.addEnergy(euPerTick);
+            // 护目镜/客户端需要看到真实储量，每秒同步一次即可
+            if (level.getGameTime() % 20 == 0) {
+                sendData();
+            }
+        }
+    }
+
+    @Override
+    protected void write(net.minecraft.nbt.CompoundTag tag, boolean clientPacket) {
+        super.write(tag, clientPacket);
+        tag.putLong("KmEu", energyContainer.getEnergyStored());
+    }
+
+    @Override
+    protected void read(net.minecraft.nbt.CompoundTag tag, boolean clientPacket) {
+        super.read(tag, clientPacket);
+        if (tag.contains("KmEu")) {
+            energyContainer.setEnergyStored(tag.getLong("KmEu"));
         }
     }
 
