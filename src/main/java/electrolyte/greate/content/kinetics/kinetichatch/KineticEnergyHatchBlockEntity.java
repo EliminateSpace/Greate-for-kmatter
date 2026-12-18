@@ -32,6 +32,7 @@ public class KineticEnergyHatchBlockEntity extends KineticBlockEntity implements
     private final NotifiableEnergyContainer energyContainer;
     private final SortedSet<IMultiController> controllers =
             new TreeSet<>(Comparator.comparing(controller -> controller.self().getPos()));
+    private final MultiManagedStorage rootStorage = new MultiManagedStorage();
 
     private MachineRenderState renderState;
 
@@ -94,7 +95,7 @@ public class KineticEnergyHatchBlockEntity extends KineticBlockEntity implements
 
     @Override
     public MultiManagedStorage getRootStorage() {
-        return null;
+        return rootStorage;
     }
 
     // ---- 供代理调用的多方块部件状态 ----
