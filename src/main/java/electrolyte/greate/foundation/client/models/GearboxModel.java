@@ -41,7 +41,10 @@ public record GearboxModel(TieredGearboxBlock gearboxBlock) {
     }
 
     private static void generateGearboxModel(GearboxModel model, ResourceLocation blockId, ResourceLocation modelId, ResourceLocation modelIdNoBlock) {
-        GTDynamicResourcePack.addBlockModel(modelIdNoBlock.withSuffix("gearbox"), new DelegatedModel(Create.asResource("block/gearbox/block")));
+        GTDynamicResourcePack.addBlockModel(modelIdNoBlock.withSuffix("gearbox"), new ExtendedDelegatedModel(Create.asResource("block/gearbox/block"),
+                Map.of("0", casingTexture(model.gearboxBlock.getMaterial().getName()),
+                        "1", Greate.id("block/" + model.gearboxBlock.getMaterial().getName() + "_gearbox"),
+                        "particle", casingTexture(model.gearboxBlock.getMaterial().getName()))));
         MODEL_LOCATIONS.add(modelId.withSuffix("gearbox"));
 
         GTDynamicResourcePack.addItemModel(blockId, new ExtendedDelegatedModel(Create.asResource("block/gearbox/item"),
@@ -63,5 +66,11 @@ public record GearboxModel(TieredGearboxBlock gearboxBlock) {
                             .with(VariantProperties.UV_LOCK, true);
                 });
         GTDynamicResourcePack.addBlockState(blockId, MultiVariantGenerator.multiVariant(model.gearboxBlock).with(dispatch));
+    }
+
+    private static net.minecraft.resources.ResourceLocation casingTexture(String material) {
+        if ("andesite_alloy".equals(material)) return Create.asResource("block/andesite_casing");
+        if ("brass".equals(material)) return Create.asResource("block/brass_casing");
+        return Greate.id("block/" + material + "_casing");
     }
 }

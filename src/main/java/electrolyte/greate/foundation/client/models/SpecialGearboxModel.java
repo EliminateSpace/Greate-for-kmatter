@@ -45,7 +45,10 @@ public record SpecialGearboxModel(Block block, Material material, String suffix,
         ResourceLocation blockModel = modelId.withSuffix(model.suffix());
 
         GTDynamicResourcePack.addBlockModel(modelIdNoBlock.withSuffix(model.suffix()),
-                new DelegatedModel(Create.asResource("block/gearbox/block")));
+                new ExtendedDelegatedModel(Create.asResource("block/gearbox/block"),
+                        Map.of("0", casingTexture(model.material().getName()),
+                                "1", Greate.id("block/" + model.material().getName() + "_gearbox"),
+                                "particle", casingTexture(model.material().getName()))));
 
         GTDynamicResourcePack.addItemModel(blockId, new ExtendedDelegatedModel(Create.asResource("block/gearbox/item"),
                 Map.of("particle", modelId.withSuffix("axis"),
@@ -72,5 +75,11 @@ public record SpecialGearboxModel(Block block, Material material, String suffix,
             GTDynamicResourcePack.addBlockState(blockId, MultiVariantGenerator.multiVariant(model.block(),
                     Variant.variant().with(VariantProperties.MODEL, blockModel)));
         }
+    }
+
+    private static net.minecraft.resources.ResourceLocation casingTexture(String material) {
+        if ("andesite_alloy".equals(material)) return Create.asResource("block/andesite_casing");
+        if ("brass".equals(material)) return Create.asResource("block/brass_casing");
+        return Greate.id("block/" + material + "_casing");
     }
 }

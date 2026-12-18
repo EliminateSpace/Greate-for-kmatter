@@ -46,6 +46,7 @@ public final class GreateRegistries {
 		Gearboxes.register();
 		Girders.register();
 		MechanicalPresses.register();
+		Casings.register();
 		Deployers.register();
 		SequencedGearshifts.register();
 		MechanicalMixers.register();

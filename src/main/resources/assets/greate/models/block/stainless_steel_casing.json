@@ -1,0 +1,6 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "greate:block/stainless_steel_casing"
+  }
+}
