@@ -176,6 +176,19 @@ public class KineticEnergyHatchBlockEntity extends KineticBlockEntity implements
             return false;
         }
 
+        @Override
+        public MachineRenderState getRenderState() {
+            MachineRenderState state = hatch.getRenderState();
+            if (state != null) {
+                return state;
+            }
+            // GT 的 notifyStatusChanged() 会对每个部件调用 getRenderState() 再 setValue；
+            // 这里借用控制器的已初始化 render state，避免自建 StateHolder 时属性表未初始化。
+            return hatch.getControllers().stream().findFirst()
+                    .map(controller -> controller.self().getRenderState())
+                    .orElse(null);
+        }
+
         // ---- IEnergyContainer：让 WorkableElectricMultiblockMachine 的 getEnergyContainer() 能收集到 ----
 
         @Override
