@@ -11,6 +11,9 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.client.gui.components.Tooltip;
+
+import java.util.Locale;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,7 +33,7 @@ public class TieredSequencerScreen extends Screen {
     private int panelTop;
 
     public TieredSequencerScreen(TieredSequencedGearshiftBlockEntity be) {
-        super(Component.translatable("gui.greate.sequencer.title"));
+        super(Component.translatable("create.gui.sequenced_gearshift.title"));
         this.be = be;
         this.instructions = new ArrayList<>(be.getInstructions());
     }
@@ -61,17 +64,17 @@ public class TieredSequencerScreen extends Screen {
             int value = valueOf(instruction);
             int y = rowY + row * ROW_HEIGHT;
 
-            addRenderableWidget(Button.builder(Component.literal(type.name()), b -> {
+            addRenderableWidget(Button.builder(typeName(type), b -> {
                 SequencerInstructions[] values = SequencerInstructions.values();
                 SequencerInstructions next = values[(type.ordinal() + 1) % values.length];
                 setInstruction(index, next, speed, value);
-            }).bounds(panelLeft + 16, y, 96, 18).build());
+            }).tooltip(Tooltip.create(typeDescription(type))).bounds(panelLeft + 16, y, 96, 18).build());
 
-            addRenderableWidget(Button.builder(Component.literal(speed.name()), b -> {
+            addRenderableWidget(Button.builder(speedName(speed), b -> {
                 InstructionSpeedModifiers[] values = InstructionSpeedModifiers.values();
                 InstructionSpeedModifiers next = values[(speed.ordinal() + 1) % values.length];
                 setInstruction(index, type, next, value);
-            }).bounds(panelLeft + 116, y, 76, 18).build());
+            }).tooltip(Tooltip.create(speedDescription(speed))).bounds(panelLeft + 116, y, 76, 18).build());
 
             addRenderableWidget(Button.builder(Component.literal("-"), b -> setInstruction(index, type, speed, Math.max(0, value - step())))
                     .bounds(panelLeft + 196, y, 20, 18).build());
@@ -100,13 +103,13 @@ public class TieredSequencerScreen extends Screen {
                 rebuildRows();
             }
         }).bounds(panelLeft + 44, bottom, 24, 18).build());
-        addRenderableWidget(Button.builder(Component.literal("+ Step"), b -> addInstruction())
+        addRenderableWidget(Button.builder(Component.translatable("gui.greate.sequencer.add_step"), b -> addInstruction())
                 .bounds(panelLeft + 76, bottom, 70, 18).build());
-        addRenderableWidget(Button.builder(Component.literal("Done"), b -> {
+        addRenderableWidget(Button.builder(Component.translatable("gui.greate.sequencer.done"), b -> {
             send();
             onClose();
         }).bounds(panelLeft + 220, bottom, 60, 18).build());
-        addRenderableWidget(Button.builder(Component.literal("Cancel"), b -> onClose())
+        addRenderableWidget(Button.builder(Component.translatable("gui.greate.sequencer.cancel"), b -> onClose())
                 .bounds(panelLeft + 286, bottom, 60, 18).build());
     }
 
@@ -153,9 +156,10 @@ public class TieredSequencerScreen extends Screen {
         renderBackground(graphics);
         graphics.fill(panelLeft, panelTop, panelLeft + PANEL_WIDTH, panelTop + PANEL_HEIGHT, 0xE0202020);
         graphics.drawString(font, title, panelLeft + 16, panelTop + 10, 0xFFFFFF);
-        String info = (scroll + 1) + "-" + Math.min(scroll + VISIBLE_ROWS, instructions.size())
-                + " / " + instructions.size() + "  (max " + be.getMaxInstructions() + ")";
-        graphics.drawString(font, info, panelLeft + 230, panelTop + 10, 0xA0A0A0);
+        String info = Component.translatable("gui.greate.sequencer.info",
+                scroll + 1, Math.min(scroll + VISIBLE_ROWS, instructions.size()),
+                instructions.size(), be.getMaxInstructions()).getString();
+        graphics.drawString(font, info, panelLeft + 210, panelTop + 10, 0xA0A0A0);
 
         for (int row = 0; row < VISIBLE_ROWS; row++) {
             int index = scroll + row;
@@ -163,12 +167,28 @@ public class TieredSequencerScreen extends Screen {
             Instruction instruction = instructions.get(index);
             int y = panelTop + 30 + row * ROW_HEIGHT;
             graphics.drawString(font, (index + 1) + ".", panelLeft + 2, y + 5, 0xA0A0A0);
-            graphics.drawString(font, "val " + valueOf(instruction), panelLeft + 222, y + 5, 0xFFFFFF);
+            graphics.drawString(font, Component.translatable("gui.greate.sequencer.value").getString() + " " + valueOf(instruction), panelLeft + 222, y + 5, 0xFFFFFF);
         }
 
-        String hint = "scroll = page, shift = x10";
-        graphics.drawString(font, hint, panelLeft + 16, panelTop + PANEL_HEIGHT - 40, 0x808080);
+        
+        graphics.drawString(font, Component.translatable("gui.greate.sequencer.hint").getString(), panelLeft + 16, panelTop + PANEL_HEIGHT - 40, 0x808080);
         super.render(graphics, mouseX, mouseY, partialTick);
+    }
+
+    private static Component typeName(SequencerInstructions type) {
+        return Component.translatable("create.gui.sequenced_gearshift.instruction." + type.name().toLowerCase(Locale.ROOT));
+    }
+
+    private static Component typeDescription(SequencerInstructions type) {
+        return Component.translatable("create.gui.sequenced_gearshift.instruction." + type.name().toLowerCase(Locale.ROOT) + ".descriptive");
+    }
+
+    private static Component speedName(InstructionSpeedModifiers speed) {
+        return Component.translatable("create.gui.sequenced_gearshift.speed." + speed.name().toLowerCase(Locale.ROOT));
+    }
+
+    private static Component speedDescription(InstructionSpeedModifiers speed) {
+        return Component.translatable("create.gui.sequenced_gearshift.speed." + speed.name().toLowerCase(Locale.ROOT));
     }
 
     private static SequencerInstructions typeOf(Instruction instruction) {
