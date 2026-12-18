@@ -22,6 +22,7 @@ import electrolyte.greate.content.kinetics.fan.TieredEncasedFanBlockRenderer;
 import electrolyte.greate.content.kinetics.fan.TieredEncasedFanVisual;
 import com.simibubi.create.content.kinetics.deployer.DeployerRenderer;
 import electrolyte.greate.content.kinetics.deployer.TieredDeployerBlockEntity;
+import electrolyte.greate.content.kinetics.sequencer.TieredSequencedGearshiftBlockEntity;
 import electrolyte.greate.content.kinetics.gearbox.TieredAdvancedGearboxBlockEntity;
 import electrolyte.greate.content.kinetics.gearbox.TieredGearboxBlockEntity;
 import electrolyte.greate.content.kinetics.gearbox.TieredGearboxRenderer;
@@ -95,6 +96,11 @@ public class ModBlockEntityTypes {
             .validBlocks(getBlocks(Gearboxes.SIX_WAY_GEARBOXES.values()))
             .validBlocks(getBlocks(Gearboxes.ELBOW_GEARBOXES.values()))
             .validBlocks(getBlocks(Gearboxes.INVERTED_GEARBOXES.values()))
+            .register();
+
+    public static final BlockEntityEntry<TieredSequencedGearshiftBlockEntity> TIERED_SEQUENCED_GEARSHIFT = GreateRegistries.REGISTRATE
+            .blockEntity("tiered_sequenced_gearshift", TieredSequencedGearshiftBlockEntity::new)
+            .validBlocks(getBlocks(SequencedGearshifts.SEQUENCERS.values()))
             .register();
 
     public static final BlockEntityEntry<TieredDeployerBlockEntity> TIERED_DEPLOYER = GreateRegistries.REGISTRATE
