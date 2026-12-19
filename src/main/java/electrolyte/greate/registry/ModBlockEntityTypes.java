@@ -26,6 +26,7 @@ import electrolyte.greate.content.kinetics.kinetichatch.KineticEnergyHatchBlockE
 import electrolyte.greate.content.gtceu.machines.statusdetector.MultiblockStatusDetectorBlockEntity;
 import electrolyte.greate.content.kinetics.sequencer.TieredSequencedGearshiftBlockEntity;
 import electrolyte.greate.content.kinetics.gearbox.TieredAdvancedGearboxBlockEntity;
+import electrolyte.greate.content.kinetics.gearbox.TieredAdvancedGearboxVisual;
 import electrolyte.greate.content.kinetics.gearbox.TieredGearboxBlockEntity;
 import electrolyte.greate.content.kinetics.gearbox.TieredGearboxRenderer;
 import electrolyte.greate.content.kinetics.gearbox.TieredGearboxVisual;
@@ -88,7 +89,6 @@ public class ModBlockEntityTypes {
 
     public static final BlockEntityEntry<TieredGearboxBlockEntity> TIERED_GEARBOX = GreateRegistries.REGISTRATE
             .blockEntity("tiered_gearbox", TieredGearboxBlockEntity::new)
-            .renderer(() -> TieredGearboxRenderer::new)
             .validBlocks(getBlocks(Gearboxes.GEARBOXES.values()))
             .register();
 
@@ -216,6 +216,10 @@ public class ModBlockEntityTypes {
         SimpleBlockEntityVisualizer.builder(TIERED_GEARBOX.get())
                 .factory(TieredGearboxVisual::new)
                 .skipVanillaRender(p -> !p.renderNormally())
+                .apply();
+
+        SimpleBlockEntityVisualizer.builder(TIERED_SPECIAL_GEARBOX.get())
+                .factory(TieredAdvancedGearboxVisual::new)
                 .apply();
 
         SimpleBlockEntityVisualizer.builder(TIERED_POWERED_SHAFT.get())

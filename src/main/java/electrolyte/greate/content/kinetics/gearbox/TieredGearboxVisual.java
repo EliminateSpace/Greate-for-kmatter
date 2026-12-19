@@ -31,7 +31,7 @@ public class TieredGearboxVisual extends KineticBlockEntityVisual<TieredGearboxB
         final Axis boxAxis = blockState.getValue(BlockStateProperties.AXIS);
         updateSourceFacing();
 
-        Instancer<RotatingInstance> instancer = instancerProvider().instancer(AllInstanceTypes.ROTATING, Models.partial(GreateModelUtils.getPartialModel(blockEntity.getBlockState().getBlock(), "/shaft_half")));
+        Instancer<RotatingInstance> instancer = instancerProvider().instancer(AllInstanceTypes.ROTATING, Models.partial(GreateModelUtils.getPartialModel(blockEntity.getBlockState().getBlock(), "/gearbox_shaft_stub")));
 
         for(Direction direction : Iterate.directions) {
             final Axis axis = direction.getAxis();
