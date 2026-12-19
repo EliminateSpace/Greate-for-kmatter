@@ -2,6 +2,8 @@ package electrolyte.greate.content.kinetics.kinetichatch;
 
 import com.gregtechceu.gtceu.api.capability.IEnergyContainer;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
+import com.gregtechceu.gtceu.api.capability.recipe.IRecipeHandler;
+import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiController;
@@ -18,6 +20,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.items.IItemHandler;
 
 import java.util.Comparator;
 import java.util.List;
@@ -88,15 +91,19 @@ public class KineticEnergyHatchBlockEntity extends KineticBlockEntity implements
 
     /**
      * 缓冲容量：
-     * - 没有运行中的配方：0
+     * - 没有控制器 / 机器里没有输入：0
+     * - 有输入、还没有配方：本等级满输入，用于启动配方
      * - 配方运行中/等待能量：等于配方每 tick 消耗的 EU
      */
     private long dynamicCapacity() {
         RecipeLogic logic = activeRecipeLogic();
-        if (logic == null) {
-            return 0L;
+        if (logic != null) {
+            return Math.max(1L, logic.getLastRecipe().getInputEUt().getTotalEU());
         }
-        return Math.max(1L, logic.getLastRecipe().getInputEUt().getTotalEU());
+        if (hasInputItems()) {
+            return tier.voltage() * tier.amperage();
+        }
+        return 0L;
     }
 
     private RecipeLogic activeRecipeLogic() {
@@ -110,6 +117,27 @@ public class KineticEnergyHatchBlockEntity extends KineticBlockEntity implements
             }
         }
         return null;
+    }
+
+    /** 机器里是否有输入物品；有输入才进入“搜索配方”状态并消耗启动应力。 */
+    private boolean hasInputItems() {
+        for (IMultiController controller : controllers) {
+            if (!(controller.self() instanceof WorkableMultiblockMachine workable)) continue;
+            for (IMultiPart part : workable.getParts()) {
+                for (RecipeHandlerList handlerList : part.getRecipeHandlers()) {
+                    if (handlerList.getHandlerIO() != IO.IN && handlerList.getHandlerIO() != IO.BOTH) continue;
+                    for (IRecipeHandler<?> handler : handlerList.getCapability(ItemRecipeCapability.CAP)) {
+                        if (!(handler instanceof IItemHandler itemHandler)) continue;
+                        for (int slot = 0; slot < itemHandler.getSlots(); slot++) {
+                            if (!itemHandler.getStackInSlot(slot).isEmpty()) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return false;
     }
 
     @Override
@@ -133,7 +161,8 @@ public class KineticEnergyHatchBlockEntity extends KineticBlockEntity implements
 
     @Override
     public float calculateStressApplied() {
-        float impact = activeRecipeLogic() != null ? tier.stressImpact() : 0.0f;
+        boolean activeOrStarting = activeRecipeLogic() != null || hasInputItems();
+        float impact = activeOrStarting ? tier.stressImpact() : 0.0f;
         this.lastStressApplied = impact;
         return impact;
     }
@@ -141,6 +170,8 @@ public class KineticEnergyHatchBlockEntity extends KineticBlockEntity implements
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         boolean added = super.addToGoggleTooltip(tooltip, isPlayerSneaking);
+        tooltip.add(Component.literal("转速: " + String.format("%.1f", getSpeed()) + " RPM"));
+        tooltip.add(Component.literal("应力影响: " + calculateStressApplied() + " SU/RPM"));
         tooltip.add(Component.literal("EU: " + energyContainer.getEnergyStored()
                 + " / " + energyContainer.getEnergyCapacity()));
         return true;
