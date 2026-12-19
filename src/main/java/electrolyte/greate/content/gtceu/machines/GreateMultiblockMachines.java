@@ -101,9 +101,13 @@ public class GreateMultiblockMachines {
                         .or(machines(GTMachines.ITEM_EXPORT_BUS[0])
                                 .setMinGlobalLimited(1).setMaxGlobalLimited(1));
                 return FactoryBlockPattern.start()
-                        .aisle("AAAAA", "ABBBA", "ABBBA", "ABBBA", "AAAAA")
-                        .aisle("AAAAA", "W.K.W", "W.G.W", "W...W", "AACAA")
-                        .aisle("AAAAA", "ABBBA", "ABGBA", "ABMBA", "AAAAA")
+                        // GT 的 aisle 是深度轴，aisle 内的字符串才是高度轴。
+                        // 这里把用户给的三层（y=底/中/顶）转成 3 个字符串，5 行转成 5 个 aisle。
+                        .aisle("AAAAA", "AAAAA", "AAAAA")
+                        .aisle("ABBBA", "W.K.W", "ABBBA")
+                        .aisle("ABBBA", "W.G.W", "ABGBA")
+                        .aisle("ABBBA", "W...W", "ABMBA")
+                        .aisle("AAAAA", "AACAA", "AAAAA")
                         .where('A', wall)
                         .where('B', blocks(AllBlocks.BRASS_CASING.get()))
                         .where('W', blocks(BuiltInRegistries.BLOCK.get(Create.asResource("framed_glass"))))
