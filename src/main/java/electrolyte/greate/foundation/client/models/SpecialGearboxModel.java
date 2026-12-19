@@ -79,7 +79,7 @@ public record SpecialGearboxModel(Block block, Material material, String suffix,
 
     private static net.minecraft.resources.ResourceLocation casingTexture(String material) {
         if ("andesite_alloy".equals(material)) return Create.asResource("block/andesite_casing");
-        if ("brass".equals(material)) return Create.asResource("block/brass_casing");
+        if ("brass".equals(material)) return Greate.id("block/brass_casing");
         return Greate.id("block/" + material + "_casing");
     }
 }
