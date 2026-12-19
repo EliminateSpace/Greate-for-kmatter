@@ -49,7 +49,10 @@ public class AlloyFurnaceRecipeLogic extends RecipeLogic {
             // 所以这里再按配方 ID 校验一次，避免 4+4 在电路 3 的循环里就被 balanced 配方命中。
             recipes.removeIf(recipe -> recipe.id == null
                     || !recipe.id.getPath().contains("alloy_furnace/")
-                    || !circuitMatches(recipe, currentCircuit));
+                    || !circuitMatches(recipe, currentCircuit)
+                    // super.searchRecipe() 只按物品类型给候选，不校验数量；
+                    // 必须自己 matchRecipe，否则 4+4 会先选中 5+1 的候选并把电路写成 3。
+                    || !matchRecipe(recipe).isSuccess());
             if (!recipes.isEmpty()) {
                 recipes.sort(Comparator.comparingInt(AlloyFurnaceRecipeLogic::priority)
                         .reversed()
