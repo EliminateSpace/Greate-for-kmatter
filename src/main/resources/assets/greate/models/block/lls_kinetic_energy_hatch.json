@@ -1,14 +1,13 @@
 {
   "parent": "block/block",
   "textures": {
-    "casing": "greate:block/brass_casing",
+    "casing": "create:block/brass_casing",
     "frame": "create:block/brass_block",
-    "panel": "minecraft:block/dark_oak_planks",
-    "ring_outer": "create:block/axis",
-    "ring_inner": "create:block/industrial_iron_block",
-    "axis": "greate:block/brass/axis",
+    "panel": "create:block/brass_casing",
+    "ring_outer": "create:block/andesite_casing",
+    "ring_inner": "create:block/axis",
     "axis_top": "greate:block/brass/axis_top",
-    "particle": "greate:block/brass_casing"
+    "particle": "create:block/brass_casing"
   },
   "elements": [
     {
@@ -89,7 +88,7 @@
       "from": [
         0,
         14,
-        -1.3
+        -0.01
       ],
       "to": [
         16,
@@ -148,7 +147,7 @@
       "from": [
         0,
         0,
-        -1.3
+        -0.01
       ],
       "to": [
         16,
@@ -207,7 +206,7 @@
       "from": [
         0,
         2,
-        -1.3
+        -0.01
       ],
       "to": [
         2,
@@ -266,7 +265,7 @@
       "from": [
         14,
         2,
-        -1.3
+        -0.01
       ],
       "to": [
         16,
@@ -325,7 +324,7 @@
       "from": [
         2,
         2,
-        -0.35
+        -0.005
       ],
       "to": [
         14,
@@ -384,12 +383,12 @@
       "from": [
         3,
         11.5,
-        -0.95
+        -0.012
       ],
       "to": [
         13,
         13,
-        -0.35
+        -0.006
       ],
       "faces": {
         "north": {
@@ -443,12 +442,12 @@
       "from": [
         3,
         3,
-        -0.95
+        -0.012
       ],
       "to": [
         13,
         4.5,
-        -0.35
+        -0.006
       ],
       "faces": {
         "north": {
@@ -502,12 +501,12 @@
       "from": [
         3,
         4.5,
-        -0.95
+        -0.012
       ],
       "to": [
         4.5,
         11.5,
-        -0.35
+        -0.006
       ],
       "faces": {
         "north": {
@@ -561,12 +560,12 @@
       "from": [
         11.5,
         4.5,
-        -0.95
+        -0.012
       ],
       "to": [
         13,
         11.5,
-        -0.35
+        -0.006
       ],
       "faces": {
         "north": {
@@ -620,12 +619,12 @@
       "from": [
         4.5,
         10.2,
-        -0.8
+        -0.015
       ],
       "to": [
         11.5,
         11.5,
-        -0.35
+        -0.011
       ],
       "faces": {
         "north": {
@@ -679,12 +678,12 @@
       "from": [
         4.5,
         4.5,
-        -0.8
+        -0.015
       ],
       "to": [
         11.5,
         5.8,
-        -0.35
+        -0.011
       ],
       "faces": {
         "north": {
@@ -738,12 +737,12 @@
       "from": [
         4.5,
         5.8,
-        -0.8
+        -0.015
       ],
       "to": [
         5.8,
         10.2,
-        -0.35
+        -0.011
       ],
       "faces": {
         "north": {
@@ -797,12 +796,12 @@
       "from": [
         10.2,
         5.8,
-        -0.8
+        -0.015
       ],
       "to": [
         11.5,
         10.2,
-        -0.35
+        -0.011
       ],
       "faces": {
         "north": {
@@ -856,67 +855,58 @@
       "from": [
         6,
         6,
-        -4.8
+        -0.018
       ],
       "to": [
         10,
         10,
-        -0.8
+        -0.014
       ],
       "faces": {
         "north": {
           "uv": [
-            6,
-            6,
-            10,
-            10
+            0,
+            0,
+            16,
+            16
           ],
           "texture": "#axis_top"
         },
         "east": {
           "uv": [
-            6,
-            6,
-            10,
-            10
+            0,
+            0,
+            16,
+            16
           ],
-          "texture": "#axis"
-        },
-        "south": {
-          "uv": [
-            6,
-            6,
-            10,
-            10
-          ],
-          "texture": "#axis"
+          "texture": "#axis_top"
         },
         "west": {
           "uv": [
-            6,
-            6,
-            10,
-            10
+            0,
+            0,
+            16,
+            16
           ],
-          "texture": "#axis"
+          "texture": "#axis_top"
         },
         "up": {
           "uv": [
-            6,
-            6,
-            10,
-            10
+            0,
+            0,
+            16,
+            16
           ],
-          "texture": "#axis"
+          "texture": "#axis_top"
         },
         "down": {
           "uv": [
-            6,
-            6,
-            10,
-            10
+            0,
+            0,
+            16,
+            16
           ],
-          "texture": "#axis"
+          "texture": "#axis_top"
         }
       }
     }

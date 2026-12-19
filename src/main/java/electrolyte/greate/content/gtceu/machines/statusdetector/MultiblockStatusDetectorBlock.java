@@ -57,15 +57,9 @@ public class MultiblockStatusDetectorBlock extends Block implements EntityBlock,
     @Override
     public InteractionResult onWrenched(BlockState state, UseOnContext context) {
         if (context.getLevel().isClientSide) return InteractionResult.SUCCESS;
-        Direction next = switch (state.getValue(FACING)) {
-            case NORTH -> Direction.EAST;
-            case EAST -> Direction.SOUTH;
-            case SOUTH -> Direction.WEST;
-            case WEST -> Direction.UP;
-            case UP -> Direction.DOWN;
-            case DOWN -> Direction.NORTH;
-        };
-        context.getLevel().setBlock(context.getClickedPos(), state.setValue(FACING, next), 3);
+        // 点击哪一面，哪一面就成为正面
+        Direction clicked = context.getClickedFace();
+        context.getLevel().setBlock(context.getClickedPos(), state.setValue(FACING, clicked), 3);
         IWrenchable.playRotateSound(context.getLevel(), context.getClickedPos());
         return InteractionResult.SUCCESS;
     }
