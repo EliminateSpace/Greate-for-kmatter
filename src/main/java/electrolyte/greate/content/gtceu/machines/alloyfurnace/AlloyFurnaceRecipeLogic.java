@@ -106,8 +106,10 @@ public class AlloyFurnaceRecipeLogic extends RecipeLogic {
     }
 
     private static int circuitFor(long a, long b) {
-        if (a >= 5 && b >= 1 && a > b) return 2;
-        if (b >= 5 && a >= 1 && b > a) return 3;
+        // 严格惩罚优先：只要 A 侧 >=5 且 B 侧 >=1，就先走 5+1；
+        // 然后 1+5；最后才是 4+4。这样 5+5 / 8+8 也会先被惩罚配方消耗。
+        if (a >= 5 && b >= 1) return 2;
+        if (b >= 5 && a >= 1) return 3;
         if (a >= 4 && b >= 4) return 1;
         return 0;
     }
