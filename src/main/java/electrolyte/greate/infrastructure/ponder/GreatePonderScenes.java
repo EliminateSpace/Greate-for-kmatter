@@ -11,6 +11,11 @@ import electrolyte.greate.infrastructure.ponder.scenes.TieredFanScenes;
 import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.minecraft.resources.ResourceLocation;
 
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.List;
+import java.util.Set;
+
 import static electrolyte.greate.registry.Belts.BELT_CONNECTORS;
 import static electrolyte.greate.registry.ChainConveyors.CHAIN_CONVEYORS;
 import static electrolyte.greate.registry.Cogwheels.COGWHEELS;
@@ -28,38 +33,58 @@ import static electrolyte.greate.registry.Shafts.SHAFTS;
 
 public class GreatePonderScenes {
 
+    /** 包里跳过铑钯、纳夸达、鐽，不把它们注册进 Ponder，避免标签页被未使用档位撑宽。 */
+    private static final Set<String> SKIPPED_TIERS = Set.of(
+            "rhodium_plated_palladium",
+            "naquadah_alloy",
+            "darmstadtium"
+    );
+
+    private static boolean isUsed(ItemProviderEntry<?> entry) {
+        String path = entry.getId().getPath();
+        return SKIPPED_TIERS.stream().noneMatch(path::contains);
+    }
+
+    private static <T extends ItemProviderEntry<?>> List<T> used(Collection<T> entries) {
+        return entries.stream().filter(GreatePonderScenes::isUsed).toList();
+    }
+
+    private static <T extends ItemProviderEntry<?>> List<T> used(T[] entries) {
+        return Arrays.stream(entries).filter(GreatePonderScenes::isUsed).toList();
+    }
+
     public static void register(PonderSceneRegistrationHelper<ResourceLocation> helper) {
         PonderSceneRegistrationHelper<ItemProviderEntry<?>> HELPER = helper.withKeyFunction(RegistryEntry::getId);
-        HELPER.forComponents(SHAFTS.values()).addStoryBoard(Create.asResource("shaft/relay"), KineticsScenes::shaftAsRelay, AllCreatePonderTags.KINETIC_RELAYS);
-        HELPER.forComponents(SHAFTS.values()).addStoryBoard(Create.asResource("shaft/encasing"), KineticsScenes::shaftsCanBeEncased);
-        HELPER.forComponents(CHAIN_CONVEYORS.values()).addStoryBoard(Create.asResource("high_logistics/chain_conveyor"), FrogAndConveyorScenes::conveyor);
-        HELPER.forComponents(COGWHEELS.values())
+        HELPER.forComponents(used(SHAFTS.values())).addStoryBoard(Create.asResource("shaft/relay"), KineticsScenes::shaftAsRelay, AllCreatePonderTags.KINETIC_RELAYS);
+        HELPER.forComponents(used(SHAFTS.values())).addStoryBoard(Create.asResource("shaft/encasing"), KineticsScenes::shaftsCanBeEncased);
+        HELPER.forComponents(used(CHAIN_CONVEYORS.values())).addStoryBoard(Create.asResource("high_logistics/chain_conveyor"), FrogAndConveyorScenes::conveyor);
+        HELPER.forComponents(used(COGWHEELS.values()))
                 .addStoryBoard(Create.asResource("cog/small"), KineticsScenes::cogAsRelay, AllCreatePonderTags.KINETIC_RELAYS)
                 .addStoryBoard(Create.asResource("cog/speedup"), KineticsScenes::cogsSpeedUp)
                 .addStoryBoard(Create.asResource("cog/encasing"), KineticsScenes::cogwheelsCanBeEncased);
-        HELPER.forComponents(LARGE_COGWHEELS.values())
+        HELPER.forComponents(used(LARGE_COGWHEELS.values()))
                 .addStoryBoard(Create.asResource("cog/speedup"), KineticsScenes::cogsSpeedUp)
                 .addStoryBoard(Create.asResource("cog/large"), KineticsScenes::largeCogAsRelay, AllCreatePonderTags.KINETIC_RELAYS)
                 .addStoryBoard(Create.asResource("cog/encasing"), KineticsScenes::cogwheelsCanBeEncased);
-        HELPER.forComponents(BELT_CONNECTORS.values())
+        HELPER.forComponents(used(BELT_CONNECTORS.values()))
                 .addStoryBoard(Create.asResource("belt/connect"), BeltScenes::beltConnector, AllCreatePonderTags.KINETIC_RELAYS)
                 .addStoryBoard(Create.asResource("belt/directions"), BeltScenes::directions)
                 .addStoryBoard(Create.asResource("belt/transport"), BeltScenes::transport, AllCreatePonderTags.LOGISTICS)
                 .addStoryBoard(Create.asResource("belt/encasing"), BeltScenes::beltsCanBeEncased);
-        HELPER.forComponents(GEARBOXES.values()).addStoryBoard(Create.asResource("gearbox"), KineticsScenes::gearbox, AllCreatePonderTags.KINETIC_RELAYS);
-        HELPER.forComponents(VERTICAL_GEARBOXES.values()).addStoryBoard(Create.asResource("gearbox"), KineticsScenes::gearbox, AllCreatePonderTags.KINETIC_RELAYS);
-        HELPER.forComponents(FANS)
+        HELPER.forComponents(used(GEARBOXES.values())).addStoryBoard(Create.asResource("gearbox"), KineticsScenes::gearbox, AllCreatePonderTags.KINETIC_RELAYS);
+        HELPER.forComponents(used(VERTICAL_GEARBOXES.values())).addStoryBoard(Create.asResource("gearbox"), KineticsScenes::gearbox, AllCreatePonderTags.KINETIC_RELAYS);
+        HELPER.forComponents(used(FANS))
                 .addStoryBoard(Create.asResource("fan/direction"), FanScenes::direction, AllCreatePonderTags.KINETIC_APPLIANCES)
                 .addStoryBoard(Create.asResource("fan/processing"), TieredFanScenes::processing); //TODO: fix
-        HELPER.forComponents(MILLSTONES).addStoryBoard(Create.asResource("millstone"), ProcessingScenes::millstone);
-        HELPER.forComponents(CRUSHING_WHEELS).addStoryBoard(Create.asResource("crushing_wheel"), ProcessingScenes::crushingWheels);
-        HELPER.forComponents(MECHANICAL_MIXERS).addStoryBoard(Create.asResource("mechanical_mixer/mixing"), ProcessingScenes::mixing);
-        HELPER.forComponents(MECHANICAL_PRESSES).addStoryBoard(Create.asResource("mechanical_press/compacting"), ProcessingScenes::compacting);
-        HELPER.forComponents(SAWS)
+        HELPER.forComponents(used(MILLSTONES)).addStoryBoard(Create.asResource("millstone"), ProcessingScenes::millstone);
+        HELPER.forComponents(used(CRUSHING_WHEELS)).addStoryBoard(Create.asResource("crushing_wheel"), ProcessingScenes::crushingWheels);
+        HELPER.forComponents(used(MECHANICAL_MIXERS)).addStoryBoard(Create.asResource("mechanical_mixer/mixing"), ProcessingScenes::mixing);
+        HELPER.forComponents(used(MECHANICAL_PRESSES)).addStoryBoard(Create.asResource("mechanical_press/compacting"), ProcessingScenes::compacting);
+        HELPER.forComponents(used(SAWS))
                 .addStoryBoard(Create.asResource("mechanical_saw/processing"), MechanicalSawScenes::processing, AllCreatePonderTags.KINETIC_APPLIANCES)
                 .addStoryBoard(Create.asResource("mechanical_saw/breaker"), MechanicalSawScenes::treeCutting)
                 .addStoryBoard(Create.asResource("mechanical_saw/contraption"), MechanicalSawScenes::contraption, AllCreatePonderTags.CONTRAPTION_ACTOR);
-        HELPER.forComponents(MECHANICAL_PUMPS)
+        HELPER.forComponents(used(MECHANICAL_PUMPS))
                 .addStoryBoard(Create.asResource("mechanical_pump/flow"), PumpScenes::flow, AllCreatePonderTags.FLUIDS, AllCreatePonderTags.KINETIC_APPLIANCES)
                 .addStoryBoard(Create.asResource("mechanical_pump/speed"), PumpScenes::speed);
     }
