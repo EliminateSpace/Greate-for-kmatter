@@ -4,6 +4,7 @@ import com.simibubi.create.content.kinetics.base.IRotate;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import electrolyte.greate.registry.ModBlockEntityTypes;
+import electrolyte.greate.util.DirectionRotations;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
@@ -66,9 +67,10 @@ public class KineticEnergyHatchBlock extends Block implements EntityBlock, IRota
     @Override
     public InteractionResult onWrenched(BlockState state, UseOnContext context) {
         if (context.getLevel().isClientSide) return InteractionResult.SUCCESS;
-        // 点击哪一面，哪一面就成为进轴面
+        // 以点击面为轴，从该面外侧看顺时针旋转 90°
         Direction clicked = context.getClickedFace();
-        context.getLevel().setBlock(context.getClickedPos(), state.setValue(FACING, clicked), 3);
+        Direction next = DirectionRotations.clockwiseAround(state.getValue(FACING), clicked);
+        context.getLevel().setBlock(context.getClickedPos(), state.setValue(FACING, next), 3);
         IWrenchable.playRotateSound(context.getLevel(), context.getClickedPos());
         return InteractionResult.SUCCESS;
     }
