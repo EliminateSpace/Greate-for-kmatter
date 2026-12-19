@@ -8,13 +8,19 @@ import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMa
 import com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern;
 import com.gregtechceu.gtceu.api.pattern.Predicates;
 import com.gregtechceu.gtceu.api.recipe.OverclockingLogic;
+import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.data.GTRecipeModifiers;
 import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.lowdragmc.lowdraglib.utils.BlockInfo;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.Create;
+import com.simibubi.create.content.kinetics.mixer.MechanicalMixerBlock;
+import com.simibubi.create.content.kinetics.simpleRelays.CogWheelBlock;
+import electrolyte.greate.content.gtceu.machines.alloyfurnace.AlloyFurnaceMachine;
+import electrolyte.greate.content.kinetics.kinetichatch.KineticEnergyHatchBlock;
 import electrolyte.greate.content.kinetics.kinetichatch.KineticEnergyHatchBlockEntity;
 import electrolyte.greate.registry.KineticEnergyHatches;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 
 import static com.gregtechceu.gtceu.api.pattern.Predicates.*;
@@ -79,5 +85,41 @@ public class GreateMultiblockMachines {
                     .build())
             .workableCasingModel(Create.asResource("block/andesite_casing"),
                     Create.asResource("block/andesite_casing"))
+            .register();
+
+    /** 合金炉：5×3×5，黄铜机壳 + 两侧通透玻璃窗 + 2 输入 / 1 输出 / 1 动能能量仓。 */
+    public static final MultiblockMachineDefinition ALLOY_FURNACE = REGISTRATE
+            .multiblock("alloy_furnace", AlloyFurnaceMachine::new)
+            .langValue("Alloy Furnace")
+            .recipeTypes(GreateRecipeTypes.ALLOY_BALANCED_RECIPES,
+                    GreateRecipeTypes.ALLOY_EXCESS_A_RECIPES,
+                    GreateRecipeTypes.ALLOY_EXCESS_B_RECIPES)
+            .appearanceBlock(AllBlocks.BRASS_CASING)
+            .pattern(d -> {
+                var wall = blocks(AllBlocks.BRASS_CASING.get())
+                        .or(machines(GTMachines.ITEM_IMPORT_BUS[0])
+                                .setMinGlobalLimited(2).setMaxGlobalLimited(2))
+                        .or(machines(GTMachines.ITEM_EXPORT_BUS[0])
+                                .setMinGlobalLimited(1).setMaxGlobalLimited(1));
+                return FactoryBlockPattern.start()
+                        .aisle("AAAAA", "ABBBA", "ABBBA", "ABBBA", "AAAAA")
+                        .aisle("AAAAA", "W.K.W", "W.G.W", "W...W", "AACAA")
+                        .aisle("AAAAA", "ABBBA", "ABGBA", "ABMBA", "AAAAA")
+                        .where('A', wall)
+                        .where('B', blocks(AllBlocks.BRASS_CASING.get()))
+                        .where('W', blocks(BuiltInRegistries.BLOCK.get(Create.asResource("framed_glass"))))
+                        .where('C', controller(blocks(d.get())))
+                        .where('K', custom(state -> state.getBlockState().getBlock() instanceof KineticEnergyHatchBlock,
+                                () -> new BlockInfo[]{BlockInfo.fromBlock(KineticEnergyHatches.LV.get())}))
+                        .where('G', custom(state -> state.getBlockState().getBlock() instanceof CogWheelBlock cog
+                                        && !cog.isLargeCog(),
+                                () -> new BlockInfo[]{BlockInfo.fromBlock(AllBlocks.COGWHEEL.get())}))
+                        .where('M', custom(state -> state.getBlockState().getBlock() instanceof MechanicalMixerBlock,
+                                () -> new BlockInfo[]{BlockInfo.fromBlock(AllBlocks.MECHANICAL_MIXER.get())}))
+                        .where('.', air())
+                        .build();
+            })
+            .workableCasingModel(Create.asResource("block/brass_casing"),
+                    Create.asResource("block/brass_casing"))
             .register();
 }
