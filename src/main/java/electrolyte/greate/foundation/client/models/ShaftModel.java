@@ -65,6 +65,8 @@ public record ShaftModel(Block shaftBlock) {
                         "1", modelId.withSuffix("axis_top"),
                         "particle", modelId.withSuffix("axis"))));
         MODEL_LOCATIONS.add(modelId.withSuffix("shaft_half"));
+        // 齿轮箱外伸轴 stub（静态模型，位于 assets/greate/models/block/{material}/gearbox_shaft_stub.json）
+        MODEL_LOCATIONS.add(modelId.withSuffix("gearbox_shaft_stub"));
 
         GTDynamicResourcePack.addBlockModel(modelIdNoBlock.withSuffix("cogwheel_shaft"), new ExtendedDelegatedModel(Create.asResource("block/cogwheel_shaft"),
                 Map.of("0", modelId.withSuffix("axis_top"),
