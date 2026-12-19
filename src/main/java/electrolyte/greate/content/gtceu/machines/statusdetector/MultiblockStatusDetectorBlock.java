@@ -73,7 +73,9 @@ public class MultiblockStatusDetectorBlock extends Block implements EntityBlock,
 
     @Override
     public int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction side) {
-        if (side != state.getValue(FACING)) return 0;
+        // 原版 getSignal 的 side 是“从接收方指向信号源”的方向。
+        // 指示灯在 FACING 那一面，所以接收方在 FACING 方向时，side 是 FACING 的反方向。
+        if (side != state.getValue(FACING).getOpposite()) return 0;
         if (level.getBlockEntity(pos) instanceof MultiblockStatusDetectorBlockEntity detector) {
             return detector.getRedstoneOutput();
         }
