@@ -12,10 +12,14 @@ public final class DirectionRotations {
         int y = front.getStepY();
         int z = front.getStepZ();
         int nx, ny, nz;
-        switch (axis.getAxis()) {
-            case X -> { nx = x; ny = z; nz = -y; }
-            case Y -> { nx = -z; ny = y; nz = x; }
-            case Z -> { nx = y; ny = -x; nz = z; }
+        // 以点击面的世界方向为轴，从该面外侧看顺时针 90°。
+        switch (axis) {
+            case EAST -> { nx = x; ny = z; nz = -y; }
+            case WEST -> { nx = x; ny = -z; nz = y; }
+            case UP -> { nx = -z; ny = y; nz = x; }
+            case DOWN -> { nx = z; ny = y; nz = -x; }
+            case SOUTH -> { nx = y; ny = -x; nz = z; }
+            case NORTH -> { nx = -y; ny = x; nz = z; }
             default -> { return front; }
         }
         for (Direction d : Direction.values()) {

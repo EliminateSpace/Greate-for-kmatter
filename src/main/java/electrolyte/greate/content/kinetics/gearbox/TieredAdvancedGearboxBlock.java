@@ -67,6 +67,7 @@ public class TieredAdvancedGearboxBlock extends RotatedPillarKineticBlock
     @Override
     public boolean hasShaftTowards(LevelReader level, BlockPos pos, BlockState state, Direction face) {
         if (type == Type.SIX_WAY) return true;
+        if (type == Type.INVERTED) return face.getAxis() == state.getValue(AXIS);
         return face.getAxis() != state.getValue(AXIS);
     }
 
