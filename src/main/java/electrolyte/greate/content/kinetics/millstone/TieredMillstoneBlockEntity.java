@@ -10,6 +10,7 @@ import electrolyte.greate.foundation.recipe.TieredRecipeHelper;
 import electrolyte.greate.registry.ModRecipeTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -31,6 +32,19 @@ public class TieredMillstoneBlockEntity extends MillstoneBlockEntity implements 
     public TieredMillstoneBlockEntity(BlockEntityType<?> typeIn, BlockPos pos, BlockState state) {
         super(typeIn, pos, state);
         tier = ((TieredMillstoneBlock) state.getBlock()).getTier();
+    }
+
+    /**
+     * ULS 基准 8 RPM：每 8 RPM 记 1 点进度。
+     * 低于配方等级对应的最低转速时返回 0，石磨完全不工作（不是按 8 RPM 硬算）。
+     */
+    @Override
+    public int getProcessingSpeed() {
+        float speed = Math.abs(getSpeed());
+        int recipeTier = lastRecipe != null ? lastRecipe.getRecipeTier() : tier;
+        int minRpm = 8 << Math.max(0, recipeTier);
+        if (speed < minRpm) return 0;
+        return Mth.clamp((int) (speed / minRpm), 1, 512);
     }
 
     public void setupRecipe() {
