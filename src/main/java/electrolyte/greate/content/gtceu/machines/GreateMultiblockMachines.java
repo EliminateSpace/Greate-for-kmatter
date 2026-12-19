@@ -16,6 +16,7 @@ import com.simibubi.create.AllBlocks;
 import com.simibubi.create.Create;
 import com.simibubi.create.content.kinetics.mixer.MechanicalMixerBlock;
 import com.simibubi.create.content.kinetics.simpleRelays.CogWheelBlock;
+import electrolyte.greate.Greate;
 import electrolyte.greate.content.gtceu.machines.alloyfurnace.AlloyFurnaceMachine;
 import electrolyte.greate.content.kinetics.kinetichatch.KineticEnergyHatchBlock;
 import electrolyte.greate.content.kinetics.kinetichatch.KineticEnergyHatchBlockEntity;
@@ -91,9 +92,7 @@ public class GreateMultiblockMachines {
     public static final MultiblockMachineDefinition ALLOY_FURNACE = REGISTRATE
             .multiblock("alloy_furnace", AlloyFurnaceMachine::new)
             .langValue("Alloy Furnace")
-            .recipeTypes(GreateRecipeTypes.ALLOY_BALANCED_RECIPES,
-                    GreateRecipeTypes.ALLOY_EXCESS_A_RECIPES,
-                    GreateRecipeTypes.ALLOY_EXCESS_B_RECIPES)
+            .recipeType(GreateRecipeTypes.ALLOY_FURNACE_RECIPES)
             .appearanceBlock(AllBlocks.BRASS_CASING)
             .pattern(d -> {
                 var wall = blocks(AllBlocks.BRASS_CASING.get())
@@ -121,5 +120,6 @@ public class GreateMultiblockMachines {
             })
             .workableCasingModel(Create.asResource("block/brass_casing"),
                     Create.asResource("block/brass_casing"))
+            .simpleModel(Greate.id("block/alloy_furnace"))
             .register();
 }

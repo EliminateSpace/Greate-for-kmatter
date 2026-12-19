@@ -20,21 +20,9 @@ public class GreateRecipeTypes {
             .setProgressBar(GuiTextures.PROGRESS_BAR_WIREMILL, FillDirection.LEFT_TO_RIGHT)
             .setSound(GTSoundEntries.CHEMICAL);
 
-    // 合金炉：三种输入比例分开注册，避免 GT 配方查找表把“同样两种材料、不同数量”当成重复配方。
-    public static final GTRecipeType ALLOY_BALANCED_RECIPES = GTRecipeTypes.register("alloy_balanced", ELECTRIC)
-            .setMaxIOSize(2, 1, 0, 0)
-            .setEUIO(IO.IN)
-            .setProgressBar(GuiTextures.PROGRESS_BAR_MIXER, FillDirection.LEFT_TO_RIGHT)
-            .setSound(GTSoundEntries.MIXER);
-
-    public static final GTRecipeType ALLOY_EXCESS_A_RECIPES = GTRecipeTypes.register("alloy_excess_a", ELECTRIC)
-            .setMaxIOSize(2, 1, 0, 0)
-            .setEUIO(IO.IN)
-            .setProgressBar(GuiTextures.PROGRESS_BAR_MIXER, FillDirection.LEFT_TO_RIGHT)
-            .setSound(GTSoundEntries.MIXER);
-
-    public static final GTRecipeType ALLOY_EXCESS_B_RECIPES = GTRecipeTypes.register("alloy_excess_b", ELECTRIC)
-            .setMaxIOSize(2, 1, 0, 0)
+    // 合金炉：单一配方类型，三种比例用程序电路区分，避免机器出现三个模式页签。
+    public static final GTRecipeType ALLOY_FURNACE_RECIPES = GTRecipeTypes.register("alloy_furnace", ELECTRIC)
+            .setMaxIOSize(3, 1, 0, 0)
             .setEUIO(IO.IN)
             .setProgressBar(GuiTextures.PROGRESS_BAR_MIXER, FillDirection.LEFT_TO_RIGHT)
             .setSound(GTSoundEntries.MIXER);
