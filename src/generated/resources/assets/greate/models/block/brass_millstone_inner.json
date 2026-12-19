@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/millstone/inner",
+  "textures": {
+    "1_0": "greate:block/brass/axis",
+    "1_1": "greate:block/brass/axis_top",
+    "5": "greate:block/brass/millstone",
+    "particle": "greate:block/brass/axis"
+  }
+}

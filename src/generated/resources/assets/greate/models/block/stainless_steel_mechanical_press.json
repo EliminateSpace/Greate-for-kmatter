@@ -1,7 +1,11 @@
 {
   "parent": "create:block/mechanical_press/block",
   "textures": {
-    "4": "greate:block/mechanical_press_side",
-    "particle": "greate:block/mechanical_press_side"
+    "4": "greate:block/stainless_steel/mechanical_press_side",
+    "gearbox": "greate:block/stainless_steel_gearbox",
+    "gearbox_top": "greate:block/stainless_steel_gearbox_top",
+    "mechanical_press_bottom": "greate:block/stainless_steel/mechanical_press_bottom",
+    "mechanical_press_top": "greate:block/stainless_steel/mechanical_press_top",
+    "particle": "greate:block/stainless_steel/mechanical_press_side"
   }
 }

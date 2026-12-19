@@ -118,7 +118,7 @@ public class ModBlockEntityTypes {
 
     public static final BlockEntityEntry<KineticEnergyHatchBlockEntity> KINETIC_ENERGY_HATCH = GreateRegistries.REGISTRATE
             .blockEntity("kinetic_energy_hatch", KineticEnergyHatchBlockEntity::new)
-            .validBlocks(KineticEnergyHatches.LV)
+            .validBlocks(KineticEnergyHatches.LLS)
             .register();
 
     public static final BlockEntityEntry<TieredMillstoneBlockEntity> TIERED_MILLSTONE = GreateRegistries.REGISTRATE

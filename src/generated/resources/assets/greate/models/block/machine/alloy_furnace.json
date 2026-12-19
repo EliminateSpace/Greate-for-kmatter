@@ -1,0 +1,31 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "gtceu:machine",
+  "machine": "greate:alloy_furnace",
+  "variants": {
+    "is_formed=false,recipe_logic_status=idle": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "is_formed=false,recipe_logic_status=suspend": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "is_formed=false,recipe_logic_status=waiting": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "is_formed=false,recipe_logic_status=working": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "is_formed=true,recipe_logic_status=idle": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "is_formed=true,recipe_logic_status=suspend": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "is_formed=true,recipe_logic_status=waiting": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "is_formed=true,recipe_logic_status=working": {
+      "model": "greate:block/alloy_furnace"
+    }
+  }
+}

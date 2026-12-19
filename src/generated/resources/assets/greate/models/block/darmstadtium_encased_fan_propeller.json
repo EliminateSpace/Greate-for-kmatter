@@ -1,9 +1,0 @@
-{
-  "parent": "create:block/encased_fan/propeller",
-  "render_type": "minecraft:cutout_mipped",
-  "textures": {
-    "axis": "greate:block/darmstadtium/axis",
-    "axis_top": "greate:block/darmstadtium/axis_top",
-    "fan_blades": "greate:block/darmstadtium/fan_blades"
-  }
-}

@@ -2,6 +2,10 @@
   "parent": "create:block/mechanical_saw/vertical",
   "render_type": "minecraft:cutout_mipped",
   "textures": {
-    "andesite_casing_short": "greate:block/saw_side"
+    "andesite_casing_short": "greate:block/titanium/saw_side",
+    "gearbox": "greate:block/titanium_gearbox",
+    "gearbox_top": "greate:block/titanium_gearbox_top",
+    "mechanical_saw_top": "greate:block/titanium/saw_side",
+    "particle": "greate:block/titanium/saw_side"
   }
 }

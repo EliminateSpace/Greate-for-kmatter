@@ -1,4 +1,11 @@
 {
   "parent": "create:block/mechanical_saw/horizontal",
-  "render_type": "minecraft:cutout_mipped"
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "andesite_casing_short": "greate:block/naquadah_alloy/saw_side",
+    "encased_belt": "greate:block/naquadah_alloy/saw_side",
+    "gearbox": "greate:block/naquadah_alloy_gearbox",
+    "gearbox_top": "greate:block/naquadah_alloy_gearbox_top",
+    "particle": "greate:block/naquadah_alloy/saw_side"
+  }
 }

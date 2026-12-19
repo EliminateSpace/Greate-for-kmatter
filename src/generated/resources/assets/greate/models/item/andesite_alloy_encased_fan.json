@@ -1,6 +1,10 @@
 {
   "parent": "create:block/encased_fan/item",
   "textures": {
-    "fan_blades": "greate:block/andesite_alloy/fan_blades"
+    "3": "greate:block/andesite_alloy/funnel_frame",
+    "back": "greate:block/andesite_alloy_gearbox",
+    "fan_blades": "greate:block/andesite_alloy/fan_blades",
+    "fan_casing": "greate:block/andesite_alloy/fan_casing",
+    "fan_side": "greate:block/andesite_alloy/fan_side"
   }
 }

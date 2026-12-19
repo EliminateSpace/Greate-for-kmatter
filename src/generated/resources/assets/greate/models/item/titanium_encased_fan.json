@@ -1,6 +1,10 @@
 {
   "parent": "create:block/encased_fan/item",
   "textures": {
-    "fan_blades": "greate:block/titanium/fan_blades"
+    "3": "greate:block/titanium/funnel_frame",
+    "back": "greate:block/titanium_gearbox",
+    "fan_blades": "greate:block/titanium/fan_blades",
+    "fan_casing": "greate:block/titanium/fan_casing",
+    "fan_side": "greate:block/titanium/fan_side"
   }
 }

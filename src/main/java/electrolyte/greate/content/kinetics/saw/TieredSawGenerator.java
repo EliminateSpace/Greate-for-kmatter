@@ -44,10 +44,19 @@ public class TieredSawGenerator extends SawGenerator {
         prov.models().withExistingParent(ctx.getName() + "_blade_vertical_reversed", Create.asResource("block/mechanical_saw/blade_vertical_reversed")).renderType(CUTOUT_MIPPED)
                 .texture("stonecutter_saw", prov.modLoc("block/" + material + "/saw"));
 
-        prov.models().withExistingParent(ctx.getName() + "_horizontal", Create.asResource("block/mechanical_saw/horizontal")).renderType(CUTOUT_MIPPED);
+        prov.models().withExistingParent(ctx.getName() + "_horizontal", Create.asResource("block/mechanical_saw/horizontal")).renderType(CUTOUT_MIPPED)
+                .texture("gearbox", prov.modLoc("block/" + material + "_gearbox"))
+                .texture("gearbox_top", prov.modLoc("block/" + material + "_gearbox_top"))
+                .texture("andesite_casing_short", prov.modLoc("block/" + material + "/saw_side"))
+                .texture("encased_belt", prov.modLoc("block/" + material + "/saw_side"))
+                .texture("particle", prov.modLoc("block/" + material + "/saw_side"));
 
         prov.models().withExistingParent(ctx.getName() + "_vertical", Create.asResource("block/mechanical_saw/vertical")).renderType(CUTOUT_MIPPED)
-                .texture("andesite_casing_short", prov.modLoc("block/saw_side"));
+                .texture("gearbox", prov.modLoc("block/" + material + "_gearbox"))
+                .texture("gearbox_top", prov.modLoc("block/" + material + "_gearbox_top"))
+                .texture("andesite_casing_short", prov.modLoc("block/" + material + "/saw_side"))
+                .texture("mechanical_saw_top", prov.modLoc("block/" + material + "/saw_side"))
+                .texture("particle", prov.modLoc("block/" + material + "/saw_side"));
 
         prov.getVariantBuilder(ctx.getEntry()).forAllStates(state -> ConfiguredModel.builder()
                 .modelFile(getModel(ctx, prov, state))

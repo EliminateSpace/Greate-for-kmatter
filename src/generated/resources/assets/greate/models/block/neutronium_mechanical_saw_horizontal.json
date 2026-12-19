@@ -1,4 +1,11 @@
 {
   "parent": "create:block/mechanical_saw/horizontal",
-  "render_type": "minecraft:cutout_mipped"
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "andesite_casing_short": "greate:block/neutronium/saw_side",
+    "encased_belt": "greate:block/neutronium/saw_side",
+    "gearbox": "greate:block/neutronium_gearbox",
+    "gearbox_top": "greate:block/neutronium_gearbox_top",
+    "particle": "greate:block/neutronium/saw_side"
+  }
 }

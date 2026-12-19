@@ -1,9 +1,10 @@
 {
   "parent": "create:block/mechanical_mixer/item",
   "textures": {
+    "11": "greate:block/titanium/mechanical_press_top",
     "1_2": "greate:block/titanium/cogwheel",
-    "4": "greate:block/mechanical_mixer_base_side",
+    "4": "greate:block/titanium/mechanical_mixer_base_side",
     "6": "greate:block/titanium/mixer_head",
-    "particle": "greate:block/mechanical_mixer_base_side"
+    "particle": "greate:block/titanium/mechanical_mixer_base_side"
   }
 }

@@ -1,9 +1,10 @@
 {
   "parent": "create:block/mechanical_mixer/item",
   "textures": {
+    "11": "greate:block/stainless_steel/mechanical_press_top",
     "1_2": "greate:block/stainless_steel/cogwheel",
-    "4": "greate:block/mechanical_mixer_base_side",
+    "4": "greate:block/stainless_steel/mechanical_mixer_base_side",
     "6": "greate:block/stainless_steel/mixer_head",
-    "particle": "greate:block/mechanical_mixer_base_side"
+    "particle": "greate:block/stainless_steel/mechanical_mixer_base_side"
   }
 }

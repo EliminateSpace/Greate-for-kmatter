@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/mechanical_mixer/block",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "11": "greate:block/brass/mechanical_press_top",
+    "4": "greate:block/brass/mechanical_mixer_base_side",
+    "particle": "greate:block/brass/mechanical_mixer_base_side"
+  }
+}

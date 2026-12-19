@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "greate:block/lls_kinetic_energy_hatch"
+    },
+    "facing=down": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

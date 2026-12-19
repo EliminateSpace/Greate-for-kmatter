@@ -21,6 +21,7 @@ import electrolyte.greate.content.gtceu.machines.alloyfurnace.AlloyFurnaceMachin
 import electrolyte.greate.content.kinetics.kinetichatch.KineticEnergyHatchBlock;
 import electrolyte.greate.content.kinetics.kinetichatch.KineticEnergyHatchBlockEntity;
 import electrolyte.greate.registry.KineticEnergyHatches;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 
@@ -81,14 +82,14 @@ public class GreateMultiblockMachines {
                     .where('X', blocks(AllBlocks.ANDESITE_CASING.get())
                             .or(autoAbilities(d.getRecipeTypes()))
                             .or(custom(state -> state.getTileEntity() instanceof KineticEnergyHatchBlockEntity,
-                                    () -> new BlockInfo[]{BlockInfo.fromBlock(KineticEnergyHatches.LV.get())})))
+                                    () -> new BlockInfo[]{BlockInfo.fromBlock(KineticEnergyHatches.LLS.get())})))
                     .where('#', Predicates.air())
                     .build())
             .workableCasingModel(Create.asResource("block/andesite_casing"),
                     Create.asResource("block/andesite_casing"))
             .register();
 
-    /** 合金炉：5×3×5，黄铜机壳 + 两侧通透玻璃窗 + 2 输入 / 1 输出 / 1 动能能量仓。 */
+    /** 合金炉：5×5×4，黄铜机壳 + 两侧通透玻璃窗 + 2 输入 / 1 输出 / 1 动能能量仓。 */
     public static final MultiblockMachineDefinition ALLOY_FURNACE = REGISTRATE
             .multiblock("alloy_furnace", AlloyFurnaceMachine::new)
             .langValue("Alloy Furnace")
@@ -101,19 +102,21 @@ public class GreateMultiblockMachines {
                         .or(machines(GTMachines.ITEM_EXPORT_BUS[0])
                                 .setMinGlobalLimited(1).setMaxGlobalLimited(1));
                 return FactoryBlockPattern.start()
-                        // GT 的 aisle 是深度轴，aisle 内的字符串才是高度轴。
-                        // 这里把用户给的三层（y=底/中/顶）转成 3 个字符串，5 行转成 5 个 aisle。
-                        .aisle("AAAAA", "AAAAA", "AAAAA")
-                        .aisle("ABBBA", "W.K.W", "ABBBA")
-                        .aisle("ABBBA", "W.G.W", "ABGBA")
-                        .aisle("ABBBA", "W...W", "ABMBA")
-                        .aisle("AAAAA", "AACAA", "AAAAA")
+                        // 5×5×4：aisle 是深度，每个 aisle 内 4 个字符串是高度。
+                        // 第二层 z=3 是 E（动能仓，进轴面必须朝上），第三层 z=3 的 G 在它上方；
+                        // 第三层 z=0 的 G 在后墙，与外部的横向齿轮啮合作为动力入口。
+                        .aisle("AAAAA", "AAAAA", "AAGAA", "AAAAA")
+                        .aisle("ABBBA", "X...X", "X.G.X", "ABBBA")
+                        .aisle("ABBBA", "X...X", "X.M.X", "ABBBA")
+                        .aisle("ABBBA", "X.E.X", "X.G.X", "ABBBA")
+                        .aisle("AAAAA", "AACAA", "AAAAA", "AAAAA")
                         .where('A', wall)
                         .where('B', blocks(AllBlocks.BRASS_CASING.get()))
-                        .where('W', blocks(BuiltInRegistries.BLOCK.get(Create.asResource("framed_glass"))))
+                        .where('X', blocks(BuiltInRegistries.BLOCK.get(Create.asResource("framed_glass"))))
                         .where('C', controller(blocks(d.get())))
-                        .where('K', custom(state -> state.getBlockState().getBlock() instanceof KineticEnergyHatchBlock,
-                                () -> new BlockInfo[]{BlockInfo.fromBlock(KineticEnergyHatches.LV.get())}))
+                        .where('E', custom(state -> state.getBlockState().is(KineticEnergyHatches.LLS.get())
+                                        && state.getBlockState().getValue(KineticEnergyHatchBlock.FACING) == Direction.UP,
+                                () -> new BlockInfo[]{BlockInfo.fromBlock(KineticEnergyHatches.LLS.get())}))
                         .where('G', custom(state -> state.getBlockState().getBlock() instanceof CogWheelBlock cog
                                         && !cog.isLargeCog(),
                                 () -> new BlockInfo[]{BlockInfo.fromBlock(AllBlocks.COGWHEEL.get())}))

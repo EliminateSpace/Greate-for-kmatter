@@ -67,9 +67,13 @@ public class GreateBuilderTransformers {
     public static <B extends TieredMillstoneBlock, P> NonNullUnaryOperator<BlockBuilder<B, P>> tieredMillstone() {
         return b -> b.blockstate(tieredMillstoneProvider())
                 .item()
-                .model((c, p) ->
-                        p.withExistingParent(c.getName(), Create.asResource("block/millstone/item"))
-                            .texture("5", p.modLoc("block/" + c.getName().substring(0, c.getName().length() - 10) + "/millstone"))).build();
+                .model((c, p) -> {
+                    String material = c.getName().substring(0, c.getName().length() - 10);
+                    p.withExistingParent(c.getName(), Create.asResource("block/millstone/item"))
+                            .texture("5", p.modLoc("block/" + material + "/millstone"))
+                            .texture("0", p.modLoc("block/" + material + "_gearbox"))
+                            .texture("particle", p.modLoc("block/" + material + "_gearbox"));
+                }).build();
     }
 
     public static <B extends TieredCrushingWheelBlock, P> NonNullUnaryOperator<BlockBuilder<B, P>> tieredCrushingWheel() {
@@ -98,8 +102,12 @@ public class GreateBuilderTransformers {
                             .texture("0", p.modLoc("block/" + material + "/axis"))
                             .texture("1", p.modLoc("block/" + material + "/axis_top"))
                             .texture("mechanical_press_head", p.modLoc("block/" + material + "/mechanical_press_head"))
-                            .texture("8", p.modLoc("block/mechanical_press_side"))
-                            .texture("particle", p.modLoc("block/mechanical_press_side"));
+                            .texture("8", p.modLoc("block/" + material + "/mechanical_press_side"))
+                            .texture("particle", p.modLoc("block/" + material + "/mechanical_press_side"))
+                            .texture("gearbox", p.modLoc("block/" + material + "_gearbox"))
+                            .texture("gearbox_top", p.modLoc("block/" + material + "_gearbox_top"))
+                            .texture("mechanical_press_top", p.modLoc("block/" + material + "/mechanical_press_top"))
+                            .texture("mechanical_press_bottom", p.modLoc("block/" + material + "/mechanical_press_bottom"));
                 }).build();
     }
 
@@ -110,8 +118,9 @@ public class GreateBuilderTransformers {
                         String material = c.getName().substring(0, c.getName().length() - 17);
                         p.withExistingParent(c.getName(), Create.asResource("block/mechanical_mixer/item"))
                                 .texture("6", p.modLoc("block/" + material + "/mixer_head"))
-                                .texture("4", p.modLoc("block/mechanical_mixer_base_side"))
-                                .texture("particle", p.modLoc("block/mechanical_mixer_base_side"))
+                                .texture("4", p.modLoc("block/" + material + "/mechanical_mixer_base_side"))
+                                .texture("particle", p.modLoc("block/" + material + "/mechanical_mixer_base_side"))
+                                .texture("11", p.modLoc("block/" + material + "/mechanical_press_top"))
                                 .texture("1_2", p.modLoc("block/" + material + "/cogwheel"));
                     }).build();
     }
@@ -128,8 +137,13 @@ public class GreateBuilderTransformers {
     }
 
     public static void tieredSaw(DataGenContext<Item, BlockItem> ctx, RegistrateItemModelProvider prov) {
+        String material = ctx.getName().substring(0, ctx.getName().length() - 15);
         prov.withExistingParent(ctx.getName(), Create.asResource("block/mechanical_saw/item"))
-                .texture("stonecutter_saw", prov.modLoc("block/" + ctx.getName().substring(0, ctx.getName().length() - 15) + "/saw"));
+                .texture("stonecutter_saw", prov.modLoc("block/" + material + "/saw"))
+                .texture("gearbox", prov.modLoc("block/" + material + "_gearbox"))
+                .texture("gearbox_top", prov.modLoc("block/" + material + "_gearbox_top"))
+                .texture("andesite_casing_short", prov.modLoc("block/" + material + "/saw_side"))
+                .texture("particle", prov.modLoc("block/" + material + "/saw_side"));
     }
 
     public static <B extends TieredEncasedFanBlock, P> NonNullUnaryOperator<BlockBuilder<B, P>> tieredEncasedFan() {
@@ -138,7 +152,11 @@ public class GreateBuilderTransformers {
                 .model((c, p) -> {
                     String material = c.getName().substring(0, c.getName().length() - 12);
                     p.withExistingParent(c.getName(), Create.asResource("block/encased_fan/item"))
-                            .texture("fan_blades", p.modLoc("block/" + material + "/fan_blades"));
+                            .texture("fan_blades", p.modLoc("block/" + material + "/fan_blades"))
+                            .texture("fan_side", p.modLoc("block/" + material + "/fan_side"))
+                            .texture("fan_casing", p.modLoc("block/" + material + "/fan_casing"))
+                            .texture("back", p.modLoc("block/" + material + "_gearbox"))
+                            .texture("3", p.modLoc("block/" + material + "/funnel_frame"));
                 }).build();
     }
 }

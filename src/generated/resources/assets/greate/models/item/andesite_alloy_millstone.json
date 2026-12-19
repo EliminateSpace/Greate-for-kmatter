@@ -1,6 +1,8 @@
 {
   "parent": "create:block/millstone/item",
   "textures": {
-    "5": "greate:block/andesite_alloy/millstone"
+    "0": "greate:block/andesite_alloy_gearbox",
+    "5": "greate:block/andesite_alloy/millstone",
+    "particle": "greate:block/andesite_alloy_gearbox"
   }
 }

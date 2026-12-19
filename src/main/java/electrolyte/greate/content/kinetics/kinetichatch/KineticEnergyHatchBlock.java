@@ -1,22 +1,52 @@
 package electrolyte.greate.content.kinetics.kinetichatch;
 
+import com.simibubi.create.content.kinetics.base.IRotate;
+import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
-import com.simibubi.create.content.kinetics.simpleRelays.ShaftBlock;
 import electrolyte.greate.registry.ModBlockEntityTypes;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import org.jetbrains.annotations.Nullable;
 
 /**
- * 单方块动能能量仓原型。
- * 继承 Create 的 ShaftBlock，保证它能接入动力网络；
- * 外观/模型后续可以独立换成“能量仓”外壳，不影响动力逻辑。
+ * 单面进轴的动能能量仓：只有 FACING 那一面接传动杆，其余五面是完整机壳。
+ * 模型用完整方块 + 进轴面凸起面板，避免 ShaftBlock 只渲染部分侧面的问题。
+ * 放置时进轴面朝向玩家，可用 Create 扳手旋转。
  */
-public class KineticEnergyHatchBlock extends ShaftBlock {
+public class KineticEnergyHatchBlock extends Block implements EntityBlock, IRotate {
 
+    public static final DirectionProperty FACING = BlockStateProperties.FACING;
     private final KineticHatchTier hatchTier;
 
     public KineticEnergyHatchBlock(Properties properties, KineticHatchTier hatchTier) {
         super(properties);
         this.hatchTier = hatchTier;
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.UP));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(FACING);
+    }
+
+    @Nullable
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        return defaultBlockState().setValue(FACING, context.getNearestLookingDirection().getOpposite());
     }
 
     public KineticHatchTier getHatchTier() {
@@ -24,7 +54,44 @@ public class KineticEnergyHatchBlock extends ShaftBlock {
     }
 
     @Override
-    public BlockEntityType<? extends KineticBlockEntity> getBlockEntityType() {
-        return ModBlockEntityTypes.KINETIC_ENERGY_HATCH.get();
+    public boolean hasShaftTowards(LevelReader level, BlockPos pos, BlockState state, Direction face) {
+        return face == state.getValue(FACING);
+    }
+
+    @Override
+    public Direction.Axis getRotationAxis(BlockState state) {
+        return state.getValue(FACING).getAxis();
+    }
+
+    @Override
+    public InteractionResult onWrenched(BlockState state, UseOnContext context) {
+        if (context.getLevel().isClientSide) return InteractionResult.SUCCESS;
+        Direction next = switch (state.getValue(FACING)) {
+            case UP -> Direction.DOWN;
+            case DOWN -> Direction.NORTH;
+            case NORTH -> Direction.EAST;
+            case EAST -> Direction.SOUTH;
+            case SOUTH -> Direction.WEST;
+            case WEST -> Direction.UP;
+        };
+        context.getLevel().setBlock(context.getClickedPos(), state.setValue(FACING, next), 3);
+        IWrenchable.playRotateSound(context.getLevel(), context.getClickedPos());
+        return InteractionResult.SUCCESS;
+    }
+
+    @Nullable
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return ModBlockEntityTypes.KINETIC_ENERGY_HATCH.get().create(pos, state);
+    }
+
+    @Nullable
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        return (lvl, pos, st, be) -> {
+            if (be instanceof KineticBlockEntity kinetic) {
+                kinetic.tick();
+            }
+        };
     }
 }

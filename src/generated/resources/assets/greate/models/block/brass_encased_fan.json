@@ -1,0 +1,11 @@
+{
+  "parent": "create:block/encased_fan/block",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "3": "greate:block/brass/funnel_frame",
+    "back": "greate:block/brass_gearbox",
+    "fan_casing": "greate:block/brass/fan_casing",
+    "fan_side": "greate:block/brass/fan_side",
+    "particle": "greate:block/brass/fan_side"
+  }
+}

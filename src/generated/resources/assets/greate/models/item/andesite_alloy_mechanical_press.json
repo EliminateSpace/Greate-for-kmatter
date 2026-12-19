@@ -3,8 +3,12 @@
   "textures": {
     "0": "greate:block/andesite_alloy/axis",
     "1": "greate:block/andesite_alloy/axis_top",
-    "8": "greate:block/mechanical_press_side",
+    "8": "greate:block/andesite_alloy/mechanical_press_side",
+    "gearbox": "greate:block/andesite_alloy_gearbox",
+    "gearbox_top": "greate:block/andesite_alloy_gearbox_top",
+    "mechanical_press_bottom": "greate:block/andesite_alloy/mechanical_press_bottom",
     "mechanical_press_head": "greate:block/andesite_alloy/mechanical_press_head",
-    "particle": "greate:block/mechanical_press_side"
+    "mechanical_press_top": "greate:block/andesite_alloy/mechanical_press_top",
+    "particle": "greate:block/andesite_alloy/mechanical_press_side"
   }
 }

@@ -1,6 +1,10 @@
 {
   "parent": "create:block/encased_fan/item",
   "textures": {
-    "fan_blades": "greate:block/neutronium/fan_blades"
+    "3": "greate:block/neutronium/funnel_frame",
+    "back": "greate:block/neutronium_gearbox",
+    "fan_blades": "greate:block/neutronium/fan_blades",
+    "fan_casing": "greate:block/neutronium/fan_casing",
+    "fan_side": "greate:block/neutronium/fan_side"
   }
 }

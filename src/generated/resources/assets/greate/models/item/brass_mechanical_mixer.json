@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/mechanical_mixer/item",
+  "textures": {
+    "11": "greate:block/brass/mechanical_press_top",
+    "1_2": "greate:block/brass/cogwheel",
+    "4": "greate:block/brass/mechanical_mixer_base_side",
+    "6": "greate:block/brass/mixer_head",
+    "particle": "greate:block/brass/mechanical_mixer_base_side"
+  }
+}

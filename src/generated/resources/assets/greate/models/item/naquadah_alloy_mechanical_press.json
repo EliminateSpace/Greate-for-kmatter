@@ -3,8 +3,12 @@
   "textures": {
     "0": "greate:block/naquadah_alloy/axis",
     "1": "greate:block/naquadah_alloy/axis_top",
-    "8": "greate:block/mechanical_press_side",
+    "8": "greate:block/naquadah_alloy/mechanical_press_side",
+    "gearbox": "greate:block/naquadah_alloy_gearbox",
+    "gearbox_top": "greate:block/naquadah_alloy_gearbox_top",
+    "mechanical_press_bottom": "greate:block/naquadah_alloy/mechanical_press_bottom",
     "mechanical_press_head": "greate:block/naquadah_alloy/mechanical_press_head",
-    "particle": "greate:block/mechanical_press_side"
+    "mechanical_press_top": "greate:block/naquadah_alloy/mechanical_press_top",
+    "particle": "greate:block/naquadah_alloy/mechanical_press_side"
   }
 }

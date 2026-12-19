@@ -13,12 +13,12 @@ import net.minecraft.world.level.material.MapColor;
 
 public class KineticEnergyHatches {
 
-    public static final BlockEntry<KineticEnergyHatchBlock> LV = GreateRegistries.REGISTRATE
-            .block("lv_kinetic_energy_hatch", p -> new KineticEnergyHatchBlock(p, KineticHatchTier.LV))
+    public static final BlockEntry<KineticEnergyHatchBlock> LLS = GreateRegistries.REGISTRATE
+            .block("lls_kinetic_energy_hatch", p -> new KineticEnergyHatchBlock(p, KineticHatchTier.LLS))
             .initialProperties(SharedProperties::stone)
-            .properties(p -> p.noOcclusion().mapColor(MapColor.METAL))
+            .properties(p -> p.mapColor(MapColor.METAL))
             .transform(TagGen.axeOrPickaxe())
-            .onRegister(block -> PartAbility.INPUT_ENERGY.register(KineticHatchTier.LV.gtTier(), block))
+            .onRegister(block -> PartAbility.INPUT_ENERGY.register(KineticHatchTier.LLS.gtTier(), block))
             .blockstate(NonNullBiConsumer.noop())
             .item()
             .model(NonNullBiConsumer.noop()).build()

@@ -1,6 +1,8 @@
 {
   "parent": "create:block/millstone/item",
   "textures": {
-    "5": "greate:block/aluminium/millstone"
+    "0": "greate:block/aluminium_gearbox",
+    "5": "greate:block/aluminium/millstone",
+    "particle": "greate:block/aluminium_gearbox"
   }
 }

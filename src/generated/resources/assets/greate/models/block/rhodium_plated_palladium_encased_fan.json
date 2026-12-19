@@ -1,4 +1,11 @@
 {
   "parent": "create:block/encased_fan/block",
-  "render_type": "minecraft:cutout_mipped"
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "3": "greate:block/rhodium_plated_palladium/funnel_frame",
+    "back": "greate:block/rhodium_plated_palladium_gearbox",
+    "fan_casing": "greate:block/rhodium_plated_palladium/fan_casing",
+    "fan_side": "greate:block/rhodium_plated_palladium/fan_side",
+    "particle": "greate:block/rhodium_plated_palladium/fan_side"
+  }
 }

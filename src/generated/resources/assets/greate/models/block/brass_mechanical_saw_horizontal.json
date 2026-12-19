@@ -1,0 +1,11 @@
+{
+  "parent": "create:block/mechanical_saw/horizontal",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "andesite_casing_short": "greate:block/brass/saw_side",
+    "encased_belt": "greate:block/brass/saw_side",
+    "gearbox": "greate:block/brass_gearbox",
+    "gearbox_top": "greate:block/brass_gearbox_top",
+    "particle": "greate:block/brass/saw_side"
+  }
+}

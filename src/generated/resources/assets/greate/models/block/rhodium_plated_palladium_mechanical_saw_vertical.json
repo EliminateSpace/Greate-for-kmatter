@@ -2,6 +2,10 @@
   "parent": "create:block/mechanical_saw/vertical",
   "render_type": "minecraft:cutout_mipped",
   "textures": {
-    "andesite_casing_short": "greate:block/saw_side"
+    "andesite_casing_short": "greate:block/rhodium_plated_palladium/saw_side",
+    "gearbox": "greate:block/rhodium_plated_palladium_gearbox",
+    "gearbox_top": "greate:block/rhodium_plated_palladium_gearbox_top",
+    "mechanical_saw_top": "greate:block/rhodium_plated_palladium/saw_side",
+    "particle": "greate:block/rhodium_plated_palladium/saw_side"
   }
 }

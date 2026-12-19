@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/crushing_wheel/textures",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "axis": "greate:block/brass/axis",
+    "axis_top": "greate:block/brass/axis_top"
+  }
+}

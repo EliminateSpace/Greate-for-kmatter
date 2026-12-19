@@ -1,6 +1,10 @@
 {
   "parent": "create:block/mechanical_saw/item",
   "textures": {
+    "andesite_casing_short": "greate:block/naquadah_alloy/saw_side",
+    "gearbox": "greate:block/naquadah_alloy_gearbox",
+    "gearbox_top": "greate:block/naquadah_alloy_gearbox_top",
+    "particle": "greate:block/naquadah_alloy/saw_side",
     "stonecutter_saw": "greate:block/naquadah_alloy/saw"
   }
 }

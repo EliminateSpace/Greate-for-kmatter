@@ -1,0 +1,11 @@
+{
+  "parent": "create:block/mechanical_press/block",
+  "textures": {
+    "4": "greate:block/brass/mechanical_press_side",
+    "gearbox": "greate:block/brass_gearbox",
+    "gearbox_top": "greate:block/brass_gearbox_top",
+    "mechanical_press_bottom": "greate:block/brass/mechanical_press_bottom",
+    "mechanical_press_top": "greate:block/brass/mechanical_press_top",
+    "particle": "greate:block/brass/mechanical_press_side"
+  }
+}

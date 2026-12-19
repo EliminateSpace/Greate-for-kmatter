@@ -1,3 +1,8 @@
 {
-  "parent": "create:block/millstone/block"
+  "parent": "create:block/millstone/block",
+  "textures": {
+    "0": "greate:block/neutronium_gearbox",
+    "5": "greate:block/neutronium/millstone",
+    "particle": "greate:block/neutronium_gearbox"
+  }
 }

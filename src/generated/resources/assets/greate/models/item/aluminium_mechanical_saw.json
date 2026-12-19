@@ -1,6 +1,10 @@
 {
   "parent": "create:block/mechanical_saw/item",
   "textures": {
+    "andesite_casing_short": "greate:block/aluminium/saw_side",
+    "gearbox": "greate:block/aluminium_gearbox",
+    "gearbox_top": "greate:block/aluminium_gearbox_top",
+    "particle": "greate:block/aluminium/saw_side",
     "stonecutter_saw": "greate:block/aluminium/saw"
   }
 }

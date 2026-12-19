@@ -1,4 +1,11 @@
 {
   "parent": "create:block/encased_fan/block",
-  "render_type": "minecraft:cutout_mipped"
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "3": "greate:block/andesite_alloy/funnel_frame",
+    "back": "greate:block/andesite_alloy_gearbox",
+    "fan_casing": "greate:block/andesite_alloy/fan_casing",
+    "fan_side": "greate:block/andesite_alloy/fan_side",
+    "particle": "greate:block/andesite_alloy/fan_side"
+  }
 }

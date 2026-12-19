@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/encased_fan/item",
+  "textures": {
+    "3": "greate:block/brass/funnel_frame",
+    "back": "greate:block/brass_gearbox",
+    "fan_blades": "greate:block/brass/fan_blades",
+    "fan_casing": "greate:block/brass/fan_casing",
+    "fan_side": "greate:block/brass/fan_side"
+  }
+}
