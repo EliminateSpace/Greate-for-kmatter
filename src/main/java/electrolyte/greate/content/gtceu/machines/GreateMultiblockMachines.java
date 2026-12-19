@@ -18,7 +18,6 @@ import com.simibubi.create.content.kinetics.mixer.MechanicalMixerBlock;
 import com.simibubi.create.content.kinetics.simpleRelays.CogWheelBlock;
 import electrolyte.greate.Greate;
 import electrolyte.greate.content.gtceu.machines.alloyfurnace.AlloyFurnaceMachine;
-import electrolyte.greate.content.kinetics.kinetichatch.KineticEnergyHatchBlock;
 import electrolyte.greate.content.kinetics.kinetichatch.KineticEnergyHatchBlockEntity;
 import electrolyte.greate.registry.KineticEnergyHatches;
 import net.minecraft.core.Direction;
@@ -114,9 +113,10 @@ public class GreateMultiblockMachines {
                         .where('B', blocks(AllBlocks.BRASS_CASING.get()))
                         .where('X', blocks(BuiltInRegistries.BLOCK.get(Create.asResource("framed_glass"))))
                         .where('C', controller(blocks(d.get())))
-                        .where('E', custom(state -> state.getBlockState().is(KineticEnergyHatches.LLS.get())
-                                        && state.getBlockState().getValue(KineticEnergyHatchBlock.FACING) == Direction.UP,
-                                () -> new BlockInfo[]{BlockInfo.fromBlock(KineticEnergyHatches.LLS.get())}))
+                        // 不能在这里限制 FACING=UP：GT 的结构预览会调用 resetFacing
+                        // 把所有带 FACING 的方块转向相邻方块，限制朝上会让预览判定失败并崩溃。
+                        // 实际发电仍要求进轴面朝上，玩家用扳手调整即可。
+                        .where('E', blocks(KineticEnergyHatches.LLS.get()))
                         .where('G', custom(state -> state.getBlockState().getBlock() instanceof CogWheelBlock cog
                                         && !cog.isLargeCog(),
                                 () -> new BlockInfo[]{BlockInfo.fromBlock(AllBlocks.COGWHEEL.get())}))
