@@ -47,30 +47,6 @@
     },
     "facing=west,upwards_facing=west": {
       "model": "greate:block/alloy_furnace"
-    },
-    "facing=up,upwards_facing=north": {
-      "model": "greate:block/alloy_furnace"
-    },
-    "facing=up,upwards_facing=east": {
-      "model": "greate:block/alloy_furnace"
-    },
-    "facing=up,upwards_facing=south": {
-      "model": "greate:block/alloy_furnace"
-    },
-    "facing=up,upwards_facing=west": {
-      "model": "greate:block/alloy_furnace"
-    },
-    "facing=down,upwards_facing=north": {
-      "model": "greate:block/alloy_furnace"
-    },
-    "facing=down,upwards_facing=east": {
-      "model": "greate:block/alloy_furnace"
-    },
-    "facing=down,upwards_facing=south": {
-      "model": "greate:block/alloy_furnace"
-    },
-    "facing=down,upwards_facing=west": {
-      "model": "greate:block/alloy_furnace"
     }
   }
 }

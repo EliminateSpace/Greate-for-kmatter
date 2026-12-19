@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "facing=north,upwards_facing=north": {
+      "model": "greate:block/kinetic_test"
+    },
+    "facing=north,upwards_facing=east": {
+      "model": "greate:block/kinetic_test"
+    },
+    "facing=north,upwards_facing=south": {
+      "model": "greate:block/kinetic_test"
+    },
+    "facing=north,upwards_facing=west": {
+      "model": "greate:block/kinetic_test"
+    },
+    "facing=east,upwards_facing=north": {
+      "model": "greate:block/kinetic_test"
+    },
+    "facing=east,upwards_facing=east": {
+      "model": "greate:block/kinetic_test"
+    },
+    "facing=east,upwards_facing=south": {
+      "model": "greate:block/kinetic_test"
+    },
+    "facing=east,upwards_facing=west": {
+      "model": "greate:block/kinetic_test"
+    },
+    "facing=south,upwards_facing=north": {
+      "model": "greate:block/kinetic_test"
+    },
+    "facing=south,upwards_facing=east": {
+      "model": "greate:block/kinetic_test"
+    },
+    "facing=south,upwards_facing=south": {
+      "model": "greate:block/kinetic_test"
+    },
+    "facing=south,upwards_facing=west": {
+      "model": "greate:block/kinetic_test"
+    },
+    "facing=west,upwards_facing=north": {
+      "model": "greate:block/kinetic_test"
+    },
+    "facing=west,upwards_facing=east": {
+      "model": "greate:block/kinetic_test"
+    },
+    "facing=west,upwards_facing=south": {
+      "model": "greate:block/kinetic_test"
+    },
+    "facing=west,upwards_facing=west": {
+      "model": "greate:block/kinetic_test"
+    }
+  }
+}
