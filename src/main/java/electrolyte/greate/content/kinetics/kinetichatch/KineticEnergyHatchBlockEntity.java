@@ -43,6 +43,8 @@ public class KineticEnergyHatchBlockEntity extends KineticBlockEntity implements
     private final MultiManagedStorage rootStorage = new MultiManagedStorage();
 
     private MachineRenderState renderState;
+    private float syncedStressImpact = 0.0f;
+    private float lastSyncedImpact = -1.0f;
 
     public KineticEnergyHatchBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -71,6 +73,11 @@ public class KineticEnergyHatchBlockEntity extends KineticBlockEntity implements
             if (energyContainer.getEnergyStored() > capacity) {
                 energyContainer.setEnergyStored(capacity);
             }
+        }
+        float impact = calculateStressApplied();
+        if (impact != lastSyncedImpact) {
+            lastSyncedImpact = impact;
+            sendData();
         }
         if (capacity <= 0) {
             energyContainer.setEnergyStored(0L);
@@ -145,6 +152,7 @@ public class KineticEnergyHatchBlockEntity extends KineticBlockEntity implements
         super.write(tag, clientPacket);
         tag.putLong("KmEu", energyContainer.getEnergyStored());
         tag.putLong("KmEuCap", energyContainer.getEnergyCapacity());
+        tag.putFloat("KmImpact", calculateStressApplied());
     }
 
     @Override
@@ -157,10 +165,17 @@ public class KineticEnergyHatchBlockEntity extends KineticBlockEntity implements
         if (tag.contains("KmEu")) {
             energyContainer.setEnergyStored(tag.getLong("KmEu"));
         }
+        if (tag.contains("KmImpact")) {
+            syncedStressImpact = tag.getFloat("KmImpact");
+            lastSyncedImpact = syncedStressImpact;
+        }
     }
 
     @Override
     public float calculateStressApplied() {
+        if (level != null && level.isClientSide) {
+            return syncedStressImpact;
+        }
         boolean activeOrStarting = activeRecipeLogic() != null || hasInputItems();
         float impact = activeOrStarting ? tier.stressImpact() : 0.0f;
         this.lastStressApplied = impact;
@@ -170,8 +185,6 @@ public class KineticEnergyHatchBlockEntity extends KineticBlockEntity implements
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         boolean added = super.addToGoggleTooltip(tooltip, isPlayerSneaking);
-        tooltip.add(Component.literal("转速: " + String.format("%.1f", getSpeed()) + " RPM"));
-        tooltip.add(Component.literal("应力影响: " + calculateStressApplied() + " SU/RPM"));
         tooltip.add(Component.literal("EU: " + energyContainer.getEnergyStored()
                 + " / " + energyContainer.getEnergyCapacity()));
         return true;
