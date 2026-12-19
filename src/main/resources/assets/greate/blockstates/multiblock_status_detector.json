@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "pulse_mode=true": {
+      "model": "greate:block/multiblock_status_detector"
+    },
+    "pulse_mode=false": {
+      "model": "greate:block/multiblock_status_detector"
+    }
+  }
+}

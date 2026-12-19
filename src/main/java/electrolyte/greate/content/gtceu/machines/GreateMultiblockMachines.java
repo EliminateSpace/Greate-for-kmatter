@@ -20,6 +20,7 @@ import electrolyte.greate.Greate;
 import electrolyte.greate.content.gtceu.machines.alloyfurnace.AlloyFurnaceMachine;
 import electrolyte.greate.content.kinetics.kinetichatch.KineticEnergyHatchBlockEntity;
 import electrolyte.greate.registry.KineticEnergyHatches;
+import electrolyte.greate.registry.MultiblockStatusDetectors;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -99,7 +100,9 @@ public class GreateMultiblockMachines {
                         .or(machines(GTMachines.ITEM_IMPORT_BUS[0])
                                 .setMinGlobalLimited(2).setMaxGlobalLimited(2))
                         .or(machines(GTMachines.ITEM_EXPORT_BUS[0])
-                                .setMinGlobalLimited(1).setMaxGlobalLimited(1));
+                                .setMinGlobalLimited(1).setMaxGlobalLimited(1))
+                        // 状态检测器只能占 A 位置（外壳），最多 2 个
+                        .or(blocks(MultiblockStatusDetectors.STATUS_DETECTOR.get()).setMaxGlobalLimited(2));
                 return FactoryBlockPattern.start()
                         // 5×5×4：aisle 是深度，每个 aisle 内 4 个字符串是高度。
                         // 第二层 z=3 是 E（动能仓，进轴面必须朝上），第三层 z=3 的 G 在它上方；

@@ -56,6 +56,7 @@ public final class GreateRegistries {
 		Windows.register();
 		ModBlockEntityTypes.register();
 		KineticEnergyHatches.register();
+		MultiblockStatusDetectors.register();
 	}
 
 	@SubscribeEvent

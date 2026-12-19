@@ -14,6 +14,7 @@ import com.gregtechceu.gtceu.common.item.IntCircuitBehaviour;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.ItemBusPartMachine;
+import electrolyte.greate.content.gtceu.machines.statusdetector.MultiblockStatusDetectorBlockEntity;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -77,6 +78,18 @@ public class AlloyFurnaceRecipeLogic extends RecipeLogic {
      * 所以必须在每次 setupRecipe 时也把电路纠正到配方需要的编号。
      * 否则之前误设成 3 的电路会一直留在总线里。
      */
+    @Override
+    public void onRecipeFinish() {
+        super.onRecipeFinish();
+        if (machine instanceof WorkableMultiblockMachine workable) {
+            for (IMultiPart part : workable.getParts()) {
+                if (part instanceof MultiblockStatusDetectorBlockEntity.DetectorMetaMachine detector) {
+                    detector.pulse();
+                }
+            }
+        }
+    }
+
     @Override
     public void setupRecipe(GTRecipe recipe) {
         int required = requiredCircuit(recipe);
