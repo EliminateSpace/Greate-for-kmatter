@@ -185,7 +185,8 @@ public class KineticEnergyHatchBlockEntity extends KineticBlockEntity implements
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
         boolean added = super.addToGoggleTooltip(tooltip, isPlayerSneaking);
-        tooltip.add(Component.literal("EU: " + energyContainer.getEnergyStored()
+        // 与 Create forGoggles 的 4px 基础缩进对齐（一个空格）
+        tooltip.add(Component.literal(" EU: " + energyContainer.getEnergyStored()
                 + " / " + energyContainer.getEnergyCapacity()));
         return true;
     }
