@@ -1,0 +1,76 @@
+{
+  "variants": {
+    "facing=north,upwards_facing=north": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "facing=north,upwards_facing=east": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "facing=north,upwards_facing=south": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "facing=north,upwards_facing=west": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "facing=east,upwards_facing=north": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "facing=east,upwards_facing=east": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "facing=east,upwards_facing=south": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "facing=east,upwards_facing=west": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "facing=south,upwards_facing=north": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "facing=south,upwards_facing=east": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "facing=south,upwards_facing=south": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "facing=south,upwards_facing=west": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "facing=west,upwards_facing=north": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "facing=west,upwards_facing=east": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "facing=west,upwards_facing=south": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "facing=west,upwards_facing=west": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "facing=up,upwards_facing=north": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "facing=up,upwards_facing=east": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "facing=up,upwards_facing=south": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "facing=up,upwards_facing=west": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "facing=down,upwards_facing=north": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "facing=down,upwards_facing=east": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "facing=down,upwards_facing=south": {
+      "model": "greate:block/alloy_furnace"
+    },
+    "facing=down,upwards_facing=west": {
+      "model": "greate:block/alloy_furnace"
+    }
+  }
+}
