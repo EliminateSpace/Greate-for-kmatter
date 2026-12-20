@@ -33,10 +33,19 @@ public enum CasingCTType implements CTType {
         return AllCTTypes.OMNIDIRECTIONAL.getContextRequirement();
     }
 
+    /**
+     * 完全连接时不要用索引 0：图集里 (0,0) 紧挨着带边框的 tile，mipmap/线性采样会从相邻
+     * tile 渗入深色边框像素，在平面接缝处形成黑边。这里改用四周都是内部纹理的中间 tile (4,4)。
+     */
+    private static final int FULLY_CONNECTED_INDEX = 4 * 8 + 4;
+
     @Override
     public int getTextureIndex(CTContext context) {
         if (!context.up && !context.down && !context.left && !context.right) {
             return -1;
+        }
+        if (context.up && context.down && context.left && context.right) {
+            return FULLY_CONNECTED_INDEX;
         }
         return AllCTTypes.OMNIDIRECTIONAL.getTextureIndex(context);
     }
