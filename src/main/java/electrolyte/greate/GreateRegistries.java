@@ -44,10 +44,10 @@ public final class GreateRegistries {
 		Cogwheels.register();
 		CrushingWheels.register();
 		EncasedFans.register();
-		Gearboxes.register();
 		Girders.register();
 		MechanicalPresses.register();
 		Casings.register();
+		Gearboxes.register();
 		Deployers.register();
 		SequencedGearshifts.register();
 		MechanicalMixers.register();

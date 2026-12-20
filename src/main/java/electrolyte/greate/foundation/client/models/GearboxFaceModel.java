@@ -10,15 +10,13 @@ import java.util.Set;
 /**
  * 为特殊齿轮箱生成面类型正确的方块模型：
  * - 有传动杆的面：2px 机壳边框 + 向下凹 2px 的 #1 核心面板（黑色轴孔）。
- * - 无传动杆的面：2px 机壳边框 + 与边框齐平的机壳中心板。
- * 这样每个面的“透明/不透明”观感都由它到底是轴面还是盲板决定。
+ * - 无传动杆的面：完整机壳面，与机壳使用同一张贴图和 UV 分区，方便机壳 CTM 无缝融合。
+ * 边框外露面按原版方块面的朝向投影到机壳贴图，内部凹槽面使用 #1 贴图，避免被机壳 CTM 误替换。
  */
 public final class GearboxFaceModel {
 
-    private static final float[] CORNER_UV = {0, 0, 2, 2};
-    private static final float[] EDGE_X_UV = {0, 0, 12, 2};
-    private static final float[] EDGE_Y_UV = {0, 0, 2, 12};
-    private static final float[] CENTER_UV = {2, 2, 14, 14};
+    private static final float[] CORE_UV = {2, 2, 14, 14};
+    private static final float[] INNER_UV = {2, 2, 4, 4};
 
     private GearboxFaceModel() {
     }
@@ -54,7 +52,7 @@ public final class GearboxFaceModel {
                     float x0 = x == 0 ? 0 : 14;
                     float y0 = y == 0 ? 0 : 14;
                     float z0 = z == 0 ? 0 : 14;
-                    addCuboid(elements, x0, y0, z0, x0 + 2, y0 + 2, z0 + 2, CORNER_UV, "#0", null);
+                    addFrameCuboid(elements, x0, y0, z0, x0 + 2, y0 + 2, z0 + 2);
                 }
             }
         }
@@ -64,21 +62,21 @@ public final class GearboxFaceModel {
             for (int z = 0; z <= 1; z++) {
                 float y0 = y == 0 ? 0 : 14;
                 float z0 = z == 0 ? 0 : 14;
-                addCuboid(elements, 2, y0, z0, 14, y0 + 2, z0 + 2, EDGE_X_UV, "#0", null);
+                addFrameCuboid(elements, 2, y0, z0, 14, y0 + 2, z0 + 2);
             }
         }
         for (int x = 0; x <= 1; x++) {
             for (int z = 0; z <= 1; z++) {
                 float x0 = x == 0 ? 0 : 14;
                 float z0 = z == 0 ? 0 : 14;
-                addCuboid(elements, x0, 2, z0, x0 + 2, 14, z0 + 2, EDGE_Y_UV, "#0", null);
+                addFrameCuboid(elements, x0, 2, z0, x0 + 2, 14, z0 + 2);
             }
         }
         for (int x = 0; x <= 1; x++) {
             for (int y = 0; y <= 1; y++) {
                 float x0 = x == 0 ? 0 : 14;
                 float y0 = y == 0 ? 0 : 14;
-                addCuboid(elements, x0, y0, 2, x0 + 2, y0 + 2, 14, EDGE_Y_UV, "#0", null);
+                addFrameCuboid(elements, x0, y0, 2, x0 + 2, y0 + 2, 14);
             }
         }
     }
@@ -113,7 +111,7 @@ public final class GearboxFaceModel {
             }
             default -> throw new IllegalStateException();
         }
-        addCuboid(elements, from[0], from[1], from[2], to[0], to[1], to[2], CENTER_UV, "#0", face);
+        addCuboid(elements, from[0], from[1], from[2], to[0], to[1], to[2], projectedUv(face, from[0], from[1], from[2], to[0], to[1], to[2]), "#0", face);
     }
 
     private static void addCorePanel(JsonArray elements, Direction face) {
@@ -146,7 +144,58 @@ public final class GearboxFaceModel {
             }
             default -> throw new IllegalStateException();
         }
-        addCuboid(elements, from[0], from[1], from[2], to[0], to[1], to[2], CENTER_UV, "#1", face);
+        addCuboid(elements, from[0], from[1], from[2], to[0], to[1], to[2], CORE_UV, "#1", face);
+    }
+
+    /**
+     * 边框小方块：外露面使用机壳贴图并按世界坐标投影（与 cube_all 的朝向一致，机壳 CTM 可无缝替换）；
+     * 其余面（主要是轴面孔的凹槽侧壁）使用 #1 传动箱贴图，避免被机壳 CTM 误当成机壳面替换。
+     */
+    private static void addFrameCuboid(JsonArray elements, float x0, float y0, float z0,
+                                      float x1, float y1, float z1) {
+        JsonObject element = new JsonObject();
+        element.add("from", floatArray(x0, y0, z0));
+        element.add("to", floatArray(x1, y1, z1));
+
+        JsonObject faces = new JsonObject();
+        for (Direction face : Direction.values()) {
+            JsonObject faceObj = new JsonObject();
+            if (isOuterFace(face, x0, y0, z0, x1, y1, z1)) {
+                faceObj.add("uv", floatArray(projectedUv(face, x0, y0, z0, x1, y1, z1)));
+                faceObj.addProperty("texture", "#0");
+            } else {
+                faceObj.add("uv", floatArray(INNER_UV.clone()));
+                faceObj.addProperty("texture", "#1");
+            }
+            faces.add(faceName(face), faceObj);
+        }
+        element.add("faces", faces);
+        elements.add(element);
+    }
+
+    private static boolean isOuterFace(Direction face, float x0, float y0, float z0,
+                                       float x1, float y1, float z1) {
+        return switch (face) {
+            case NORTH -> z0 == 0;
+            case SOUTH -> z1 == 16;
+            case WEST -> x0 == 0;
+            case EAST -> x1 == 16;
+            case DOWN -> y0 == 0;
+            case UP -> y1 == 16;
+        };
+    }
+
+    /** 与 BlockFaceUV 的方块面朝向一致，返回该小面在 16x16 机壳贴图上的 UV 区域。 */
+    private static float[] projectedUv(Direction face, float x0, float y0, float z0,
+                                       float x1, float y1, float z1) {
+        return switch (face) {
+            case NORTH -> new float[]{16 - x1, 16 - y1, 16 - x0, 16 - y0};
+            case SOUTH -> new float[]{x0, 16 - y1, x1, 16 - y0};
+            case WEST -> new float[]{z0, 16 - y1, z1, 16 - y0};
+            case EAST -> new float[]{16 - z1, 16 - y1, 16 - z0, 16 - y0};
+            case UP -> new float[]{x0, z0, x1, z1};
+            case DOWN -> new float[]{x0, 16 - z1, x1, 16 - z0};
+        };
     }
 
     private static void addCuboid(JsonArray elements, float x0, float y0, float z0,

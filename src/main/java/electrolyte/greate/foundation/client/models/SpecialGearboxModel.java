@@ -7,6 +7,7 @@ import com.simibubi.create.Create;
 import com.simibubi.create.content.kinetics.simpleRelays.ShaftBlock;
 import electrolyte.greate.Greate;
 import electrolyte.greate.content.kinetics.gearbox.TieredElbowGearboxBlock;
+import electrolyte.greate.registry.Casings;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.data.models.blockstates.MultiVariantGenerator;
@@ -53,7 +54,7 @@ public record SpecialGearboxModel(Block block, Material material, String suffix,
         ResourceLocation modelId = Greate.id("block/" + model.material().getName() + "/");
         ResourceLocation modelIdNoBlock = Greate.id(model.material().getName() + "/");
         ResourceLocation blockModel = modelId.withSuffix(model.suffix());
-        ResourceLocation casing = casingTexture(model.material().getName());
+        ResourceLocation casing = Casings.casingTextureFor(model.material());
         ResourceLocation gearboxTex = Greate.id("block/" + model.material().getName() + "_gearbox");
         String gearbox = gearboxTex.toString();
 
@@ -72,6 +73,8 @@ public record SpecialGearboxModel(Block block, Material material, String suffix,
 
         GTDynamicResourcePack.addItemModel(blockId, new ExtendedDelegatedModel(Create.asResource("block/gearbox/item"),
                 Map.of("particle", modelId.withSuffix("axis"),
+                        "0", casing,
+                        "1", gearboxTex,
                         "1_0", modelId.withSuffix("axis"),
                         "1_1", modelId.withSuffix("axis_top"))));
 
@@ -80,7 +83,9 @@ public record SpecialGearboxModel(Block block, Material material, String suffix,
                     new ExtendedDelegatedModel(Create.asResource("block/gearbox/item_vertical"),
                             Map.of("particle", modelId.withSuffix("axis"),
                                     "0", modelId.withSuffix("axis"),
-                                    "1", modelId.withSuffix("axis_top"))));
+                                    "1", modelId.withSuffix("axis_top"),
+                                    "gearbox_top", casing,
+                                    "gearbox", gearboxTex)));
         }
 
         if (model.kind() == Kind.ELBOW) {
@@ -137,9 +142,5 @@ public record SpecialGearboxModel(Block block, Material material, String suffix,
                 + (a.ordinal() <= b.ordinal() ? b : a).getName();
     }
 
-    private static ResourceLocation casingTexture(String material) {
-        if ("andesite_alloy".equals(material)) return Create.asResource("block/andesite_casing");
-        if ("brass".equals(material)) return Greate.id("block/brass_casing");
-        return Greate.id("block/" + material + "_casing");
-    }
+
 }

@@ -20,7 +20,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraftforge.api.distmarker.Dist;
-import electrolyte.greate.foundation.client.models.SimpleCasingCTBehaviour;
+import com.simibubi.create.content.decoration.encasing.EncasedCTBehaviour;
 import com.simibubi.create.foundation.block.connected.CTModel;
 import com.simibubi.create.foundation.block.connected.CTSpriteShiftEntry;
 import com.simibubi.create.foundation.model.ModelSwapper;
@@ -99,7 +99,7 @@ class GreateModClientEvents {
             CTSpriteShiftEntry shift = Casings.CASING_SHIFTS.get(material);
             if (shift == null) return;
             Block block = entry.get();
-            SimpleCasingCTBehaviour behaviour = new SimpleCasingCTBehaviour(shift);
+            EncasedCTBehaviour behaviour = new EncasedCTBehaviour(shift);
             for (ModelResourceLocation location : ModelSwapper.getAllBlockStateModelLocations(block)) {
                 BakedModel original = models.get(location);
                 if (original == null || original instanceof CTModel) continue;
@@ -140,6 +140,9 @@ class GreateModClientEvents {
 
     @SubscribeEvent
     public static void clientSetup(FMLClientSetupEvent event) {
+        // Greate 分级机壳注册到 Create 机壳连接表，齿轮箱的完整面才能和对应机壳融合
+        Casings.CASINGS.forEach((material, entry) ->
+                CreateClient.CASING_CONNECTIVITY.makeCasing(entry.get(), Casings.shiftFor(material)));
         // 让普通黄铜机壳的 CTM 把这两个部件当成机壳，墙面不会在它们周围画边框
         CreateClient.CASING_CONNECTIVITY.makeCasing(MultiblockStatusDetectors.STATUS_DETECTOR.get(), AllSpriteShifts.BRASS_CASING);
         CreateClient.CASING_CONNECTIVITY.makeCasing(KineticEnergyHatches.LLS.get(), AllSpriteShifts.BRASS_CASING);

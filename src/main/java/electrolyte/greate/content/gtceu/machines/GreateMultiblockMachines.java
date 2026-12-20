@@ -106,11 +106,11 @@ public class GreateMultiblockMachines {
                         .or(blocks(MultiblockStatusDetectors.STATUS_DETECTOR.get()).setMaxGlobalLimited(2));
                 return FactoryBlockPattern.start()
                         // 5×5×4：aisle 是深度，每个 aisle 内 4 个字符串是高度。
-                        // 第二层 z=3 是 E（动能仓，进轴面必须朝上），第三层 z=3 的 G 在它上方；
+                        // 中间搅拌层并排 3 台机械搅拌器（M 在左右各加一台）；第二层 z=3 是 E（动能仓，进轴面必须朝上），第三层 z=3 的 G 在它上方；
                         // 第三层 z=0 的 G 在后墙，与外部的横向齿轮啮合作为动力入口。
                         .aisle("AAAAA", "AAAAA", "AAGAA", "AAAAA")
                         .aisle("ABBBA", "X...X", "X.G.X", "ABBBA")
-                        .aisle("ABBBA", "X...X", "X.M.X", "ABBBA")
+                        .aisle("ABBBA", "X...X", "XMMMX", "ABBBA")
                         .aisle("ABBBA", "X.E.X", "X.G.X", "ABBBA")
                         .aisle("AAAAA", "AACAA", "AAAAA", "AAAAA")
                         .where('A', wall)

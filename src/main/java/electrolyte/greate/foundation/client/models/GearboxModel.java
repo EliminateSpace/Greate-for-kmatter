@@ -6,6 +6,7 @@ import com.simibubi.create.Create;
 import com.simibubi.create.content.kinetics.simpleRelays.ShaftBlock;
 import electrolyte.greate.Greate;
 import electrolyte.greate.content.kinetics.gearbox.TieredGearboxBlock;
+import electrolyte.greate.registry.Casings;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.data.models.blockstates.PropertyDispatch;
@@ -41,21 +42,27 @@ public record GearboxModel(TieredGearboxBlock gearboxBlock) {
     }
 
     private static void generateGearboxModel(GearboxModel model, ResourceLocation blockId, ResourceLocation modelId, ResourceLocation modelIdNoBlock) {
+        ResourceLocation casingTex = Casings.casingTextureFor(model.gearboxBlock.getMaterial());
+        ResourceLocation gearboxTex = Greate.id("block/" + model.gearboxBlock.getMaterial().getName() + "_gearbox");
         GTDynamicResourcePack.addBlockModel(modelIdNoBlock.withSuffix("gearbox"), new ExtendedDelegatedModel(Create.asResource("block/gearbox/block"),
-                Map.of("0", casingTexture(model.gearboxBlock.getMaterial().getName()),
-                        "1", Greate.id("block/" + model.gearboxBlock.getMaterial().getName() + "_gearbox"),
-                        "particle", casingTexture(model.gearboxBlock.getMaterial().getName()))));
+                Map.of("0", casingTex,
+                        "1", gearboxTex,
+                        "particle", casingTex)));
         MODEL_LOCATIONS.add(modelId.withSuffix("gearbox"));
 
         GTDynamicResourcePack.addItemModel(blockId, new ExtendedDelegatedModel(Create.asResource("block/gearbox/item"),
                 Map.of("particle", modelId.withSuffix("axis"),
+                        "0", casingTex,
+                        "1", gearboxTex,
                         "1_0", modelId.withSuffix("axis"),
                         "1_1", modelId.withSuffix("axis_top"))));
 
         GTDynamicResourcePack.addItemModel(Greate.id(model.gearboxBlock.getMaterial().getName() + "_vertical_gearbox"), new ExtendedDelegatedModel(Create.asResource("block/gearbox/item_vertical"),
                 Map.of("particle", modelId.withSuffix("axis"),
                         "0", modelId.withSuffix("axis"),
-                        "1", modelId.withSuffix("axis_top"))));
+                        "1", modelId.withSuffix("axis_top"),
+                        "gearbox_top", casingTex,
+                        "gearbox", gearboxTex)));
 
         PropertyDispatch dispatch = PropertyDispatch.property(ShaftBlock.AXIS)
                 .generate(axis -> {
@@ -68,9 +75,5 @@ public record GearboxModel(TieredGearboxBlock gearboxBlock) {
         GTDynamicResourcePack.addBlockState(blockId, MultiVariantGenerator.multiVariant(model.gearboxBlock).with(dispatch));
     }
 
-    private static net.minecraft.resources.ResourceLocation casingTexture(String material) {
-        if ("andesite_alloy".equals(material)) return Create.asResource("block/andesite_casing");
-        if ("brass".equals(material)) return Greate.id("block/brass_casing");
-        return Greate.id("block/" + material + "_casing");
-    }
+
 }

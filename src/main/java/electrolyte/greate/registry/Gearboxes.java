@@ -26,6 +26,8 @@ import electrolyte.greate.content.kinetics.gearbox.TieredVerticalSpecialGearboxI
 import electrolyte.greate.foundation.client.models.SpecialGearboxModel;
 import electrolyte.greate.foundation.client.models.GearboxModel;
 import electrolyte.greate.infrastructure.config.GStress;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
@@ -68,8 +70,8 @@ public class Gearboxes {
                     .initialProperties(SharedProperties::stone)
                     .properties(p -> p.noOcclusion().mapColor(MapColor.PODZOL).pushReaction(PushReaction.PUSH_ONLY).noLootTable())
                     .transform(GStress.setNoImpact())
-                    .onRegister(CreateRegistrate.connectedTextures(() -> new EncasedCTBehaviour(AllSpriteShifts.ANDESITE_CASING)))
-                    .onRegister(CreateRegistrate.casingConnectivity((block, c) -> c.make(block, AllSpriteShifts.ANDESITE_CASING,
+                    .onRegister(CreateRegistrate.connectedTextures(() -> new EncasedCTBehaviour(Casings.shiftFor(mat))))
+                    .onRegister(CreateRegistrate.casingConnectivity((gb, c) -> c.make(gb, Casings.shiftFor(mat),
                             (s, f) -> f.getAxis() == s.getValue(GearboxBlock.AXIS))))
                     .onRegister(c -> c.setTier(tier))
                     .onRegister(GearboxModel::create)
@@ -123,6 +125,10 @@ public class Gearboxes {
                     .initialProperties(SharedProperties::stone)
                     .properties(p -> p.noOcclusion().mapColor(MapColor.PODZOL).pushReaction(PushReaction.PUSH_ONLY).noLootTable())
                     .transform(GStress.setNoImpact())
+                    .onRegister(CreateRegistrate.connectedTextures(() -> new EncasedCTBehaviour(Casings.shiftFor(mat))))
+                    .onRegister(CreateRegistrate.casingConnectivity((gb, c) -> c.make(gb, Casings.shiftFor(mat),
+                            (s, f) -> f != s.getValue(TieredElbowGearboxBlock.PORT_A)
+                                    && f != s.getValue(TieredElbowGearboxBlock.PORT_B))))
                     .onRegister(c -> c.setTier(tier))
                     .onRegister(c -> SpecialGearboxModel.create(c, mat, "l_shaped_gearbox",
                             SpecialGearboxModel.Kind.ELBOW, false, false))
@@ -142,6 +148,9 @@ public class Gearboxes {
                 .initialProperties(SharedProperties::stone)
                 .properties(p -> p.noOcclusion().mapColor(MapColor.PODZOL).pushReaction(PushReaction.PUSH_ONLY).noLootTable())
                 .transform(GStress.setNoImpact())
+                .onRegister(CreateRegistrate.connectedTextures(() -> new EncasedCTBehaviour(Casings.shiftFor(mat))))
+                .onRegister(CreateRegistrate.casingConnectivity((gb, c) -> c.make(gb, Casings.shiftFor(mat),
+                        (s, f) -> isFullFace(type, s, f))))
                 .onRegister(c -> c.setTier(tier))
                 .onRegister(c -> SpecialGearboxModel.create(c, mat, suffix, kind, true, vertical))
                 .item()
@@ -162,5 +171,13 @@ public class Gearboxes {
             }
         }
         return block;
+    }
+
+    private static boolean isFullFace(TieredAdvancedGearboxBlock.Type type, BlockState state, Direction face) {
+        return switch (type) {
+            case PARALLEL -> face.getAxis() == state.getValue(TieredAdvancedGearboxBlock.AXIS);
+            case INVERTED -> face.getAxis() != state.getValue(TieredAdvancedGearboxBlock.AXIS);
+            case SIX_WAY -> false;
+        };
     }
 }
