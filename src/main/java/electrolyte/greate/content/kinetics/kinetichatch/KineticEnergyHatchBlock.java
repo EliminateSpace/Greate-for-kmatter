@@ -20,6 +20,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import org.jetbrains.annotations.Nullable;
 
@@ -30,18 +31,21 @@ import org.jetbrains.annotations.Nullable;
  */
 public class KineticEnergyHatchBlock extends Block implements EntityBlock, IRotate {
 
+    public static final BooleanProperty FORMED = BooleanProperty.create("formed");
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
     private final KineticHatchTier hatchTier;
 
     public KineticEnergyHatchBlock(Properties properties, KineticHatchTier hatchTier) {
         super(properties);
         this.hatchTier = hatchTier;
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.UP));
+        registerDefaultState(stateDefinition.any()
+                .setValue(FORMED, false)
+                .setValue(FACING, Direction.UP));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING);
+        builder.add(FORMED, FACING);
     }
 
     @Nullable

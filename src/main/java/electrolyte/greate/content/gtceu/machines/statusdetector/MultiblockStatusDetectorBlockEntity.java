@@ -35,6 +35,11 @@ public class MultiblockStatusDetectorBlockEntity extends BlockEntity implements 
 
     public void tick() {
         if (level == null || level.isClientSide) return;
+        boolean formed = isFormed();
+        if (getBlockState().getValue(MultiblockStatusDetectorBlock.FORMED) != formed) {
+            level.setBlock(worldPosition,
+                    getBlockState().setValue(MultiblockStatusDetectorBlock.FORMED, formed), 3);
+        }
         boolean pulseMode = getBlockState().getValue(MultiblockStatusDetectorBlock.PULSE_MODE);
         int next;
         if (pulseMode) {

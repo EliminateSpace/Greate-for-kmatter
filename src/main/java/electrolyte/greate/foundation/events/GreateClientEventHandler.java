@@ -1,5 +1,6 @@
 package electrolyte.greate.foundation.events;
 
+import com.gregtechceu.gtceu.client.model.IBlockEntityRendererBakedModel;
 import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllSpriteShifts;
@@ -103,7 +104,11 @@ class GreateModClientEvents {
                 BakedModel original = models.get(location);
                 if (original == null || original instanceof CTModel) continue;
                 try {
-                    models.put(location, new CTModel(original, behaviour));
+                    if (original instanceof IBlockEntityRendererBakedModel<?>) {
+                        models.put(location, new PartMachineBakedModel(original, behaviour));
+                    } else {
+                        models.put(location, new CTModel(original, behaviour));
+                    }
                 } catch (UnsupportedOperationException ignored) {
                 }
             }
@@ -122,7 +127,11 @@ class GreateModClientEvents {
                 BakedModel original = models.get(location);
                 if (original == null || original instanceof CTModel) continue;
                 try {
-                    models.put(location, new CTModel(original, behaviour));
+                    if (original instanceof IBlockEntityRendererBakedModel<?>) {
+                        models.put(location, new PartMachineBakedModel(original, behaviour));
+                    } else {
+                        models.put(location, new CTModel(original, behaviour));
+                    }
                 } catch (UnsupportedOperationException ignored) {
                 }
             }

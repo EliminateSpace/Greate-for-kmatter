@@ -35,18 +35,20 @@ import org.jetbrains.annotations.Nullable;
 public class MultiblockStatusDetectorBlock extends Block implements EntityBlock, IWrenchable {
 
     public static final BooleanProperty PULSE_MODE = BooleanProperty.create("pulse_mode");
+    public static final BooleanProperty FORMED = BooleanProperty.create("formed");
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
 
     public MultiblockStatusDetectorBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any()
                 .setValue(PULSE_MODE, true)
+                .setValue(FORMED, false)
                 .setValue(FACING, Direction.SOUTH));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(PULSE_MODE, FACING);
+        builder.add(PULSE_MODE, FORMED, FACING);
     }
 
     @Nullable

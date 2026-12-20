@@ -1,25 +1,48 @@
 {
   "variants": {
-    "facing=north": {
+    "facing=north,formed=false": {
       "model": "greate:block/lls_kinetic_energy_hatch"
     },
-    "facing=south": {
+    "facing=north,formed=true": {
+      "model": "greate:block/lls_kinetic_energy_hatch"
+    },
+    "facing=south,formed=false": {
       "model": "greate:block/lls_kinetic_energy_hatch",
       "y": 180
     },
-    "facing=east": {
+    "facing=south,formed=true": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "y": 180
+    },
+    "facing=east,formed=false": {
       "model": "greate:block/lls_kinetic_energy_hatch",
       "y": 90
     },
-    "facing=west": {
+    "facing=east,formed=true": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "y": 90
+    },
+    "facing=west,formed=false": {
       "model": "greate:block/lls_kinetic_energy_hatch",
       "y": 270
     },
-    "facing=up": {
+    "facing=west,formed=true": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "y": 270
+    },
+    "facing=up,formed=false": {
       "model": "greate:block/lls_kinetic_energy_hatch",
       "x": 270
     },
-    "facing=down": {
+    "facing=up,formed=true": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "x": 270
+    },
+    "facing=down,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "x": 90
+    },
+    "facing=down,formed=true": {
       "model": "greate:block/lls_kinetic_energy_hatch",
       "x": 90
     }
