@@ -16,6 +16,15 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraftforge.api.distmarker.Dist;
+import com.simibubi.create.foundation.block.connected.CTModel;
+import com.simibubi.create.foundation.block.connected.CTSpriteShiftEntry;
+import com.simibubi.create.foundation.model.ModelSwapper;
+import electrolyte.greate.foundation.client.models.SimpleCasingCTBehaviour;
+import electrolyte.greate.registry.Casings;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Block;
 import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.event.TickEvent.ClientTickEvent;
 import net.minecraftforge.event.TickEvent.Phase;
@@ -63,6 +72,23 @@ class GreateModClientEvents {
         ChainConveyorModel.MODEL_LOCATIONS.forEach(event::register);
         CogwheelModel.MODEL_LOCATIONS.forEach(event::register);
         GearboxModel.MODEL_LOCATIONS.forEach(event::register);
+    }
+
+    @SubscribeEvent
+    public static void onModifyBakingResult(ModelEvent.ModifyBakingResult event) {
+        var models = event.getModels();
+        Casings.CASINGS.forEach((material, entry) -> {
+            CTSpriteShiftEntry shift = Casings.CASING_SHIFTS.get(material);
+            if (shift == null) return;
+            Block block = entry.get();
+            SimpleCasingCTBehaviour behaviour = new SimpleCasingCTBehaviour(shift);
+            for (ModelResourceLocation location : ModelSwapper.getAllBlockStateModelLocations(block)) {
+                BakedModel original = models.get(location);
+                if (original != null) {
+                    models.put(location, new CTModel(original, behaviour));
+                }
+            }
+        });
     }
 
     @SubscribeEvent
