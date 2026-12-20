@@ -8,6 +8,7 @@ public final class TieredSequencerClient {
     }
 
     public static void open(TieredSequencedGearshiftBlockEntity be) {
-        Minecraft.getInstance().setScreen(new TieredSequencerScreen(be));
+        Minecraft minecraft = Minecraft.getInstance();
+        minecraft.execute(() -> minecraft.setScreen(new TieredSequencerScreen(be)));
     }
 }

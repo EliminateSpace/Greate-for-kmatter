@@ -37,7 +37,9 @@ public class TieredSequencedGearshiftBlock extends SequencedGearshiftBlock imple
 
     @Override
     protected void displayScreen(SequencedGearshiftBlockEntity be, Player player) {
-        if (be instanceof TieredSequencedGearshiftBlockEntity tiered) {
+        // Create 的 use() 在客户端和集成服务端都会走到这里；必须只在客户端打开界面，
+        // 否则会在服务器线程调用 setScreen 导致 "Rendersystem called from wrong thread"。
+        if (player.level().isClientSide && be instanceof TieredSequencedGearshiftBlockEntity tiered) {
             DistExecutor.unsafeRunWhenOn(net.minecraftforge.api.distmarker.Dist.CLIENT,
                     () -> () -> electrolyte.greate.content.kinetics.sequencer.client.TieredSequencerClient.open(tiered));
         }

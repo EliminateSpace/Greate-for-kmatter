@@ -153,7 +153,9 @@ public class TieredSequencerScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        renderBackground(graphics);
+        if (minecraft != null) {
+            renderBackground(graphics);
+        }
         graphics.fill(panelLeft, panelTop, panelLeft + PANEL_WIDTH, panelTop + PANEL_HEIGHT, 0xE0202020);
         graphics.drawString(font, title, panelLeft + 16, panelTop + 10, 0xFFFFFF);
         String info = Component.translatable("gui.greate.sequencer.info",
