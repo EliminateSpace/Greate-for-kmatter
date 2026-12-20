@@ -2,6 +2,7 @@ package electrolyte.greate.foundation.client.models;
 
 import com.gregtechceu.gtceu.api.block.IMachineBlock;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiController;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiPart;
 import com.simibubi.create.foundation.block.connected.CTSpriteShiftEntry;
 import com.simibubi.create.foundation.block.connected.ConnectedTextureBehaviour;
@@ -40,7 +41,27 @@ public class PartCasingCTBehaviour extends ConnectedTextureBehaviour.Base {
         if (isBeingBlocked(state, level, pos, neighbourPos, face)) {
             return false;
         }
-        return neighbour.getBlock() == appearanceBlock || neighbour.getBlock() == state.getBlock();
+        if (neighbour.getBlock() == appearanceBlock || neighbour.getBlock() == state.getBlock()) {
+            return true;
+        }
+        // 同一个多方块里的其它部件（总线/仓/状态检测器/动能仓）也算机壳的一部分，彼此之间不画边框
+        return isSameMultiblockPart(level, pos, neighbourPos);
+    }
+
+    private static boolean isSameMultiblockPart(BlockAndTintGetter level, BlockPos pos, BlockPos neighbourPos) {
+        if (!(MetaMachine.getMachine(level, pos) instanceof IMultiPart part)
+                || !(MetaMachine.getMachine(level, neighbourPos) instanceof IMultiPart neighbourPart)) {
+            return false;
+        }
+        if (!part.isFormed() || !neighbourPart.isFormed()) {
+            return false;
+        }
+        for (IMultiController controller : part.getControllers()) {
+            if (neighbourPart.hasController(controller.self().getPos())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
