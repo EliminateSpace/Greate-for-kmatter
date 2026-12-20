@@ -94,11 +94,10 @@ class GreateModClientEvents {
             SimpleCasingCTBehaviour behaviour = new SimpleCasingCTBehaviour(shift);
             for (ModelResourceLocation location : ModelSwapper.getAllBlockStateModelLocations(block)) {
                 BakedModel original = models.get(location);
-                if (original != null && !(original instanceof CTModel)) {
-                    try {
-                        models.put(location, new CTModel(original, behaviour));
-                    } catch (UnsupportedOperationException ignored) {
-                    }
+                if (original == null || original instanceof CTModel) continue;
+                try {
+                    models.put(location, new CTModel(original, behaviour));
+                } catch (UnsupportedOperationException ignored) {
                 }
             }
         });
