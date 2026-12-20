@@ -1,6 +1,11 @@
 package electrolyte.greate.registry;
 
 import com.gregtechceu.gtceu.api.data.chemical.material.Material;
+import com.simibubi.create.foundation.block.connected.AllCTTypes;
+import com.simibubi.create.foundation.block.connected.CTSpriteShiftEntry;
+import com.simibubi.create.foundation.block.connected.CTSpriteShifter;
+import com.simibubi.create.content.decoration.encasing.EncasedCTBehaviour;
+import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.data.SharedProperties;
 import com.simibubi.create.foundation.data.TagGen;
 import com.tterrag.registrate.util.entry.BlockEntry;
@@ -27,11 +32,16 @@ public class Casings {
     public static void register() {
         GreateRegistries.REGISTRATE.creativeModeTab(Greate.GREATE_TAB);
         for (Material material : TIER_MATERIALS) {
+            CTSpriteShiftEntry shift = CTSpriteShifter.getCT(AllCTTypes.OMNIDIRECTIONAL,
+                    Greate.id("block/" + material.getName() + "_casing"),
+                    Greate.id("block/" + material.getName() + "_casing_connected"));
             BlockEntry<TieredCasingBlock> entry = GreateRegistries.REGISTRATE
                     .block(material.getName() + "_casing", p -> new TieredCasingBlock(p, material))
                     .initialProperties(SharedProperties::stone)
                     .properties(p -> p.noOcclusion().mapColor(MapColor.STONE).noLootTable())
                     .transform(TagGen.axeOrPickaxe())
+                    .onRegister(CreateRegistrate.connectedTextures(() -> new EncasedCTBehaviour(shift)))
+                    .onRegister(CreateRegistrate.casingConnectivity((block, c) -> c.makeCasing(block, shift)))
                     .blockstate(NonNullBiConsumer.noop())
                     .item()
                     .model(NonNullBiConsumer.noop()).build()

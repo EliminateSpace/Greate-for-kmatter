@@ -5,6 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
+import com.simibubi.create.content.decoration.encasing.CasingBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -12,7 +13,7 @@ import net.minecraft.world.phys.HitResult;
 
 import java.util.List;
 
-public class TieredCasingBlock extends Block {
+public class TieredCasingBlock extends CasingBlock {
 
     private final Material material;
 
