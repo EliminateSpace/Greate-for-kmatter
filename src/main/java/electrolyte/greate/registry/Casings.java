@@ -2,7 +2,7 @@ package electrolyte.greate.registry;
 
 import com.gregtechceu.gtceu.api.data.chemical.material.Material;
 import com.simibubi.create.AllTags;
-import com.simibubi.create.content.decoration.encasing.EncasedCTBehaviour;
+import electrolyte.greate.foundation.client.models.SimpleCasingCTBehaviour;
 import com.simibubi.create.foundation.block.connected.AllCTTypes;
 import com.simibubi.create.foundation.block.connected.CTSpriteShiftEntry;
 import com.simibubi.create.foundation.block.connected.CTSpriteShifter;
@@ -43,7 +43,7 @@ public class Casings {
                     .initialProperties(SharedProperties::stone)
                     .properties(p -> p.noOcclusion().mapColor(MapColor.STONE).noLootTable().sound(SoundType.WOOD))
                     .transform(TagGen.axeOrPickaxe())
-                    .onRegister(CreateRegistrate.connectedTextures(() -> new EncasedCTBehaviour(shift)))
+                    .onRegister(CreateRegistrate.connectedTextures(() -> new SimpleCasingCTBehaviour(shift)))
                     .onRegister(CreateRegistrate.casingConnectivity((block, c) -> c.makeCasing(block, shift)))
                     .tag(AllTags.AllBlockTags.CASING.tag)
                     .blockstate(NonNullBiConsumer.noop())
