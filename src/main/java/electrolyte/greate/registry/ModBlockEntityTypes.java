@@ -250,6 +250,11 @@ public class ModBlockEntityTypes {
                 .factory(DeployerVisual::new)
                 .apply();
 
+        SimpleBlockEntityVisualizer.builder(TIERED_SEQUENCED_GEARSHIFT.get())
+                .factory(electrolyte.greate.content.kinetics.base.TieredSingleAxisRotatingVisual::shaft)
+                .skipVanillaRender(p -> !p.renderNormally())
+                .apply();
+
         SimpleBlockEntityVisualizer.builder(TIERED_POWERED_SHAFT.get())
                 .factory(TieredSingleAxisRotatingVisual::poweredShaft)
                 .skipVanillaRender(p -> !p.renderNormally())
