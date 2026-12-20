@@ -63,9 +63,10 @@ public record ChainDriveModel(Block block, Material material, boolean gearshift)
             addBlockModel(modelIdNoBlock, "encased_chain_drive/middle_vertical",
                     "block/encased_chain_drive/middle_vertical",
                     Map.of("side", side, "1", middle, "particle", side));
+            // 单块大面沿用 Create 原版 gearbox 木纹面（与可调节链式传动箱一致），只给侧边/顶面上材料色
             addBlockModel(modelIdNoBlock, "encased_chain_drive/single",
                     "block/encased_chain_drive/single",
-                    Map.of("side", side, "1", gearbox, "particle", side));
+                    Map.of("side", side, "1", Create.asResource("block/gearbox"), "particle", side));
 
             GTDynamicResourcePack.addItemModel(blockId, new ExtendedDelegatedModel(
                     Create.asResource("block/encased_chain_drive/item"),
