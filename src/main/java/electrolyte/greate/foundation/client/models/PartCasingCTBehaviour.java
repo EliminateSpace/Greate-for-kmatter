@@ -1,5 +1,6 @@
 package electrolyte.greate.foundation.client.models;
 
+import com.gregtechceu.gtceu.api.block.IMachineBlock;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiPart;
 import com.simibubi.create.AllSpriteShifts;
@@ -28,7 +29,9 @@ public class PartCasingCTBehaviour extends EncasedCTBehaviour {
     @Override
     public boolean connectsTo(BlockState state, BlockState neighbour, BlockAndTintGetter level,
                               BlockPos pos, BlockPos neighbourPos, Direction face) {
-        if (!isFormed(state, level, pos)) {
+        // GT 机器（总线/仓）：未成型时用的是电压机壳贴图，本身就不会被黄铜机壳贴图替换，
+        // 不需要再看成型状态；这样做也避免区块网格线程里拿不到方块实体而误判为未成型。
+        if (!(state.getBlock() instanceof IMachineBlock) && !isFormed(state, level, pos)) {
             return false;
         }
         return super.connectsTo(state, neighbour, level, pos, neighbourPos, face);
