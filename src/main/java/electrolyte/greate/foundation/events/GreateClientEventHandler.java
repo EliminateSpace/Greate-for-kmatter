@@ -144,6 +144,9 @@ class GreateModClientEvents {
         CreateClient.CASING_CONNECTIVITY.makeCasing(MultiblockStatusDetectors.STATUS_DETECTOR.get(), AllSpriteShifts.BRASS_CASING);
         CreateClient.CASING_CONNECTIVITY.makeCasing(KineticEnergyHatches.LLS.get(), AllSpriteShifts.BRASS_CASING);
         CreateClient.CASING_CONNECTIVITY.makeCasing(GTMachines.ITEM_IMPORT_BUS[0].getBlock(), AllSpriteShifts.BRASS_CASING);
+        CreateClient.CASING_CONNECTIVITY.makeCasing(
+                electrolyte.greate.content.gtceu.machines.GreateMultiblockMachines.ALLOY_FURNACE.getBlock(),
+                AllSpriteShifts.BRASS_CASING);
         CreateClient.CASING_CONNECTIVITY.makeCasing(GTMachines.ITEM_EXPORT_BUS[0].getBlock(), AllSpriteShifts.BRASS_CASING);
         GreatePartialModels.register();
         PonderIndex.addPlugin(new GreatePonderPlugin());

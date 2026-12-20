@@ -4,6 +4,8 @@ import com.gregtechceu.gtceu.api.block.IMachineBlock;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiController;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiPart;
+import electrolyte.greate.content.gtceu.machines.statusdetector.MultiblockStatusDetectorBlock;
+import electrolyte.greate.content.kinetics.kinetichatch.KineticEnergyHatchBlock;
 import com.simibubi.create.foundation.block.connected.CTSpriteShiftEntry;
 import com.simibubi.create.foundation.block.connected.ConnectedTextureBehaviour;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -44,22 +46,25 @@ public class PartCasingCTBehaviour extends ConnectedTextureBehaviour.Base {
         if (neighbour.getBlock() == appearanceBlock || neighbour.getBlock() == state.getBlock()) {
             return true;
         }
-        // 同一个多方块里的其它部件（总线/仓/状态检测器/动能仓）也算机壳的一部分，彼此之间不画边框
-        return isSameMultiblockPart(level, pos, neighbourPos);
+        return isCasingNeighbour(level, neighbourPos, neighbour);
     }
 
-    private static boolean isSameMultiblockPart(BlockAndTintGetter level, BlockPos pos, BlockPos neighbourPos) {
-        if (!(MetaMachine.getMachine(level, pos) instanceof IMultiPart part)
-                || !(MetaMachine.getMachine(level, neighbourPos) instanceof IMultiPart neighbourPart)) {
-            return false;
+    /**
+     * 只有这些方块算机壳模型的一部分：总线/仓（GT 部件，外观与控制器机壳一致）、
+     * 状态检测器、动能能量仓、多方块控制器。齿轮、玻璃等普通方块都不算。
+     */
+    private boolean isCasingNeighbour(BlockAndTintGetter level, BlockPos neighbourPos, BlockState neighbour) {
+        if (neighbour.getBlock() instanceof MultiblockStatusDetectorBlock
+                || neighbour.getBlock() instanceof KineticEnergyHatchBlock) {
+            return true;
         }
-        if (!part.isFormed() || !neighbourPart.isFormed()) {
-            return false;
+        MetaMachine machine = MetaMachine.getMachine(level, neighbourPos);
+        if (machine instanceof IMultiController) {
+            return true;
         }
-        for (IMultiController controller : part.getControllers()) {
-            if (neighbourPart.hasController(controller.self().getPos())) {
-                return true;
-            }
+        if (machine instanceof IMultiPart part && part.isFormed()) {
+            BlockState appearance = part.getFormedAppearance(neighbour, neighbourPos, null);
+            return appearance != null && appearance.getBlock() == appearanceBlock;
         }
         return false;
     }
