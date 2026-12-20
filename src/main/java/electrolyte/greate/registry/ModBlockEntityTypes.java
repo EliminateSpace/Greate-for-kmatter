@@ -14,6 +14,8 @@ import electrolyte.greate.content.kinetics.base.TieredSingleAxisRotatingVisual;
 import electrolyte.greate.content.kinetics.belt.TieredBeltBlockEntity;
 import electrolyte.greate.content.kinetics.belt.TieredBeltRenderer;
 import electrolyte.greate.content.kinetics.chainConveyor.TieredChainConveyorBlockEntity;
+import electrolyte.greate.content.kinetics.chainDrive.TieredChainDriveBlockEntity;
+import electrolyte.greate.content.kinetics.chainDrive.TieredChainGearshiftBlockEntity;
 import electrolyte.greate.content.kinetics.chainConveyor.TieredChainConveyorRenderer;
 import electrolyte.greate.content.kinetics.crusher.TieredCrushingWheelBlockEntity;
 import electrolyte.greate.content.kinetics.crusher.TieredCrushingWheelControllerBlockEntity;
@@ -72,6 +74,18 @@ public class ModBlockEntityTypes {
             .blockEntity("tiered_chain_conveyor", TieredChainConveyorBlockEntity::new)
             .renderer(() -> TieredChainConveyorRenderer::new)
             .validBlocks(getBlocks(ChainConveyors.CHAIN_CONVEYORS.values()))
+            .register();
+
+    public static final BlockEntityEntry<TieredChainDriveBlockEntity> TIERED_CHAIN_DRIVE = GreateRegistries.REGISTRATE
+            .blockEntity("tiered_chain_drive", TieredChainDriveBlockEntity::new)
+            .renderer(() -> KineticBlockEntityRenderer::new)
+            .validBlocks(getBlocks(ChainDrives.CHAIN_DRIVES.values()))
+            .register();
+
+    public static final BlockEntityEntry<TieredChainGearshiftBlockEntity> TIERED_CHAIN_GEARSHIFT = GreateRegistries.REGISTRATE
+            .blockEntity("tiered_chain_gearshift", TieredChainGearshiftBlockEntity::new)
+            .renderer(() -> KineticBlockEntityRenderer::new)
+            .validBlocks(getBlocks(ChainDrives.CHAIN_GEARSHIFTS.values()))
             .register();
 
     public static final BlockEntityEntry<TieredSimpleKineticBlockEntity> TIERED_ENCASED_COGWHEEL = GreateRegistries.REGISTRATE
@@ -201,6 +215,16 @@ public class ModBlockEntityTypes {
 
         SimpleBlockEntityVisualizer.builder(TIERED_CHAIN_CONVEYOR.get())
                 .factory(ChainConveyorVisual::new)
+                .skipVanillaRender(p -> !p.renderNormally())
+                .apply();
+
+        SimpleBlockEntityVisualizer.builder(TIERED_CHAIN_DRIVE.get())
+                .factory(TieredSingleAxisRotatingVisual::shaft)
+                .skipVanillaRender(p -> !p.renderNormally())
+                .apply();
+
+        SimpleBlockEntityVisualizer.builder(TIERED_CHAIN_GEARSHIFT.get())
+                .factory(TieredSingleAxisRotatingVisual::shaft)
                 .skipVanillaRender(p -> !p.renderNormally())
                 .apply();
 

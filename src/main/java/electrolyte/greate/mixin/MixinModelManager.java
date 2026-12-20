@@ -30,6 +30,7 @@ public class MixinModelManager {
         CogwheelModel.reinitModels();
         GearboxModel.reinitModels();
         SpecialGearboxModel.reinitModels();
+        ChainDriveModel.reinitModels();
         Greate.LOGGER.info("Greate model loading took {}ms", System.currentTimeMillis() - startTime);
     }
 }

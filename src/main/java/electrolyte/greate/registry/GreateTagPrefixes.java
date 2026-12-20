@@ -55,6 +55,22 @@ public class GreateTagPrefixes {
 			.unificationEnabled(true)
 			.enableRecycling();
 
+	public static TagPrefix chainDrive = new TagPrefix("encased_chain_drive")
+			.defaultTagPath("encased_chain_drives/%s")
+			.unformattedTagPath("encased_chain_drives")
+			.itemTable(() -> ChainDrives.CHAIN_DRIVES)
+			.materialAmount(M / 2)
+			.unificationEnabled(true)
+			.enableRecycling();
+
+	public static TagPrefix chainGearshift = new TagPrefix("adjustable_chain_gearshift")
+			.defaultTagPath("adjustable_chain_gearshifts/%s")
+			.unformattedTagPath("adjustable_chain_gearshifts")
+			.itemTable(() -> ChainDrives.CHAIN_GEARSHIFTS)
+			.materialAmount(M / 2)
+			.unificationEnabled(true)
+			.enableRecycling();
+
 	public static TagPrefix cogwheel = new TagPrefix("cogwheel")
 			.defaultTagPath("cogwheels/%s")
 			.unformattedTagPath("cogwheels")

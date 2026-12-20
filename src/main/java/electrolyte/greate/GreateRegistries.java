@@ -40,6 +40,7 @@ public final class GreateRegistries {
 		Shafts.register();
 		Belts.register();
 		ChainConveyors.register();
+		ChainDrives.register();
 		Cogwheels.register();
 		CrushingWheels.register();
 		EncasedFans.register();
