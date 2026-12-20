@@ -1,13 +1,17 @@
 package electrolyte.greate.foundation.client.models;
 
+import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiPart;
 import com.gregtechceu.gtceu.client.model.GTModelProperties;
 import com.gregtechceu.gtceu.client.model.IBlockEntityRendererBakedModel;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllSpriteShifts;
 import com.simibubi.create.foundation.block.connected.CTSpriteShiftEntry;
 import com.simibubi.create.foundation.block.connected.CTType;
 import com.simibubi.create.foundation.block.connected.ConnectedTextureBehaviour;
 import com.simibubi.create.foundation.model.BakedQuadHelper;
+import electrolyte.greate.registry.Casings;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -18,6 +22,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -30,22 +35,23 @@ import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * GT 机器模型（总线/仓）的机壳 CTM 包装。
  *
  * 不能直接用 Create 的 CTModel：它的 getModelData 会丢掉 GT 写入的 LEVEL/POS，
  * 导致 GT 退回默认（未成型）渲染状态。这里保留原始 ModelData，只在
- * getQuads 里对黄铜机壳贴图的 quad 做连接纹理替换。
+ * getQuads 里对机壳贴图的 quad 做连接纹理替换。
  *
- * 同时把方块实体渲染相关调用转发给原始 MachineModel，避免 GT 的 BER 认为
- * 模型不支持 BER 而用未成型模型重绘。
+ * 连接纹理的机壳类型取自控制器的 partAppearance（合金炉是黄铜机壳），
+ * 所以换成其它控制器的机壳时会自动跟随。
  */
 @SuppressWarnings("unchecked")
 public class PartMachineBakedModel extends BakedModelWrapper<BakedModel> implements IBlockEntityRendererBakedModel<BlockEntity> {
 
-    private static final CTSpriteShiftEntry SHIFT = AllSpriteShifts.BRASS_CASING;
-    private static final PartCasingCTBehaviour BEHAVIOUR = new PartCasingCTBehaviour();
+    private static final Map<Block, CTSpriteShiftEntry> SHIFTS = new ConcurrentHashMap<>();
+    private static final Map<Long, PartCasingCTBehaviour> BEHAVIOURS = new ConcurrentHashMap<>();
 
     public PartMachineBakedModel(BakedModel original) {
         super(original);
@@ -57,11 +63,34 @@ public class PartMachineBakedModel extends BakedModelWrapper<BakedModel> impleme
                 : null;
     }
 
+    private static CTSpriteShiftEntry shiftFor(Block block) {
+        return SHIFTS.computeIfAbsent(block, b -> {
+            if (b == AllBlocks.ANDESITE_CASING.get()) return AllSpriteShifts.ANDESITE_CASING;
+            if (b == AllBlocks.BRASS_CASING.get()) return AllSpriteShifts.BRASS_CASING;
+            if (b == AllBlocks.COPPER_CASING.get()) return AllSpriteShifts.COPPER_CASING;
+            if (b == AllBlocks.RAILWAY_CASING.get()) return AllSpriteShifts.RAILWAY_CASING;
+            for (Map.Entry<com.gregtechceu.gtceu.api.data.chemical.material.Material,
+                    com.tterrag.registrate.util.entry.BlockEntry<electrolyte.greate.content.decoration.TieredCasingBlock>> entry
+                    : Casings.CASINGS.entrySet()) {
+                if (entry.getValue().get() == b) {
+                    CTSpriteShiftEntry shift = Casings.CASING_SHIFTS.get(entry.getKey());
+                    if (shift != null) return shift;
+                }
+            }
+            return AllSpriteShifts.BRASS_CASING;
+        });
+    }
+
+    private static PartCasingCTBehaviour behaviourFor(CTSpriteShiftEntry shift, Block block) {
+        long key = (System.identityHashCode(shift) << 32) ^ System.identityHashCode(block);
+        return BEHAVIOURS.computeIfAbsent(key, k -> new PartCasingCTBehaviour(shift, block));
+    }
+
     @Override
     public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource rand,
                                     ModelData data, RenderType renderType) {
         List<BakedQuad> quads = originalModel.getQuads(state, side, rand, data, renderType);
-        if (quads.isEmpty() || state == null || !PartCasingCTBehaviour.isFormedState(state)) {
+        if (quads.isEmpty() || state == null) {
             return quads;
         }
         BlockAndTintGetter level = data.get(GTModelProperties.LEVEL);
@@ -69,18 +98,28 @@ public class PartMachineBakedModel extends BakedModelWrapper<BakedModel> impleme
         if (level == null || pos == null) {
             return quads;
         }
+        MetaMachine machine = MetaMachine.getMachine(level, pos);
+        if (!(machine instanceof IMultiPart part) || !part.isFormed()) {
+            return quads;
+        }
+        BlockState appearance = part.getFormedAppearance(state, pos, side);
+        if (appearance == null) {
+            return quads;
+        }
+        CTSpriteShiftEntry shift = shiftFor(appearance.getBlock());
+        PartCasingCTBehaviour behaviour = behaviourFor(shift, appearance.getBlock());
+        CTType type = shift.getType();
 
-        CTType type = SHIFT.getType();
         Map<Direction, Integer> indexCache = new EnumMap<>(Direction.class);
         List<BakedQuad> result = null;
         for (int i = 0; i < quads.size(); i++) {
             BakedQuad quad = quads.get(i);
-            if (quad.getSprite() != SHIFT.getOriginal()) {
+            if (quad.getSprite() != shift.getOriginal()) {
                 continue;
             }
             Direction face = quad.getDirection();
             int index = indexCache.computeIfAbsent(face, dir -> {
-                ConnectedTextureBehaviour.CTContext context = BEHAVIOUR.buildContext(
+                ConnectedTextureBehaviour.CTContext context = behaviour.buildContext(
                         level, pos, state, dir, type.getContextRequirement());
                 return type.getTextureIndex(context);
             });
@@ -90,18 +129,18 @@ public class PartMachineBakedModel extends BakedModelWrapper<BakedModel> impleme
             if (result == null) {
                 result = new ArrayList<>(quads);
             }
-            result.set(i, shiftQuad(quad, index));
+            result.set(i, shiftQuad(quad, shift, index));
         }
         return result == null ? quads : result;
     }
 
-    private static BakedQuad shiftQuad(BakedQuad quad, int index) {
+    private static BakedQuad shiftQuad(BakedQuad quad, CTSpriteShiftEntry shift, int index) {
         int[] vertices = quad.getVertices().clone();
         for (int vertex = 0; vertex < 4; vertex++) {
             float u = BakedQuadHelper.getU(vertices, vertex);
             float v = BakedQuadHelper.getV(vertices, vertex);
-            BakedQuadHelper.setU(vertices, vertex, SHIFT.getTargetU(u, index));
-            BakedQuadHelper.setV(vertices, vertex, SHIFT.getTargetV(v, index));
+            BakedQuadHelper.setU(vertices, vertex, shift.getTargetU(u, index));
+            BakedQuadHelper.setV(vertices, vertex, shift.getTargetV(v, index));
         }
         return new BakedQuad(vertices, quad.getTintIndex(), quad.getDirection(), quad.getSprite(), quad.isShade());
     }

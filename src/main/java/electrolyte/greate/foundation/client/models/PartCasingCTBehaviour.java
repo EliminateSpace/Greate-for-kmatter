@@ -3,38 +3,49 @@ package electrolyte.greate.foundation.client.models;
 import com.gregtechceu.gtceu.api.block.IMachineBlock;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiPart;
-import com.simibubi.create.AllSpriteShifts;
-import com.simibubi.create.content.decoration.encasing.EncasedCTBehaviour;
+import com.simibubi.create.foundation.block.connected.CTSpriteShiftEntry;
+import com.simibubi.create.foundation.block.connected.ConnectedTextureBehaviour;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 
 /**
- * 成型部件（GT 总线/仓、状态检测器、动能仓）的机壳连接纹理。
+ * 成型部件的机壳连接纹理：连接对象是「控制器 partAppearance 指定的机壳方块」，
+ * 因此合金炉（黄铜机壳）的总线会和黄铜机壳一致，换成其它控制器的机壳也同理。
  *
- * 连接规则完全沿用 Create 的黄铜机壳（EncasedCTBehaviour + CasingConnectivity），
- * 因此边角/台阶处的边框逻辑与黄铜机壳一致；只额外加一条：
- * 未成型时不连接，保留基础模型的边框。
+ * 未成型时（仅对非 GT 机器方块）不连接，保留基础模型边框。
  */
-public class PartCasingCTBehaviour extends EncasedCTBehaviour {
+public class PartCasingCTBehaviour extends ConnectedTextureBehaviour.Base {
 
-    public PartCasingCTBehaviour() {
-        super(AllSpriteShifts.BRASS_CASING);
+    private final CTSpriteShiftEntry shift;
+    private final Block appearanceBlock;
+
+    public PartCasingCTBehaviour(CTSpriteShiftEntry shift, Block appearanceBlock) {
+        this.shift = shift;
+        this.appearanceBlock = appearanceBlock;
     }
 
     @Override
     public boolean connectsTo(BlockState state, BlockState neighbour, BlockAndTintGetter level,
                               BlockPos pos, BlockPos neighbourPos, Direction face) {
-        // GT 机器（总线/仓）：未成型时用的是电压机壳贴图，本身就不会被黄铜机壳贴图替换，
-        // 不需要再看成型状态；这样做也避免区块网格线程里拿不到方块实体而误判为未成型。
         if (!(state.getBlock() instanceof IMachineBlock) && !isFormed(state, level, pos)) {
             return false;
         }
-        return super.connectsTo(state, neighbour, level, pos, neighbourPos, face);
+        if (isBeingBlocked(state, level, pos, neighbourPos, face)) {
+            return false;
+        }
+        return neighbour.getBlock() == appearanceBlock || neighbour.getBlock() == state.getBlock();
+    }
+
+    @Override
+    public CTSpriteShiftEntry getShift(BlockState state, Direction direction, TextureAtlasSprite sprite) {
+        return shift;
     }
 
     public static boolean isFormedState(BlockState state) {
