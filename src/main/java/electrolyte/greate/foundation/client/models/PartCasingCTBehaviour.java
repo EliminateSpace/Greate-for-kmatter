@@ -2,11 +2,8 @@ package electrolyte.greate.foundation.client.models;
 
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiPart;
-import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllSpriteShifts;
-import com.simibubi.create.foundation.block.connected.CTSpriteShiftEntry;
-import com.simibubi.create.foundation.block.connected.ConnectedTextureBehaviour;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import com.simibubi.create.content.decoration.encasing.EncasedCTBehaviour;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockAndTintGetter;
@@ -16,17 +13,17 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 
 /**
- * 成型部件（GT 总线/仓、状态检测器、动能仓）的机壳连接纹理：
- * - 未成型：完全不连接，保留基础模型的黄铜边框；
- * - 成型后：把相邻的黄铜机壳（以及同一多方块里的其它成型部件）当成同一种机壳连接，
- *   于是只在多方块最外沿显示边框，内部与墙面无缝。
+ * 成型部件（GT 总线/仓、状态检测器、动能仓）的机壳连接纹理。
  *
- * 成型状态优先从方块状态属性读取（GT 的 is_formed 或自定义的 formed），
- * 这样在区块网格构建线程里也能正确判断，不依赖方块实体。
+ * 连接规则完全沿用 Create 的黄铜机壳（EncasedCTBehaviour + CasingConnectivity），
+ * 因此边角/台阶处的边框逻辑与黄铜机壳一致；只额外加一条：
+ * 未成型时不连接，保留基础模型的边框。
  */
-public class PartCasingCTBehaviour extends ConnectedTextureBehaviour.Base {
+public class PartCasingCTBehaviour extends EncasedCTBehaviour {
 
-    private final CTSpriteShiftEntry shift = AllSpriteShifts.BRASS_CASING;
+    public PartCasingCTBehaviour() {
+        super(AllSpriteShifts.BRASS_CASING);
+    }
 
     @Override
     public boolean connectsTo(BlockState state, BlockState neighbour, BlockAndTintGetter level,
@@ -34,17 +31,7 @@ public class PartCasingCTBehaviour extends ConnectedTextureBehaviour.Base {
         if (!isFormed(state, level, pos)) {
             return false;
         }
-        if (isBeingBlocked(state, level, pos, neighbourPos, face)) {
-            return false;
-        }
-        return neighbour.is(AllBlocks.BRASS_CASING.get())
-                || neighbour.getBlock() == state.getBlock()
-                || isFormedPart(level, neighbourPos);
-    }
-
-    @Override
-    public CTSpriteShiftEntry getShift(BlockState state, Direction direction, TextureAtlasSprite sprite) {
-        return shift;
+        return super.connectsTo(state, neighbour, level, pos, neighbourPos, face);
     }
 
     public static boolean isFormedState(BlockState state) {

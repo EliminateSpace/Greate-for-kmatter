@@ -2,7 +2,6 @@ package electrolyte.greate.registry;
 
 import com.gregtechceu.gtceu.api.data.chemical.material.Material;
 import com.simibubi.create.AllTags;
-import electrolyte.greate.foundation.client.models.CasingCTType;
 import com.simibubi.create.foundation.block.connected.CTSpriteShiftEntry;
 import com.simibubi.create.foundation.block.connected.CTSpriteShifter;
 import com.simibubi.create.foundation.data.SharedProperties;
@@ -33,7 +32,7 @@ public class Casings {
     public static void register() {
         GreateRegistries.REGISTRATE.creativeModeTab(Greate.GREATE_TAB);
         for (Material material : TIER_MATERIALS) {
-            CTSpriteShiftEntry shift = CTSpriteShifter.getCT(CasingCTType.INSTANCE,
+            CTSpriteShiftEntry shift = CTSpriteShifter.getCT(com.simibubi.create.foundation.block.connected.AllCTTypes.OMNIDIRECTIONAL,
                     Greate.id("block/" + material.getName() + "_casing"),
                     Greate.id("block/" + material.getName() + "_casing_connected"));
             // 照 Create 的铜/黄铜/安山/列车机壳注册：casing 标签 + CT + Connectivity

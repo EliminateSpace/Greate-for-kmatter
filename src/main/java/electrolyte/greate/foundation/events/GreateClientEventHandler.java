@@ -20,10 +20,10 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraftforge.api.distmarker.Dist;
+import com.simibubi.create.content.decoration.encasing.EncasedCTBehaviour;
 import com.simibubi.create.foundation.block.connected.CTModel;
 import com.simibubi.create.foundation.block.connected.CTSpriteShiftEntry;
 import com.simibubi.create.foundation.model.ModelSwapper;
-import electrolyte.greate.foundation.client.models.SimpleCasingCTBehaviour;
 import electrolyte.greate.registry.Casings;
 import electrolyte.greate.registry.KineticEnergyHatches;
 import electrolyte.greate.registry.MultiblockStatusDetectors;
@@ -99,7 +99,7 @@ class GreateModClientEvents {
             CTSpriteShiftEntry shift = Casings.CASING_SHIFTS.get(material);
             if (shift == null) return;
             Block block = entry.get();
-            SimpleCasingCTBehaviour behaviour = new SimpleCasingCTBehaviour(shift);
+            EncasedCTBehaviour behaviour = new EncasedCTBehaviour(shift);
             for (ModelResourceLocation location : ModelSwapper.getAllBlockStateModelLocations(block)) {
                 BakedModel original = models.get(location);
                 if (original == null || original instanceof CTModel) continue;
@@ -141,6 +141,12 @@ class GreateModClientEvents {
     @SubscribeEvent
     public static void clientSetup(FMLClientSetupEvent event) {
         // 让普通黄铜机壳的 CTM 把这两个部件当成机壳，墙面不会在它们周围画边框
+        Casings.CASINGS.forEach((material, entry) -> {
+            CTSpriteShiftEntry shift = Casings.CASING_SHIFTS.get(material);
+            if (shift != null) {
+                CreateClient.CASING_CONNECTIVITY.makeCasing(entry.get(), shift);
+            }
+        });
         CreateClient.CASING_CONNECTIVITY.makeCasing(MultiblockStatusDetectors.STATUS_DETECTOR.get(), AllSpriteShifts.BRASS_CASING);
         CreateClient.CASING_CONNECTIVITY.makeCasing(KineticEnergyHatches.LLS.get(), AllSpriteShifts.BRASS_CASING);
         CreateClient.CASING_CONNECTIVITY.makeCasing(GTMachines.ITEM_IMPORT_BUS[0].getBlock(), AllSpriteShifts.BRASS_CASING);
