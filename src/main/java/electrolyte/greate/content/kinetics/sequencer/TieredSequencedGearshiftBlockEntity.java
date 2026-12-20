@@ -25,17 +25,24 @@ public class TieredSequencedGearshiftBlockEntity extends SequencedGearshiftBlock
     }
 
     /**
-     * Create 的 SequencedGearshiftBlock.STATE 只有 0..5，run(i) 会写入 i+1，
-     * 因此最多只能执行 5 条指令；超过会抛 IllegalArgumentException 导致服务器崩溃。
-     * 这里统一限制为 5（旧存档里多出来的指令通过 getInstruction 截断）。
+     * STATE 已通过 Mixin 扩到 [0..64]，run(i) 写入 i+1，因此最多 64 条指令。
      */
     public static int getMaxInstructionsForTier(int tier) {
-        return 5;
+        return switch (tier) {
+            case 0 -> 5;
+            case 1 -> 8;
+            case 2 -> 12;
+            case 3 -> 16;
+            case 4 -> 24;
+            case 5 -> 32;
+            case 6 -> 48;
+            default -> 64;
+        };
     }
 
     @Override
     public Instruction getInstruction(int index) {
-        if (index >= 5) {
+        if (index >= 64) {
             return null;
         }
         return super.getInstruction(index);

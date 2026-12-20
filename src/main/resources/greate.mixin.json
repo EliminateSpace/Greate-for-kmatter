@@ -28,6 +28,7 @@
     "MixinMillstoneBlockEntity",
     "MixinMixinHelpers",
     "MixinPumpFluidTransferBehaviour",
+    "MixinSequencedGearshiftBlock",
     "MixinRecipeManager",
     "MixinRotationPropagator",
     "MixinSawBlockEntity",

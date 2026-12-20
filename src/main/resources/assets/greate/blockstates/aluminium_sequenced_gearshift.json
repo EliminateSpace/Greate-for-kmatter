@@ -4,13 +4,265 @@
       "model": "create:block/sequenced_gearshift/idle",
       "y": 90
     },
+    "axis=x,state=1,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_1",
+      "y": 90
+    },
+    "axis=x,state=2,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_2",
+      "y": 90
+    },
+    "axis=x,state=3,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_3",
+      "y": 90
+    },
+    "axis=x,state=4,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_4",
+      "y": 90
+    },
+    "axis=x,state=5,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=6,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=7,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=8,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=9,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=10,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=11,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=12,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=13,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=14,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=15,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=16,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=17,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=18,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=19,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=20,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=21,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=22,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=23,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=24,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=25,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=26,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=27,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=28,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=29,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=30,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=31,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=32,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=33,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=34,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=35,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=36,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=37,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=38,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=39,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=40,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=41,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=42,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=43,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=44,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=45,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=46,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=47,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=48,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=49,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=50,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=51,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=52,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=53,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=54,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=55,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=56,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=57,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=58,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=59,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=60,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=61,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=62,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=63,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
+    "axis=x,state=64,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "y": 90
+    },
     "axis=x,state=0,vertical=true": {
       "model": "create:block/sequenced_gearshift/idle",
       "x": 90,
-      "y": 90
-    },
-    "axis=x,state=1,vertical=false": {
-      "model": "create:block/sequenced_gearshift/seq_1",
       "y": 90
     },
     "axis=x,state=1,vertical=true": {
@@ -18,17 +270,9 @@
       "x": 90,
       "y": 90
     },
-    "axis=x,state=2,vertical=false": {
-      "model": "create:block/sequenced_gearshift/seq_2",
-      "y": 90
-    },
     "axis=x,state=2,vertical=true": {
       "model": "create:block/sequenced_gearshift/seq_2",
       "x": 90,
-      "y": 90
-    },
-    "axis=x,state=3,vertical=false": {
-      "model": "create:block/sequenced_gearshift/seq_3",
       "y": 90
     },
     "axis=x,state=3,vertical=true": {
@@ -36,17 +280,9 @@
       "x": 90,
       "y": 90
     },
-    "axis=x,state=4,vertical=false": {
-      "model": "create:block/sequenced_gearshift/seq_4",
-      "y": 90
-    },
     "axis=x,state=4,vertical=true": {
       "model": "create:block/sequenced_gearshift/seq_4",
       "x": 90,
-      "y": 90
-    },
-    "axis=x,state=5,vertical=false": {
-      "model": "create:block/sequenced_gearshift/seq_5",
       "y": 90
     },
     "axis=x,state=5,vertical=true": {
@@ -54,45 +290,753 @@
       "x": 90,
       "y": 90
     },
+    "axis=x,state=6,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=7,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=8,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=9,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=10,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=11,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=12,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=13,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=14,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=15,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=16,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=17,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=18,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=19,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=20,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=21,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=22,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=23,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=24,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=25,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=26,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=27,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=28,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=29,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=30,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=31,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=32,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=33,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=34,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=35,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=36,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=37,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=38,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=39,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=40,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=41,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=42,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=43,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=44,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=45,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=46,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=47,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=48,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=49,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=50,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=51,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=52,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=53,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=54,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=55,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=56,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=57,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=58,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=59,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=60,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=61,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=62,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=63,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,state=64,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90,
+      "y": 90
+    },
     "axis=z,state=0,vertical=false": {
       "model": "create:block/sequenced_gearshift/idle"
+    },
+    "axis=z,state=1,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_1"
+    },
+    "axis=z,state=2,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_2"
+    },
+    "axis=z,state=3,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_3"
+    },
+    "axis=z,state=4,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_4"
+    },
+    "axis=z,state=5,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=6,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=7,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=8,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=9,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=10,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=11,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=12,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=13,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=14,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=15,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=16,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=17,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=18,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=19,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=20,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=21,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=22,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=23,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=24,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=25,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=26,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=27,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=28,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=29,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=30,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=31,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=32,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=33,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=34,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=35,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=36,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=37,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=38,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=39,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=40,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=41,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=42,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=43,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=44,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=45,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=46,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=47,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=48,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=49,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=50,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=51,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=52,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=53,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=54,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=55,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=56,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=57,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=58,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=59,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=60,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=61,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=62,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=63,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
+    },
+    "axis=z,state=64,vertical=false": {
+      "model": "create:block/sequenced_gearshift/seq_5"
     },
     "axis=z,state=0,vertical=true": {
       "model": "create:block/sequenced_gearshift/idle",
       "x": 90
     },
-    "axis=z,state=1,vertical=false": {
-      "model": "create:block/sequenced_gearshift/seq_1"
-    },
     "axis=z,state=1,vertical=true": {
       "model": "create:block/sequenced_gearshift/seq_1",
       "x": 90
-    },
-    "axis=z,state=2,vertical=false": {
-      "model": "create:block/sequenced_gearshift/seq_2"
     },
     "axis=z,state=2,vertical=true": {
       "model": "create:block/sequenced_gearshift/seq_2",
       "x": 90
     },
-    "axis=z,state=3,vertical=false": {
-      "model": "create:block/sequenced_gearshift/seq_3"
-    },
     "axis=z,state=3,vertical=true": {
       "model": "create:block/sequenced_gearshift/seq_3",
       "x": 90
-    },
-    "axis=z,state=4,vertical=false": {
-      "model": "create:block/sequenced_gearshift/seq_4"
     },
     "axis=z,state=4,vertical=true": {
       "model": "create:block/sequenced_gearshift/seq_4",
       "x": 90
     },
-    "axis=z,state=5,vertical=false": {
-      "model": "create:block/sequenced_gearshift/seq_5"
-    },
     "axis=z,state=5,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=6,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=7,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=8,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=9,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=10,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=11,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=12,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=13,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=14,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=15,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=16,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=17,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=18,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=19,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=20,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=21,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=22,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=23,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=24,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=25,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=26,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=27,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=28,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=29,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=30,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=31,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=32,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=33,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=34,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=35,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=36,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=37,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=38,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=39,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=40,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=41,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=42,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=43,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=44,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=45,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=46,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=47,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=48,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=49,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=50,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=51,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=52,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=53,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=54,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=55,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=56,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=57,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=58,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=59,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=60,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=61,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=62,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=63,vertical=true": {
+      "model": "create:block/sequenced_gearshift/seq_5",
+      "x": 90
+    },
+    "axis=z,state=64,vertical=true": {
       "model": "create:block/sequenced_gearshift/seq_5",
       "x": 90
     }
