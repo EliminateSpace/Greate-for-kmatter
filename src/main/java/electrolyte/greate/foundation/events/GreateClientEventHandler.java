@@ -1,6 +1,9 @@
 package electrolyte.greate.foundation.events;
 
+import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllSpriteShifts;
+import com.simibubi.create.CreateClient;
 import electrolyte.greate.Greate;
 import electrolyte.greate.content.kinetics.belt.item.TieredBeltConnectorHandler;
 import electrolyte.greate.content.kinetics.chainConveyor.TieredChainConveyorConnectionHandler;
@@ -21,6 +24,8 @@ import com.simibubi.create.foundation.block.connected.CTSpriteShiftEntry;
 import com.simibubi.create.foundation.model.ModelSwapper;
 import electrolyte.greate.foundation.client.models.SimpleCasingCTBehaviour;
 import electrolyte.greate.registry.Casings;
+import electrolyte.greate.registry.KineticEnergyHatches;
+import electrolyte.greate.registry.MultiblockStatusDetectors;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
@@ -78,12 +83,14 @@ class GreateModClientEvents {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onModifyBakingResult(ModelEvent.ModifyBakingResult event) {
         wrapCasingModels(event.getModels());
+        wrapPartModels(event.getModels());
     }
 
     @SubscribeEvent
     public static void onBakingCompleted(ModelEvent.BakingCompleted event) {
         // 兜底：如果其它模型事件在 ModifyBakingResult 之后又覆盖了模型，这里再包一次
         wrapCasingModels(event.getModels());
+        wrapPartModels(event.getModels());
     }
 
     private static void wrapCasingModels(java.util.Map<ResourceLocation, BakedModel> models) {
@@ -103,8 +110,32 @@ class GreateModClientEvents {
         });
     }
 
+    private static void wrapPartModels(java.util.Map<ResourceLocation, BakedModel> models) {
+        PartCasingCTBehaviour behaviour = new PartCasingCTBehaviour();
+        java.util.List<Block> parts = java.util.List.of(
+                GTMachines.ITEM_IMPORT_BUS[0].getBlock(),
+                GTMachines.ITEM_EXPORT_BUS[0].getBlock(),
+                MultiblockStatusDetectors.STATUS_DETECTOR.get(),
+                KineticEnergyHatches.LLS.get());
+        for (Block block : parts) {
+            for (ModelResourceLocation location : ModelSwapper.getAllBlockStateModelLocations(block)) {
+                BakedModel original = models.get(location);
+                if (original == null || original instanceof CTModel) continue;
+                try {
+                    models.put(location, new CTModel(original, behaviour));
+                } catch (UnsupportedOperationException ignored) {
+                }
+            }
+        }
+    }
+
     @SubscribeEvent
     public static void clientSetup(FMLClientSetupEvent event) {
+        // 让普通黄铜机壳的 CTM 把这两个部件当成机壳，墙面不会在它们周围画边框
+        CreateClient.CASING_CONNECTIVITY.makeCasing(MultiblockStatusDetectors.STATUS_DETECTOR.get(), AllSpriteShifts.BRASS_CASING);
+        CreateClient.CASING_CONNECTIVITY.makeCasing(KineticEnergyHatches.LLS.get(), AllSpriteShifts.BRASS_CASING);
+        CreateClient.CASING_CONNECTIVITY.makeCasing(GTMachines.ITEM_IMPORT_BUS[0].getBlock(), AllSpriteShifts.BRASS_CASING);
+        CreateClient.CASING_CONNECTIVITY.makeCasing(GTMachines.ITEM_EXPORT_BUS[0].getBlock(), AllSpriteShifts.BRASS_CASING);
         GreatePartialModels.register();
         PonderIndex.addPlugin(new GreatePonderPlugin());
         ModBlockEntityTypes.registerAllVisuals();

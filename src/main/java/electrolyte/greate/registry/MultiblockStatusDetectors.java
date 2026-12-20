@@ -1,8 +1,5 @@
 package electrolyte.greate.registry;
 
-import com.simibubi.create.AllSpriteShifts;
-import com.simibubi.create.content.decoration.encasing.EncasedCTBehaviour;
-import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.data.SharedProperties;
 import com.simibubi.create.foundation.data.TagGen;
 import com.tterrag.registrate.util.entry.BlockEntry;
@@ -19,8 +16,6 @@ public class MultiblockStatusDetectors {
             .initialProperties(SharedProperties::stone)
             .properties(p -> p.mapColor(MapColor.METAL))
             .transform(TagGen.axeOrPickaxe())
-            .onRegister(CreateRegistrate.connectedTextures(() -> new EncasedCTBehaviour(AllSpriteShifts.BRASS_CASING)))
-            .onRegister(CreateRegistrate.casingConnectivity((block, c) -> c.makeCasing(block, AllSpriteShifts.BRASS_CASING)))
             .blockstate(NonNullBiConsumer.noop())
             .item()
             .model(NonNullBiConsumer.noop()).build()
