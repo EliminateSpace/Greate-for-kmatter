@@ -26,6 +26,7 @@ import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.client.event.ModelEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.event.TickEvent.ClientTickEvent;
 import net.minecraftforge.event.TickEvent.Phase;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
@@ -74,9 +75,18 @@ class GreateModClientEvents {
         GearboxModel.MODEL_LOCATIONS.forEach(event::register);
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onModifyBakingResult(ModelEvent.ModifyBakingResult event) {
-        var models = event.getModels();
+        wrapCasingModels(event.getModels());
+    }
+
+    @SubscribeEvent
+    public static void onBakingCompleted(ModelEvent.BakingCompleted event) {
+        // 兜底：如果其它模型事件在 ModifyBakingResult 之后又覆盖了模型，这里再包一次
+        wrapCasingModels(event.getModels());
+    }
+
+    private static void wrapCasingModels(java.util.Map<ResourceLocation, BakedModel> models) {
         Casings.CASINGS.forEach((material, entry) -> {
             CTSpriteShiftEntry shift = Casings.CASING_SHIFTS.get(material);
             if (shift == null) return;
@@ -84,8 +94,11 @@ class GreateModClientEvents {
             SimpleCasingCTBehaviour behaviour = new SimpleCasingCTBehaviour(shift);
             for (ModelResourceLocation location : ModelSwapper.getAllBlockStateModelLocations(block)) {
                 BakedModel original = models.get(location);
-                if (original != null) {
-                    models.put(location, new CTModel(original, behaviour));
+                if (original != null && !(original instanceof CTModel)) {
+                    try {
+                        models.put(location, new CTModel(original, behaviour));
+                    } catch (UnsupportedOperationException ignored) {
+                    }
                 }
             }
         });
