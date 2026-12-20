@@ -34,6 +34,9 @@ public class PartCasingCTBehaviour extends ConnectedTextureBehaviour.Base {
         if (!isFormed(state, level, pos)) {
             return false;
         }
+        if (isBeingBlocked(state, level, pos, neighbourPos, face)) {
+            return false;
+        }
         return neighbour.is(AllBlocks.BRASS_CASING.get())
                 || neighbour.getBlock() == state.getBlock()
                 || isFormedPart(level, neighbourPos);
@@ -42,6 +45,15 @@ public class PartCasingCTBehaviour extends ConnectedTextureBehaviour.Base {
     @Override
     public CTSpriteShiftEntry getShift(BlockState state, Direction direction, TextureAtlasSprite sprite) {
         return shift;
+    }
+
+    public static boolean isFormedState(BlockState state) {
+        for (Property<?> property : state.getProperties()) {
+            if (property instanceof BooleanProperty bool && isFormedProperty(property)) {
+                return state.getValue(bool);
+            }
+        }
+        return false;
     }
 
     private static boolean isFormed(BlockState state, BlockAndTintGetter level, BlockPos pos) {

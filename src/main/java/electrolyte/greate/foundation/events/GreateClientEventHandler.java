@@ -105,7 +105,7 @@ class GreateModClientEvents {
                 if (original == null || original instanceof CTModel) continue;
                 try {
                     if (original instanceof IBlockEntityRendererBakedModel<?>) {
-                        models.put(location, new PartMachineBakedModel(original, behaviour));
+                        models.put(location, new PartMachineBakedModel(original));
                     } else {
                         models.put(location, new CTModel(original, behaviour));
                     }
@@ -128,7 +128,7 @@ class GreateModClientEvents {
                 if (original == null || original instanceof CTModel) continue;
                 try {
                     if (original instanceof IBlockEntityRendererBakedModel<?>) {
-                        models.put(location, new PartMachineBakedModel(original, behaviour));
+                        models.put(location, new PartMachineBakedModel(original));
                     } else {
                         models.put(location, new CTModel(original, behaviour));
                     }
