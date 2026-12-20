@@ -22,6 +22,10 @@ public class SimpleCasingCTBehaviour extends ConnectedTextureBehaviour.Base {
     @Override
     public boolean connectsTo(BlockState state, BlockState neighbour, BlockAndTintGetter level,
                               BlockPos pos, BlockPos neighbourPos, Direction face) {
+        // 与 Create 的机壳一致：相邻方块在面朝向方向被挡住时不连接（台阶/内角处保留边框）
+        if (isBeingBlocked(state, level, pos, neighbourPos, face)) {
+            return false;
+        }
         return neighbour.getBlock() == state.getBlock();
     }
 
