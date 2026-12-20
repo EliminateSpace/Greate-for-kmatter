@@ -5,6 +5,7 @@ import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.CoilWorkableElectricMultiblockMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
+import com.gregtechceu.gtceu.common.data.models.GTMachineModels;
 import com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern;
 import com.gregtechceu.gtceu.api.pattern.Predicates;
 import com.gregtechceu.gtceu.api.recipe.OverclockingLogic;
@@ -130,6 +131,9 @@ public class GreateMultiblockMachines {
             })
             .workableCasingModel(Create.asResource("block/brass_casing"),
                     Create.asResource("block/brass_casing"))
-            .simpleModel(Greate.id("block/alloy_furnace"))
+            // GT Alloy Blast Smelter 的正面 overlay，包含 idle/active/paused 和 emissive 动画
+            .model(GTMachineModels.createSidedWorkableCasingMachineModel(
+                    Create.asResource("block/brass_casing"),
+                    GTCEu.id("block/multiblock/gcym/blast_alloy_smelter/overlay")))
             .register();
 }
