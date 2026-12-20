@@ -31,7 +31,6 @@ import electrolyte.greate.content.kinetics.sequencer.TieredSequencedGearshiftBlo
 import electrolyte.greate.content.kinetics.gearbox.TieredAdvancedGearboxBlockEntity;
 import electrolyte.greate.content.kinetics.gearbox.TieredAdvancedGearboxVisual;
 import electrolyte.greate.content.kinetics.gearbox.TieredGearboxBlockEntity;
-import electrolyte.greate.content.kinetics.gearbox.TieredGearboxRenderer;
 import electrolyte.greate.content.kinetics.gearbox.TieredGearboxVisual;
 import electrolyte.greate.content.kinetics.millstone.TieredMillstoneBlockEntity;
 import electrolyte.greate.content.kinetics.millstone.TieredMillstoneRenderer;
