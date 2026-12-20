@@ -131,6 +131,9 @@ public class GreateMultiblockMachines {
             })
             .workableCasingModel(Create.asResource("block/brass_casing"),
                     Create.asResource("block/brass_casing"))
+            // 成型部件统一显示为控制器机壳；GT 标准总线/仓的端口 overlay 由 GT 自己的 MachineModel 负责
+            .appearanceBlock(() -> AllBlocks.BRASS_CASING.get())
+            .partAppearance((controller, part, side) -> AllBlocks.BRASS_CASING.getDefaultState())
             // GT Alloy Blast Smelter 的正面 overlay，包含 idle/active/paused 和 emissive 动画
             .model(GTMachineModels.createSidedWorkableCasingMachineModel(
                     Create.asResource("block/brass_casing"),
