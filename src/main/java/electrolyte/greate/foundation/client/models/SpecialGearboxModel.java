@@ -71,21 +71,43 @@ public record SpecialGearboxModel(Block block, Material material, String suffix,
             case ELBOW -> generateElbowModels(modelIdNoBlock, casing.toString(), gearbox);
         }
 
-        GTDynamicResourcePack.addItemModel(blockId, new ExtendedDelegatedModel(Create.asResource("block/gearbox/item"),
-                Map.of("particle", modelId.withSuffix("axis"),
-                        "0", casing,
-                        "1", gearboxTex,
-                        "1_0", modelId.withSuffix("axis"),
-                        "1_1", modelId.withSuffix("axis_top"))));
+        ResourceLocation axisTex = modelId.withSuffix("axis");
+        ResourceLocation axisTopTex = modelId.withSuffix("axis_top");
+        if (model.kind() == Kind.PARALLEL) {
+            // 平行齿轮箱与普通十字齿轮箱图标一致：侧面轴面、顶底完整面
+            GTDynamicResourcePack.addItemModel(blockId, new ExtendedDelegatedModel(Create.asResource("block/gearbox/item"),
+                    Map.of("particle", axisTex,
+                            "0", casing,
+                            "1", gearboxTex,
+                            "1_0", axisTex,
+                            "1_1", axisTopTex)));
+        } else {
+            Set<Direction> itemShaftFaces = switch (model.kind()) {
+                case SIX_WAY -> GearboxFaceModel.allFaces();
+                case INVERTED -> GearboxFaceModel.axisEnds();
+                // 图标可见面：顶、左下(EAST)、右下(NORTH)。L 形左下改完整面，保留右下轴面
+                case ELBOW -> Set.of(Direction.NORTH, Direction.WEST);
+                default -> throw new IllegalStateException();
+            };
+            GTDynamicResourcePack.addItemModel(blockId, GearboxFaceModel.createItem(
+                    casing.toString(), gearbox, axisTex.toString(), axisTopTex.toString(), itemShaftFaces));
+        }
 
         if (model.verticalItem()) {
-            GTDynamicResourcePack.addItemModel(Greate.id(model.material().getName() + "_vertical_" + model.suffix()),
-                    new ExtendedDelegatedModel(Create.asResource("block/gearbox/item_vertical"),
-                            Map.of("particle", modelId.withSuffix("axis"),
-                                    "0", modelId.withSuffix("axis"),
-                                    "1", modelId.withSuffix("axis_top"),
-                                    "gearbox_top", casing,
-                                    "gearbox", gearboxTex)));
+            if (model.kind() == Kind.SIX_WAY) {
+                // 6 向所有面都是轴面，竖直物品图标同样三面都是轴面
+                GTDynamicResourcePack.addItemModel(Greate.id(model.material().getName() + "_vertical_" + model.suffix()),
+                        GearboxFaceModel.createItem(casing.toString(), gearbox, axisTex.toString(), axisTopTex.toString(),
+                                GearboxFaceModel.allFaces()));
+            } else {
+                GTDynamicResourcePack.addItemModel(Greate.id(model.material().getName() + "_vertical_" + model.suffix()),
+                        new ExtendedDelegatedModel(Create.asResource("block/gearbox/item_vertical"),
+                                Map.of("particle", axisTex,
+                                        "0", axisTex,
+                                        "1", axisTopTex,
+                                        "gearbox_top", casing,
+                                        "gearbox", gearboxTex)));
+            }
         }
 
         if (model.kind() == Kind.ELBOW) {

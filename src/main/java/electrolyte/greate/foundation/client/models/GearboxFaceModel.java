@@ -22,12 +22,28 @@ public final class GearboxFaceModel {
     }
 
     public static JsonObject create(String casingTexture, String gearboxTexture, Set<Direction> shaftFaces) {
+        return build(casingTexture, gearboxTexture, null, null, shaftFaces, false);
+    }
+
+    /** 物品栏平面图标：完整面用机壳面，轴面带凸起传动杆；用于 L 形 / 6 向 / 逆向齿轮箱。 */
+    public static JsonObject createItem(String casingTexture, String gearboxTexture,
+                                        String axisTexture, String axisTopTexture, Set<Direction> shaftFaces) {
+        return build(casingTexture, gearboxTexture, axisTexture, axisTopTexture, shaftFaces, true);
+    }
+
+    private static JsonObject build(String casingTexture, String gearboxTexture,
+                                    String axisTexture, String axisTopTexture,
+                                    Set<Direction> shaftFaces, boolean item) {
         JsonObject model = new JsonObject();
         model.addProperty("parent", "block/block");
 
         JsonObject textures = new JsonObject();
         textures.addProperty("0", casingTexture);
         textures.addProperty("1", gearboxTexture);
+        if (item) {
+            textures.addProperty("1_0", axisTexture);
+            textures.addProperty("1_1", axisTopTexture);
+        }
         textures.addProperty("particle", casingTexture);
         model.add("textures", textures);
 
@@ -36,6 +52,7 @@ public final class GearboxFaceModel {
         for (Direction face : Direction.values()) {
             if (shaftFaces.contains(face)) {
                 addCorePanel(elements, face);
+                if (item) addShaftNub(elements, face);
             } else {
                 addFlatPanel(elements, face);
             }
@@ -196,6 +213,36 @@ public final class GearboxFaceModel {
             case UP -> new float[]{x0, z0, x1, z1};
             case DOWN -> new float[]{x0, 16 - z1, x1, 16 - z0};
         };
+    }
+
+    private static void addShaftNub(JsonArray elements, Direction face) {
+        float[] from;
+        float[] to;
+        switch (face) {
+            case NORTH -> { from = new float[]{6, 6, 0}; to = new float[]{10, 10, 2}; }
+            case SOUTH -> { from = new float[]{6, 6, 14}; to = new float[]{10, 10, 16}; }
+            case EAST -> { from = new float[]{14, 6, 6}; to = new float[]{16, 10, 10}; }
+            case WEST -> { from = new float[]{0, 6, 6}; to = new float[]{2, 10, 10}; }
+            case UP -> { from = new float[]{6, 14, 6}; to = new float[]{10, 16, 10}; }
+            case DOWN -> { from = new float[]{6, 0, 6}; to = new float[]{10, 2, 10}; }
+            default -> throw new IllegalStateException();
+        }
+        float[] capUv = {6, 6, 10, 10};
+        float[] sideUv = {6, 0, 10, 16};
+        JsonObject element = new JsonObject();
+        element.add("from", floatArray(from[0], from[1], from[2]));
+        element.add("to", floatArray(to[0], to[1], to[2]));
+        JsonObject faces = new JsonObject();
+        for (Direction d : Direction.values()) {
+            if (d == face.getOpposite()) continue;
+            JsonObject faceObj = new JsonObject();
+            float[] uv = d == face ? capUv : sideUv;
+            faceObj.add("uv", floatArray(uv[0], uv[1], uv[2], uv[3]));
+            faceObj.addProperty("texture", d == face ? "#1_1" : "#1_0");
+            faces.add(faceName(d), faceObj);
+        }
+        element.add("faces", faces);
+        elements.add(element);
     }
 
     private static void addCuboid(JsonArray elements, float x0, float y0, float z0,
