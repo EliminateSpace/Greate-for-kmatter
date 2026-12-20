@@ -81,7 +81,8 @@ public class TieredAdvancedGearboxBlock extends RotatedPillarKineticBlock
         if (sourceFace == null) return type == Type.INVERTED ? -1.0f : 1.0f;
         if (type == Type.SIX_WAY) return TieredTransmissionBlock.sixWayModifier(state, sourceFace, targetFace);
         if (type == Type.PARALLEL) return TieredTransmissionBlock.parallelModifier(sourceFace, targetFace);
-        return -TieredTransmissionBlock.keepFaceClockwise(sourceFace, targetFace);
+        // 逆向：两端同轴，keepFaceClockwise 对相对面返回 -1，即输出反向
+        return TieredTransmissionBlock.keepFaceClockwise(sourceFace, targetFace);
     }
 
     @Override

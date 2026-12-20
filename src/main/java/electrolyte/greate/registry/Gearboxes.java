@@ -103,15 +103,18 @@ public class Gearboxes {
             int tier = mat.getProperty(GreatePropertyKeys.KINETIC).getTier();
 
             BlockEntry<TieredAdvancedGearboxBlock> parallel = registerAdvancedGearbox(
-                    mat, tier, "parallel_gearbox", TieredAdvancedGearboxBlock.Type.PARALLEL, true);
+                    mat, tier, "parallel_gearbox", TieredAdvancedGearboxBlock.Type.PARALLEL,
+                    SpecialGearboxModel.Kind.PARALLEL, true);
             PARALLEL_GEARBOXES.put(mat, parallel);
 
             BlockEntry<TieredAdvancedGearboxBlock> sixWay = registerAdvancedGearbox(
-                    mat, tier, "six_way_gearbox", TieredAdvancedGearboxBlock.Type.SIX_WAY, true);
+                    mat, tier, "six_way_gearbox", TieredAdvancedGearboxBlock.Type.SIX_WAY,
+                    SpecialGearboxModel.Kind.SIX_WAY, true);
             SIX_WAY_GEARBOXES.put(mat, sixWay);
 
             BlockEntry<TieredAdvancedGearboxBlock> inverted = registerAdvancedGearbox(
-                    mat, tier, "inverted_gearbox", TieredAdvancedGearboxBlock.Type.INVERTED, false);
+                    mat, tier, "inverted_gearbox", TieredAdvancedGearboxBlock.Type.INVERTED,
+                    SpecialGearboxModel.Kind.INVERTED, false);
             INVERTED_GEARBOXES.put(mat, inverted);
 
             BlockEntry<TieredElbowGearboxBlock> elbow = GreateRegistries.REGISTRATE
@@ -121,7 +124,8 @@ public class Gearboxes {
                     .properties(p -> p.noOcclusion().mapColor(MapColor.PODZOL).pushReaction(PushReaction.PUSH_ONLY).noLootTable())
                     .transform(GStress.setNoImpact())
                     .onRegister(c -> c.setTier(tier))
-                    .onRegister(c -> SpecialGearboxModel.create(c, mat, "l_shaped_gearbox", false, false))
+                    .onRegister(c -> SpecialGearboxModel.create(c, mat, "l_shaped_gearbox",
+                            SpecialGearboxModel.Kind.ELBOW, false, false))
                     .item()
                     .model(NonNullBiConsumer.noop()).build()
                     .register();
@@ -130,7 +134,8 @@ public class Gearboxes {
     }
 
     private static BlockEntry<TieredAdvancedGearboxBlock> registerAdvancedGearbox(
-            Material mat, int tier, String suffix, TieredAdvancedGearboxBlock.Type type, boolean vertical) {
+            Material mat, int tier, String suffix, TieredAdvancedGearboxBlock.Type type,
+            SpecialGearboxModel.Kind kind, boolean vertical) {
         BlockEntry<TieredAdvancedGearboxBlock> block = GreateRegistries.REGISTRATE
                 .block(mat.getName() + "_" + suffix, p -> new TieredAdvancedGearboxBlock(p, mat, type))
                 .blockstate(NonNullBiConsumer.noop())
@@ -138,7 +143,7 @@ public class Gearboxes {
                 .properties(p -> p.noOcclusion().mapColor(MapColor.PODZOL).pushReaction(PushReaction.PUSH_ONLY).noLootTable())
                 .transform(GStress.setNoImpact())
                 .onRegister(c -> c.setTier(tier))
-                .onRegister(c -> SpecialGearboxModel.create(c, mat, suffix, true, vertical))
+                .onRegister(c -> SpecialGearboxModel.create(c, mat, suffix, kind, true, vertical))
                 .item()
                 .model(NonNullBiConsumer.noop()).build()
                 .register();

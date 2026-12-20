@@ -1,13 +1,9 @@
 package electrolyte.greate.registry;
 
-import com.gregtechceu.gtceu.api.GTCEuAPI;
 import com.gregtechceu.gtceu.api.data.chemical.material.Material;
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import electrolyte.greate.Greate;
-import electrolyte.greate.content.gtceu.material.GreatePropertyKeys;
 
-import java.util.HashMap;
-import java.util.Map;
 
 import static electrolyte.greate.GreateValues.TM;
 
@@ -80,9 +76,6 @@ public class GreatePartialModels {
         }
     }
 
-    /** 齿轮箱平面盖板：无传动杆的凹陷面用同材料机壳平板盖平。 */
-    public static final Map<String, PartialModel> GEARBOX_COVER_MODELS = new HashMap<>();
-
     private static PartialModel materialBlock(String prefix, Material material, String postfix) {
         return block(prefix + material.getName() + postfix);
     }
@@ -95,10 +88,5 @@ public class GreatePartialModels {
         return PartialModel.of(Greate.id("block/" + path));
     }
 
-    public static void register() {
-        for (Material material : GTCEuAPI.materialManager.getRegisteredMaterials()) {
-            if (!material.hasProperty(GreatePropertyKeys.KINETIC)) continue;
-            GEARBOX_COVER_MODELS.put(material.getName(), block(material.getName() + "/gearbox_cover"));
-        }
-    }
+    public static void register() {}
 }

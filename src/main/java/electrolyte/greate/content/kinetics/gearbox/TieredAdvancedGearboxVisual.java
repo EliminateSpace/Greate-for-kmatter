@@ -53,12 +53,12 @@ public class TieredAdvancedGearboxVisual extends KineticBlockEntityVisual<Tiered
 
     private float getSpeed(Direction direction) {
         float speed = blockEntity.getSpeed();
-        if (speed != 0 && sourceFacing != null) {
-            if (sourceFacing.getAxis() == direction.getAxis()) {
-                speed *= sourceFacing == direction ? 1 : -1;
-            } else if (sourceFacing.getAxisDirection() == direction.getAxisDirection()) {
-                speed *= -1;
-            }
+        if (speed == 0 || sourceFacing == null || direction == sourceFacing) return speed;
+        Block block = blockEntity.getBlockState().getBlock();
+        if (block instanceof TieredTransmissionBlock transmission) {
+            float modifier = transmission.getTransmissionSpeedModifier(
+                    blockEntity.getBlockState(), sourceFacing, direction);
+            return speed * modifier;
         }
         return speed;
     }

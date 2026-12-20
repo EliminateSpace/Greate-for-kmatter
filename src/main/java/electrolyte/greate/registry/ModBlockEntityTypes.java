@@ -29,7 +29,6 @@ import electrolyte.greate.content.kinetics.sequencer.TieredSequencedGearshiftBlo
 import electrolyte.greate.content.kinetics.gearbox.TieredAdvancedGearboxBlockEntity;
 import electrolyte.greate.content.kinetics.gearbox.TieredAdvancedGearboxVisual;
 import electrolyte.greate.content.kinetics.gearbox.TieredGearboxBlockEntity;
-import electrolyte.greate.content.kinetics.gearbox.TieredSpecialGearboxRenderer;
 import electrolyte.greate.content.kinetics.gearbox.TieredGearboxRenderer;
 import electrolyte.greate.content.kinetics.gearbox.TieredGearboxVisual;
 import electrolyte.greate.content.kinetics.millstone.TieredMillstoneBlockEntity;
@@ -96,7 +95,6 @@ public class ModBlockEntityTypes {
 
     public static final BlockEntityEntry<TieredAdvancedGearboxBlockEntity> TIERED_SPECIAL_GEARBOX = GreateRegistries.REGISTRATE
             .blockEntity("tiered_special_gearbox", TieredAdvancedGearboxBlockEntity::new)
-            .renderer(() -> TieredSpecialGearboxRenderer::new)
             .validBlocks(getBlocks(Gearboxes.PARALLEL_GEARBOXES.values()))
             .validBlocks(getBlocks(Gearboxes.SIX_WAY_GEARBOXES.values()))
             .validBlocks(getBlocks(Gearboxes.ELBOW_GEARBOXES.values()))

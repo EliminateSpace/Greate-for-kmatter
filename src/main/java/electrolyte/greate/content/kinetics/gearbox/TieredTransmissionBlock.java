@@ -20,28 +20,26 @@ public interface TieredTransmissionBlock {
         return sourceFace.getAxisDirection() == targetFace.getAxisDirection() ? -1.0f : 1.0f;
     }
 
-    /** Parallel gearbox: perpendicular outputs turn the same way. */
+    /**
+     * Parallel gearbox (Create: Connected):
+     * 拐弯保持方向，直通反向。
+     */
     static float parallelModifier(Direction sourceFace, Direction targetFace) {
         if (sourceFace == null) return 1.0f;
-        if (sourceFace.getAxis() == targetFace.getAxis()) {
-            return sourceFace == targetFace ? 1.0f : -1.0f;
-        }
-        return 1.0f;
+        return sourceFace.getAxisDirection() == targetFace.getAxisDirection() ? 1.0f : -1.0f;
     }
 
-    /** Six-way: four sides parallel; top/bottom are half speed. */
+    /**
+     * Six-way gearbox (Create: Connected):
+     * 同轴直通 1，轴向与侧向之间 -2 / -0.5。
+     */
     static float sixWayModifier(BlockState state, Direction sourceFace, Direction targetFace) {
         if (sourceFace == null) return 1.0f;
+        float modifier = sourceFace.getAxisDirection() == targetFace.getAxisDirection() ? 1.0f : -1.0f;
         Direction.Axis axis = state.getValue(TieredAdvancedGearboxBlock.AXIS);
-        boolean sourceOnAxis = sourceFace.getAxis() == axis;
-        boolean targetOnAxis = targetFace.getAxis() == axis;
-        if (sourceOnAxis) {
-            if (targetOnAxis) return sourceFace == targetFace ? 1.0f : -1.0f;
-            return 2.0f * parallelModifier(sourceFace, targetFace);
+        if ((targetFace.getAxis() == axis) != (sourceFace.getAxis() == axis)) {
+            modifier *= targetFace.getAxis() == axis ? -0.5f : -2.0f;
         }
-        if (targetOnAxis) {
-            return 0.5f * keepFaceClockwise(sourceFace, targetFace);
-        }
-        return parallelModifier(sourceFace, targetFace);
+        return modifier;
     }
 }
