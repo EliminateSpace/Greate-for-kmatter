@@ -133,7 +133,7 @@ public class ModBlockEntityTypes {
 
     public static final BlockEntityEntry<KineticEnergyHatchBlockEntity> KINETIC_ENERGY_HATCH = GreateRegistries.REGISTRATE
             .blockEntity("kinetic_energy_hatch", KineticEnergyHatchBlockEntity::new)
-            .validBlocks(KineticEnergyHatches.LLS)
+            .validBlocks(KineticEnergyHatches.LLS, KineticEnergyHatches.MV)
             .register();
 
     public static final BlockEntityEntry<MultiblockStatusDetectorBlockEntity> STATUS_DETECTOR = GreateRegistries.REGISTRATE

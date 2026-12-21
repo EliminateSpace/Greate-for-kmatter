@@ -24,6 +24,17 @@ public class KineticEnergyHatches {
             .model(NonNullBiConsumer.noop()).build()
             .register();
 
+    public static final BlockEntry<KineticEnergyHatchBlock> MV = GreateRegistries.REGISTRATE
+            .block("mv_kinetic_energy_hatch", p -> new KineticEnergyHatchBlock(p, KineticHatchTier.MV))
+            .initialProperties(SharedProperties::stone)
+            .properties(p -> p.mapColor(MapColor.METAL))
+            .transform(TagGen.axeOrPickaxe())
+            .onRegister(block -> PartAbility.INPUT_ENERGY.register(KineticHatchTier.MV.gtTier(), block))
+            .blockstate(NonNullBiConsumer.noop())
+            .item()
+            .model(NonNullBiConsumer.noop()).build()
+            .register();
+
     public static void register() {
         GreateRegistries.REGISTRATE.creativeModeTab(Greate.GREATE_TAB);
     }

@@ -121,7 +121,8 @@ class GreateModClientEvents {
                 GTMachines.ITEM_IMPORT_BUS[0].getBlock(),
                 GTMachines.ITEM_EXPORT_BUS[0].getBlock(),
                 MultiblockStatusDetectors.STATUS_DETECTOR.get(),
-                KineticEnergyHatches.LLS.get());
+                KineticEnergyHatches.LLS.get(),
+                KineticEnergyHatches.MV.get());
         for (Block block : parts) {
             for (ModelResourceLocation location : ModelSwapper.getAllBlockStateModelLocations(block)) {
                 BakedModel original = models.get(location);
@@ -146,6 +147,7 @@ class GreateModClientEvents {
         // 让普通黄铜机壳的 CTM 把这两个部件当成机壳，墙面不会在它们周围画边框
         CreateClient.CASING_CONNECTIVITY.makeCasing(MultiblockStatusDetectors.STATUS_DETECTOR.get(), AllSpriteShifts.BRASS_CASING);
         CreateClient.CASING_CONNECTIVITY.makeCasing(KineticEnergyHatches.LLS.get(), AllSpriteShifts.BRASS_CASING);
+        CreateClient.CASING_CONNECTIVITY.makeCasing(KineticEnergyHatches.MV.get(), AllSpriteShifts.BRASS_CASING);
         CreateClient.CASING_CONNECTIVITY.makeCasing(GTMachines.ITEM_IMPORT_BUS[0].getBlock(), AllSpriteShifts.BRASS_CASING);
         CreateClient.CASING_CONNECTIVITY.makeCasing(
                 electrolyte.greate.content.gtceu.machines.GreateMultiblockMachines.ALLOY_FURNACE.getBlock(),
