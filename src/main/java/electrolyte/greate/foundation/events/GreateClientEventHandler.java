@@ -116,14 +116,20 @@ class GreateModClientEvents {
     }
 
     private static void wrapPartModels(java.util.Map<ResourceLocation, BakedModel> models) {
-        PartCasingCTBehaviour behaviour = new PartCasingCTBehaviour(AllSpriteShifts.BRASS_CASING, AllBlocks.BRASS_CASING.get());
         java.util.List<Block> parts = java.util.List.of(
                 GTMachines.ITEM_IMPORT_BUS[0].getBlock(),
                 GTMachines.ITEM_EXPORT_BUS[0].getBlock(),
                 MultiblockStatusDetectors.STATUS_DETECTOR.get(),
                 KineticEnergyHatches.LLS.get(),
-                KineticEnergyHatches.MV.get());
+                KineticEnergyHatches.LS.get());
         for (Block block : parts) {
+            CTSpriteShiftEntry shift = KineticEnergyHatches.casingShiftFor(block);
+            Block appearance = KineticEnergyHatches.casingBlockFor(block);
+            if (shift == null || appearance == null) {
+                shift = AllSpriteShifts.BRASS_CASING;
+                appearance = AllBlocks.BRASS_CASING.get();
+            }
+            PartCasingCTBehaviour behaviour = new PartCasingCTBehaviour(shift, appearance);
             for (ModelResourceLocation location : ModelSwapper.getAllBlockStateModelLocations(block)) {
                 BakedModel original = models.get(location);
                 if (original == null || original instanceof CTModel) continue;
@@ -147,7 +153,7 @@ class GreateModClientEvents {
         // 让普通黄铜机壳的 CTM 把这两个部件当成机壳，墙面不会在它们周围画边框
         CreateClient.CASING_CONNECTIVITY.makeCasing(MultiblockStatusDetectors.STATUS_DETECTOR.get(), AllSpriteShifts.BRASS_CASING);
         CreateClient.CASING_CONNECTIVITY.makeCasing(KineticEnergyHatches.LLS.get(), AllSpriteShifts.BRASS_CASING);
-        CreateClient.CASING_CONNECTIVITY.makeCasing(KineticEnergyHatches.MV.get(), AllSpriteShifts.BRASS_CASING);
+        CreateClient.CASING_CONNECTIVITY.makeCasing(KineticEnergyHatches.LS.get(), KineticEnergyHatches.casingShiftFor(KineticEnergyHatches.LS.get()));
         CreateClient.CASING_CONNECTIVITY.makeCasing(GTMachines.ITEM_IMPORT_BUS[0].getBlock(), AllSpriteShifts.BRASS_CASING);
         CreateClient.CASING_CONNECTIVITY.makeCasing(
                 electrolyte.greate.content.gtceu.machines.GreateMultiblockMachines.ALLOY_FURNACE.getBlock(),

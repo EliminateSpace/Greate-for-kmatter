@@ -83,7 +83,7 @@ public class GreateMultiblockMachines {
                     .where('X', blocks(AllBlocks.ANDESITE_CASING.get())
                             .or(autoAbilities(d.getRecipeTypes()))
                             .or(custom(state -> state.getTileEntity() instanceof KineticEnergyHatchBlockEntity,
-                                    () -> new BlockInfo[]{BlockInfo.fromBlock(KineticEnergyHatches.LLS.get()), BlockInfo.fromBlock(KineticEnergyHatches.MV.get())})))
+                                    () -> new BlockInfo[]{BlockInfo.fromBlock(KineticEnergyHatches.LLS.get()), BlockInfo.fromBlock(KineticEnergyHatches.LS.get())})))
                     .where('#', Predicates.air())
                     .build())
             .workableCasingModel(Create.asResource("block/andesite_casing"),
@@ -120,7 +120,7 @@ public class GreateMultiblockMachines {
                         // 不能在这里限制 FACING=UP：GT 的结构预览会调用 resetFacing
                         // 把所有带 FACING 的方块转向相邻方块，限制朝上会让预览判定失败并崩溃。
                         // 实际发电仍要求进轴面朝上，玩家用扳手调整即可。
-                        .where('E', blocks(KineticEnergyHatches.LLS.get(), KineticEnergyHatches.MV.get()))
+                        .where('E', blocks(KineticEnergyHatches.LLS.get(), KineticEnergyHatches.LS.get()))
                         .where('G', custom(state -> state.getBlockState().getBlock() instanceof CogWheelBlock cog
                                         && !cog.isLargeCog(),
                                 () -> new BlockInfo[]{BlockInfo.fromBlock(AllBlocks.COGWHEEL.get())}))

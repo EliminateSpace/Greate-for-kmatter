@@ -1,9 +1,9 @@
 {
   "parent": "block/block",
   "textures": {
-    "casing": "create:block/brass_casing",
-    "front": "greate:block/mv_kinetic_energy_hatch_front",
-    "particle": "create:block/brass_casing"
+    "casing": "greate:block/steel_casing",
+    "front": "greate:block/ls_kinetic_energy_hatch_front",
+    "particle": "greate:block/steel_casing"
   },
   "elements": [
     {

@@ -26,8 +26,8 @@ public record KineticHatchTier(
     public static final KineticHatchTier LLS = load("lls_kinetic_energy_hatch",
             new KineticHatchTier(1, 32L, 2L, 8192L, 16.0f, 32L));
 
-    /** 下一级（候选 MV）：4 倍缩放；应力消耗可通过配置重调。 */
-    public static final KineticHatchTier MV = load("mv_kinetic_energy_hatch",
+    /** LS：下一级动能仓，默认 4 倍缩放；应力消耗可通过配置重调。 */
+    public static final KineticHatchTier LS = load("ls_kinetic_energy_hatch",
             new KineticHatchTier(2, 128L, 2L, 32768L, 64.0f, 128L));
 
     private static KineticHatchTier load(String id, KineticHatchTier fallback) {

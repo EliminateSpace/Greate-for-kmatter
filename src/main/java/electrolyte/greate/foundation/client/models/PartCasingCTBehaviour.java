@@ -6,6 +6,7 @@ import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiController;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiPart;
 import electrolyte.greate.content.gtceu.machines.statusdetector.MultiblockStatusDetectorBlock;
 import electrolyte.greate.content.kinetics.kinetichatch.KineticEnergyHatchBlock;
+import electrolyte.greate.registry.KineticEnergyHatches;
 import com.simibubi.create.foundation.block.connected.CTSpriteShiftEntry;
 import com.simibubi.create.foundation.block.connected.ConnectedTextureBehaviour;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -54,8 +55,10 @@ public class PartCasingCTBehaviour extends ConnectedTextureBehaviour.Base {
      * 状态检测器、动能能量仓、多方块控制器。齿轮、玻璃等普通方块都不算。
      */
     private boolean isCasingNeighbour(BlockAndTintGetter level, BlockPos neighbourPos, BlockState neighbour) {
-        if (neighbour.getBlock() instanceof MultiblockStatusDetectorBlock
-                || neighbour.getBlock() instanceof KineticEnergyHatchBlock) {
+        if (neighbour.getBlock() instanceof KineticEnergyHatchBlock) {
+            return KineticEnergyHatches.casingBlockFor(neighbour.getBlock()) == appearanceBlock;
+        }
+        if (neighbour.getBlock() instanceof MultiblockStatusDetectorBlock) {
             return true;
         }
         MetaMachine machine = MetaMachine.getMachine(level, neighbourPos);
