@@ -22,7 +22,7 @@ public class KineticEnergyHatches {
     public static final BlockEntry<KineticEnergyHatchBlock> LLS = GreateRegistries.REGISTRATE
             .block("lls_kinetic_energy_hatch", p -> new KineticEnergyHatchBlock(p, KineticHatchTier.LLS, HatchCasing.BRASS))
             .initialProperties(SharedProperties::stone)
-            .properties(p -> p.mapColor(MapColor.METAL))
+            .properties(p -> p.noOcclusion().mapColor(MapColor.METAL))
             .transform(TagGen.axeOrPickaxe())
             .onRegister(block -> PartAbility.INPUT_ENERGY.register(KineticHatchTier.LLS.gtTier(), block))
             .blockstate(NonNullBiConsumer.noop())
@@ -33,7 +33,7 @@ public class KineticEnergyHatches {
     public static final BlockEntry<KineticEnergyHatchBlock> LS = GreateRegistries.REGISTRATE
             .block("ls_kinetic_energy_hatch", p -> new KineticEnergyHatchBlock(p, KineticHatchTier.LS, HatchCasing.STEEL))
             .initialProperties(SharedProperties::stone)
-            .properties(p -> p.mapColor(MapColor.METAL))
+            .properties(p -> p.noOcclusion().mapColor(MapColor.METAL))
             .transform(TagGen.axeOrPickaxe())
             .onRegister(block -> PartAbility.INPUT_ENERGY.register(KineticHatchTier.LS.gtTier(), block))
             .blockstate(NonNullBiConsumer.noop())
