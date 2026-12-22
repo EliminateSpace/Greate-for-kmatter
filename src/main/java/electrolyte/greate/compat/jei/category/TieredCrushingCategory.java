@@ -76,6 +76,5 @@ public class TieredCrushingCategory extends GreateRecipeCategory<TieredAbstractC
         super.draw(recipe, recipeSlotsView, graphics, 1, 103);
         AllGuiTextures.JEI_DOWN_ARROW.render(graphics, 72, 7);
         new TieredAnimatedCrushingWheels(CrushingWheels.CRUSHING_WHEELS[recipe.getRecipeTier()].get()).draw(graphics, 62, 59);
-        graphics.drawString(Minecraft.getInstance().font, Lang.builder(Greate.MOD_ID).translate("jei.byproducts").component().getString(), 1, 116, 0x3f3f3f, false);
     }
 }

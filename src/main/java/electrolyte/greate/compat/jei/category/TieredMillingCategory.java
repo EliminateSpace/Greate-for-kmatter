@@ -52,6 +52,5 @@ public class TieredMillingCategory extends GreateRecipeCategory<TieredAbstractCr
         AllGuiTextures.JEI_ARROW.render(graphics, 85, 32);
         AllGuiTextures.JEI_DOWN_ARROW.render(graphics, 43, 4);
         new TieredAnimatedMillstone(Millstones.MILLSTONES[recipe.getRecipeTier()].get()).draw(graphics, 48, 27);
-        graphics.drawString(Minecraft.getInstance().font, Lang.builder(Greate.MOD_ID).translate("jei.byproducts").component().getString(), 1, 70, 0x3f3f3f, false);
     }
 }
