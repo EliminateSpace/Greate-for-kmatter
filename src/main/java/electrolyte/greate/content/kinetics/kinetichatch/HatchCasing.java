@@ -70,6 +70,20 @@ public enum HatchCasing implements StringRepresentable {
         };
     }
 
+    /** 轴头渲染使用的 Greate 材质目录名（Create 专属机壳退回黄铜轴头）。 */
+    public String shaftTextureFolder() {
+        return switch (this) {
+            case ANDESITE -> "andesite_alloy";
+            case BRASS, COPPER, RAILWAY -> "brass";
+            case STEEL -> "steel";
+            case ALUMINIUM -> "aluminium";
+            case STAINLESS_STEEL -> "stainless_steel";
+            case TITANIUM -> "titanium";
+            case TUNGSTEN_STEEL -> "tungsten_steel";
+            case NEUTRONIUM -> "neutronium";
+        };
+    }
+
     public static HatchCasing fromBlock(Block block) {
         for (HatchCasing casing : values()) {
             if (casing.block() == block) {

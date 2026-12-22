@@ -30,7 +30,7 @@ public class Lathes {
         return GreateRegistries.REGISTRATE
                 .block(machineTier.materialName() + "_lathe", p -> new TieredLatheBlock(p, machineTier))
                 .initialProperties(SharedProperties::stone)
-                .properties(p -> p.mapColor(MapColor.METAL))
+                .properties(p -> p.noOcclusion().mapColor(MapColor.METAL))
                 .transform(TagGen.axeOrPickaxe())
                 .transform(GStress.setImpact(machineTier.stressImpact()))
                 .onRegister(block -> block.setTier(machineTier.greateTier()))
