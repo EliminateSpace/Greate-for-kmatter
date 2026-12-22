@@ -46,6 +46,8 @@ public class KineticEnergyHatchVisual extends KineticBlockEntityVisual<KineticEn
         if (initial) {
             shaft.setPosition(getVisualPosition())
                     .rotateToFace(Direction.SOUTH, facing);
+            // 新建实例后立即赋予当前世界光照；否则首帧/重建时可能停留在 light=0，渲染成近黑色。
+            relight(shaft);
         }
         shaft.setChanged();
     }
