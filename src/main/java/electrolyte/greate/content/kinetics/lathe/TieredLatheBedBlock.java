@@ -79,11 +79,9 @@ public class TieredLatheBedBlock extends Block implements IBE<TieredLatheBedBloc
         if (event.isCanceled()) {
             return InteractionResult.SUCCESS;
         }
-        Item item = latheItem(state);
-        if (item != Items.AIR) {
-            if (player != null && !player.isCreative()) {
-                player.getInventory().placeItemBackInInventory(new ItemStack(item));
-            } else if (player == null) {
+        if (player == null || !player.isCreative()) {
+            Item item = latheItem(state);
+            if (item != Items.AIR) {
                 Block.popResource(level, pos, new ItemStack(item));
             }
         }

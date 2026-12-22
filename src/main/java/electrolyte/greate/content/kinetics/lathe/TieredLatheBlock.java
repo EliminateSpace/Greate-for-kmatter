@@ -2,6 +2,9 @@ package electrolyte.greate.content.kinetics.lathe;
 
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.level.BlockEvent;
 import com.simibubi.create.foundation.block.IBE;
 import electrolyte.greate.content.kinetics.machine.MachineTier;
 import electrolyte.greate.content.kinetics.machine.TieredSingleBlockMachineBlock;
@@ -115,6 +118,28 @@ public class TieredLatheBlock extends TieredSingleBlockMachineBlock implements I
     @Override
     public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player) {
         return new ItemStack(asItem());
+    }
+
+    @Override
+    public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        Player player = context.getPlayer();
+        if (!(level instanceof ServerLevel serverLevel)) {
+            return InteractionResult.SUCCESS;
+        }
+        BlockEvent.BreakEvent event = new BlockEvent.BreakEvent(level, pos, level.getBlockState(pos), player);
+        MinecraftForge.EVENT_BUS.post(event);
+        if (event.isCanceled()) {
+            return InteractionResult.SUCCESS;
+        }
+        if (player == null || !player.isCreative()) {
+            Block.popResource(level, pos, new ItemStack(asItem()));
+        }
+        state.spawnAfterBreak(serverLevel, pos, ItemStack.EMPTY, true);
+        level.removeBlock(pos, false);
+        IWrenchable.playRemoveSound(level, pos);
+        return InteractionResult.SUCCESS;
     }
 
     @Override
