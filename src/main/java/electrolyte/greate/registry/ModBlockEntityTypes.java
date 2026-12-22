@@ -11,6 +11,7 @@ import electrolyte.greate.content.fluids.pump.TieredPumpBlockEntity;
 import electrolyte.greate.content.fluids.pump.TieredPumpRenderer;
 import electrolyte.greate.content.kinetics.base.TieredShaftRenderer;
 import electrolyte.greate.content.kinetics.base.TieredSingleAxisRotatingVisual;
+import electrolyte.greate.content.kinetics.base.TieredSplitShaftVisual;
 import electrolyte.greate.content.kinetics.belt.TieredBeltBlockEntity;
 import electrolyte.greate.content.kinetics.belt.TieredBeltRenderer;
 import electrolyte.greate.content.kinetics.chainConveyor.TieredChainConveyorBlockEntity;
@@ -267,7 +268,7 @@ public class ModBlockEntityTypes {
                 .apply();
 
         SimpleBlockEntityVisualizer.builder(TIERED_SEQUENCED_GEARSHIFT.get())
-                .factory(electrolyte.greate.content.kinetics.base.TieredSingleAxisRotatingVisual::shaft)
+                .factory(TieredSplitShaftVisual::new)
                 .skipVanillaRender(p -> !p.renderNormally())
                 .apply();
 
