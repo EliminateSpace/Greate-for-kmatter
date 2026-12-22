@@ -23,6 +23,7 @@ public class GreateLang {
         provider.add("greate.recipe.milling", "Milling");
         provider.add("greate.recipe.crushing", "Crushing");
         provider.add("greate.recipe.pressing", "Pressing");
+        provider.add("greate.recipe.turning", "Turning");
         provider.add("greate.recipe.mixing", "Mixing");
         provider.add("greate.recipe.sawing", "Sawing");
         provider.add("greate.recipe.packing", "Packing");

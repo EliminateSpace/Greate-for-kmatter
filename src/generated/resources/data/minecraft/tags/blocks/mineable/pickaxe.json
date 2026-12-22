@@ -93,6 +93,14 @@
     "greate:naquadah_alloy_mechanical_saw",
     "greate:neutronium_mechanical_saw",
     "greate:lls_kinetic_energy_hatch",
-    "greate:ls_kinetic_energy_hatch"
+    "greate:ls_kinetic_energy_hatch",
+    "greate:andesite_alloy_lathe",
+    "greate:brass_lathe",
+    "greate:steel_lathe",
+    "greate:aluminium_lathe",
+    "greate:stainless_steel_lathe",
+    "greate:titanium_lathe",
+    "greate:tungsten_steel_lathe",
+    "greate:neutronium_lathe"
   ]
 }

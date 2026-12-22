@@ -26,11 +26,14 @@ import com.simibubi.create.foundation.block.connected.CTSpriteShiftEntry;
 import com.simibubi.create.foundation.model.ModelSwapper;
 import electrolyte.greate.registry.Casings;
 import electrolyte.greate.registry.KineticEnergyHatches;
+import electrolyte.greate.content.kinetics.kinetichatch.HatchCasing;
+import electrolyte.greate.content.kinetics.kinetichatch.KineticEnergyHatchBlock;
 import electrolyte.greate.registry.MultiblockStatusDetectors;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.event.TickEvent.ClientTickEvent;
@@ -85,6 +88,7 @@ class GreateModClientEvents {
     public static void onModifyBakingResult(ModelEvent.ModifyBakingResult event) {
         wrapCasingModels(event.getModels());
         wrapPartModels(event.getModels());
+        wrapKineticHatchModels(event.getModels());
     }
 
     @SubscribeEvent
@@ -92,6 +96,7 @@ class GreateModClientEvents {
         // 兜底：如果其它模型事件在 ModifyBakingResult 之后又覆盖了模型，这里再包一次
         wrapCasingModels(event.getModels());
         wrapPartModels(event.getModels());
+        wrapKineticHatchModels(event.getModels());
     }
 
     private static void wrapCasingModels(java.util.Map<ResourceLocation, BakedModel> models) {
@@ -119,16 +124,10 @@ class GreateModClientEvents {
         java.util.List<Block> parts = java.util.List.of(
                 GTMachines.ITEM_IMPORT_BUS[0].getBlock(),
                 GTMachines.ITEM_EXPORT_BUS[0].getBlock(),
-                MultiblockStatusDetectors.STATUS_DETECTOR.get(),
-                KineticEnergyHatches.LLS.get(),
-                KineticEnergyHatches.LS.get());
+                MultiblockStatusDetectors.STATUS_DETECTOR.get());
         for (Block block : parts) {
-            CTSpriteShiftEntry shift = KineticEnergyHatches.casingShiftFor(block);
-            Block appearance = KineticEnergyHatches.casingBlockFor(block);
-            if (shift == null || appearance == null) {
-                shift = AllSpriteShifts.BRASS_CASING;
-                appearance = AllBlocks.BRASS_CASING.get();
-            }
+            CTSpriteShiftEntry shift = AllSpriteShifts.BRASS_CASING;
+            Block appearance = AllBlocks.BRASS_CASING.get();
             PartCasingCTBehaviour behaviour = new PartCasingCTBehaviour(shift, appearance);
             for (ModelResourceLocation location : ModelSwapper.getAllBlockStateModelLocations(block)) {
                 BakedModel original = models.get(location);
@@ -145,6 +144,25 @@ class GreateModClientEvents {
         }
     }
 
+    /** 动能能量仓模型按状态选择机壳 CT 行为：未成型不融合；成型后按控制器外观机壳融合。 */
+    private static void wrapKineticHatchModels(java.util.Map<ResourceLocation, BakedModel> models) {
+        for (Block block : java.util.List.of(KineticEnergyHatches.LLS.get(), KineticEnergyHatches.LS.get())) {
+            ResourceLocation blockId = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(block);
+            if (blockId == null) continue;
+            for (BlockState state : block.getStateDefinition().getPossibleStates()) {
+                HatchCasing casing = state.getValue(KineticEnergyHatchBlock.APPEARANCE);
+                ModelResourceLocation location = net.minecraft.client.renderer.block.BlockModelShaper.stateToModelLocation(blockId, state);
+                BakedModel original = models.get(location);
+                if (original == null || original instanceof CTModel) continue;
+                try {
+                    PartCasingCTBehaviour behaviour = new PartCasingCTBehaviour(casing.shift(), casing.block());
+                    models.put(location, new CTModel(original, behaviour));
+                } catch (UnsupportedOperationException ignored) {
+                }
+            }
+        }
+    }
+
     @SubscribeEvent
     public static void clientSetup(FMLClientSetupEvent event) {
         // Greate 分级机壳注册到 Create 机壳连接表，齿轮箱的完整面才能和对应机壳融合
@@ -152,8 +170,6 @@ class GreateModClientEvents {
                 CreateClient.CASING_CONNECTIVITY.makeCasing(entry.get(), Casings.shiftFor(material)));
         // 让普通黄铜机壳的 CTM 把这两个部件当成机壳，墙面不会在它们周围画边框
         CreateClient.CASING_CONNECTIVITY.makeCasing(MultiblockStatusDetectors.STATUS_DETECTOR.get(), AllSpriteShifts.BRASS_CASING);
-        CreateClient.CASING_CONNECTIVITY.makeCasing(KineticEnergyHatches.LLS.get(), AllSpriteShifts.BRASS_CASING);
-        CreateClient.CASING_CONNECTIVITY.makeCasing(KineticEnergyHatches.LS.get(), KineticEnergyHatches.casingShiftFor(KineticEnergyHatches.LS.get()));
         CreateClient.CASING_CONNECTIVITY.makeCasing(GTMachines.ITEM_IMPORT_BUS[0].getBlock(), AllSpriteShifts.BRASS_CASING);
         CreateClient.CASING_CONNECTIVITY.makeCasing(
                 electrolyte.greate.content.gtceu.machines.GreateMultiblockMachines.ALLOY_FURNACE.getBlock(),

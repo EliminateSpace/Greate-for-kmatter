@@ -406,5 +406,14 @@
   "material.greate.rose_quartz": "Rose Quartz",
   "material.greate.shadow_steel": "Shadow Steel",
   "tagprefix.alloy": "%s Alloy",
-  "tagprefix.whisk": "%s Whisk"
+  "tagprefix.whisk": "%s Whisk",
+  "block.greate.andesite_alloy_lathe": "Neutronium Lathe",
+  "block.greate.brass_lathe": "Neutronium Lathe",
+  "block.greate.steel_lathe": "Neutronium Lathe",
+  "block.greate.aluminium_lathe": "Neutronium Lathe",
+  "block.greate.stainless_steel_lathe": "Neutronium Lathe",
+  "block.greate.titanium_lathe": "Neutronium Lathe",
+  "block.greate.tungsten_steel_lathe": "Neutronium Lathe",
+  "block.greate.neutronium_lathe": "Neutronium Lathe",
+  "greate.recipe.turning": "Turning"
 }

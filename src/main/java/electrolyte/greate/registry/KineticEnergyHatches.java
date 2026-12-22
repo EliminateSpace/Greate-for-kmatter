@@ -11,6 +11,7 @@ import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
 import electrolyte.greate.Greate;
 import electrolyte.greate.GreateRegistries;
+import electrolyte.greate.content.kinetics.kinetichatch.HatchCasing;
 import electrolyte.greate.content.kinetics.kinetichatch.KineticEnergyHatchBlock;
 import electrolyte.greate.content.kinetics.kinetichatch.KineticHatchTier;
 import net.minecraft.world.level.block.Block;
@@ -19,7 +20,7 @@ import net.minecraft.world.level.material.MapColor;
 public class KineticEnergyHatches {
 
     public static final BlockEntry<KineticEnergyHatchBlock> LLS = GreateRegistries.REGISTRATE
-            .block("lls_kinetic_energy_hatch", p -> new KineticEnergyHatchBlock(p, KineticHatchTier.LLS))
+            .block("lls_kinetic_energy_hatch", p -> new KineticEnergyHatchBlock(p, KineticHatchTier.LLS, HatchCasing.BRASS))
             .initialProperties(SharedProperties::stone)
             .properties(p -> p.mapColor(MapColor.METAL))
             .transform(TagGen.axeOrPickaxe())
@@ -30,7 +31,7 @@ public class KineticEnergyHatches {
             .register();
 
     public static final BlockEntry<KineticEnergyHatchBlock> LS = GreateRegistries.REGISTRATE
-            .block("ls_kinetic_energy_hatch", p -> new KineticEnergyHatchBlock(p, KineticHatchTier.LS))
+            .block("ls_kinetic_energy_hatch", p -> new KineticEnergyHatchBlock(p, KineticHatchTier.LS, HatchCasing.STEEL))
             .initialProperties(SharedProperties::stone)
             .properties(p -> p.mapColor(MapColor.METAL))
             .transform(TagGen.axeOrPickaxe())
@@ -40,21 +41,18 @@ public class KineticEnergyHatches {
             .model(NonNullBiConsumer.noop()).build()
             .register();
 
-    /** 动能能量仓对应的机壳方块：LLS 是黄铜机壳，LS 是钢机壳。 */
+    /** 未成型时动能能量仓自身默认机壳方块：LLS 黄铜、LS 钢。 */
     public static Block casingBlockFor(Block hatchBlock) {
-        if (hatchBlock == LLS.get()) {
-            return AllBlocks.BRASS_CASING.get();
-        }
-        if (hatchBlock == LS.get()) {
-            return Casings.CASINGS.get(GTMaterials.Steel).get();
+        if (hatchBlock instanceof KineticEnergyHatchBlock hatch) {
+            return hatch.getDefaultCasing().block();
         }
         return null;
     }
 
-    /** 动能能量仓对应的机壳 CT shift。 */
+    /** 未成型时动能能量仓自身默认机壳 CT shift。 */
     public static CTSpriteShiftEntry casingShiftFor(Block hatchBlock) {
-        if (hatchBlock == LS.get()) {
-            return Casings.shiftFor(GTMaterials.Steel);
+        if (hatchBlock instanceof KineticEnergyHatchBlock hatch) {
+            return hatch.getDefaultCasing().shift();
         }
         return AllSpriteShifts.BRASS_CASING;
     }

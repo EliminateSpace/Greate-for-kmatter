@@ -5,8 +5,8 @@ import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiController;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiPart;
 import electrolyte.greate.content.gtceu.machines.statusdetector.MultiblockStatusDetectorBlock;
+import electrolyte.greate.content.kinetics.kinetichatch.HatchCasing;
 import electrolyte.greate.content.kinetics.kinetichatch.KineticEnergyHatchBlock;
-import electrolyte.greate.registry.KineticEnergyHatches;
 import com.simibubi.create.foundation.block.connected.CTSpriteShiftEntry;
 import com.simibubi.create.foundation.block.connected.ConnectedTextureBehaviour;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -44,7 +44,17 @@ public class PartCasingCTBehaviour extends ConnectedTextureBehaviour.Base {
         if (isBeingBlocked(state, level, pos, neighbourPos, face)) {
             return false;
         }
-        if (neighbour.getBlock() == appearanceBlock || neighbour.getBlock() == state.getBlock()) {
+        if (state.getBlock() instanceof KineticEnergyHatchBlock && !state.getValue(KineticEnergyHatchBlock.FORMED)) {
+            return false;
+        }
+        if (neighbour.getBlock() == appearanceBlock) {
+            return true;
+        }
+        if (neighbour.getBlock() == state.getBlock()) {
+            if (state.getBlock() instanceof KineticEnergyHatchBlock) {
+                return neighbour.getValue(KineticEnergyHatchBlock.FORMED)
+                        && HatchCasing.fromState(neighbour).block() == appearanceBlock;
+            }
             return true;
         }
         return isCasingNeighbour(level, neighbourPos, neighbour);
@@ -56,7 +66,8 @@ public class PartCasingCTBehaviour extends ConnectedTextureBehaviour.Base {
      */
     private boolean isCasingNeighbour(BlockAndTintGetter level, BlockPos neighbourPos, BlockState neighbour) {
         if (neighbour.getBlock() instanceof KineticEnergyHatchBlock) {
-            return KineticEnergyHatches.casingBlockFor(neighbour.getBlock()) == appearanceBlock;
+            return neighbour.getValue(KineticEnergyHatchBlock.FORMED)
+                    && HatchCasing.fromState(neighbour).block() == appearanceBlock;
         }
         if (neighbour.getBlock() instanceof MultiblockStatusDetectorBlock) {
             return true;
@@ -74,6 +85,10 @@ public class PartCasingCTBehaviour extends ConnectedTextureBehaviour.Base {
 
     @Override
     public CTSpriteShiftEntry getShift(BlockState state, Direction direction, TextureAtlasSprite sprite) {
+        // 动能能量仓未成型时不做 CTM 融合，成型后才按控制器/自身外观连接。
+        if (state.getBlock() instanceof KineticEnergyHatchBlock && !state.getValue(KineticEnergyHatchBlock.FORMED)) {
+            return null;
+        }
         return shift;
     }
 

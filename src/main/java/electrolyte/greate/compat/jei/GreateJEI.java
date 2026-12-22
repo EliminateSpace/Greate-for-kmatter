@@ -32,6 +32,7 @@ import electrolyte.greate.content.kinetics.fan.TieredEncasedFanBlock;
 import electrolyte.greate.content.kinetics.fan.processing.TieredHauntingRecipe;
 import electrolyte.greate.content.kinetics.fan.processing.TieredSplashingRecipe;
 import electrolyte.greate.content.kinetics.press.TieredPressingRecipe;
+import electrolyte.greate.content.kinetics.lathe.TieredTurningRecipe;
 import electrolyte.greate.content.kinetics.saw.TieredCuttingRecipe;
 import electrolyte.greate.content.processing.basin.TieredBasinRecipe;
 import electrolyte.greate.registry.*;
@@ -116,6 +117,13 @@ public class GreateJEI implements IModPlugin {
                         .doubleIconItem(MechanicalPresses.NEUTRONIUM_MECHANICAL_PRESS.get(), AllItems.IRON_SHEET.get())
                         .emptyBackground(177, 85)
                         .build("pressing", TieredPressingCategory::new),
+
+                turning = builder(TieredTurningRecipe.class)
+                        .addTypedRecipes(ModRecipeTypes.TURNING::getType)
+                        .catalysts(Lathes.LATHES)
+                        .doubleIconItem(Lathes.latheForRecipeTier(2).get(), AllItems.IRON_SHEET.get())
+                        .emptyBackground(177, 85)
+                        .build("turning", TieredTurningCategory::new),
 
                 mixing = builder(TieredBasinRecipe.class)
                         .addTypedRecipes(ModRecipeTypes.MIXING::getType)

@@ -11,6 +11,7 @@ import electrolyte.greate.content.kinetics.millstone.TieredMillingRecipe;
 import electrolyte.greate.content.kinetics.mixer.TieredBrewingRecipe;
 import electrolyte.greate.content.kinetics.mixer.TieredCompactingRecipe;
 import electrolyte.greate.content.kinetics.mixer.TieredMixingRecipe;
+import electrolyte.greate.content.kinetics.lathe.TieredTurningRecipe;
 import electrolyte.greate.content.kinetics.press.TieredPressingRecipe;
 import electrolyte.greate.content.kinetics.saw.TieredCuttingRecipe;
 import electrolyte.greate.content.processing.basin.TieredBasinRecipe;
@@ -48,7 +49,8 @@ public enum ModRecipeTypes implements IRecipeTypeInfo {
 	COMPACTING(TieredCompactingRecipe::new),
 	CUTTING(TieredCuttingRecipe::new),
 	SPLASHING(TieredSplashingRecipe::new),
-	HAUNTING(TieredHauntingRecipe::new);
+	HAUNTING(TieredHauntingRecipe::new),
+	TURNING(TieredTurningRecipe::new);
 
 	private final ResourceLocation id;
 	private final RegistryObject<RecipeSerializer<?>> serializerObject;

@@ -58,6 +58,7 @@
   ],
   "client": [
     "MixinAirFlowParticle",
+    "MixinCasingConnectivity",
     "MixinDeployerApplicationRecipe",
     "MixinModelManager"
   ],

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "greate:block/brass_lathe"
+    },
+    "facing=east": {
+      "model": "greate:block/brass_lathe",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "greate:block/brass_lathe",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "greate:block/brass_lathe",
+      "y": 270
+    }
+  }
+}

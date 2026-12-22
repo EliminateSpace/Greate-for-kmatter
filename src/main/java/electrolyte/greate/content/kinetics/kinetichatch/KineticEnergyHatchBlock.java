@@ -22,6 +22,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -32,20 +33,28 @@ import org.jetbrains.annotations.Nullable;
 public class KineticEnergyHatchBlock extends Block implements EntityBlock, IRotate {
 
     public static final BooleanProperty FORMED = BooleanProperty.create("formed");
+    public static final EnumProperty<HatchCasing> APPEARANCE = EnumProperty.create("appearance", HatchCasing.class);
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
     private final KineticHatchTier hatchTier;
+    private final HatchCasing defaultCasing;
 
-    public KineticEnergyHatchBlock(Properties properties, KineticHatchTier hatchTier) {
+    public KineticEnergyHatchBlock(Properties properties, KineticHatchTier hatchTier, HatchCasing defaultCasing) {
         super(properties);
         this.hatchTier = hatchTier;
+        this.defaultCasing = defaultCasing;
         registerDefaultState(stateDefinition.any()
                 .setValue(FORMED, false)
+                .setValue(APPEARANCE, defaultCasing)
                 .setValue(FACING, Direction.UP));
+    }
+
+    public HatchCasing getDefaultCasing() {
+        return defaultCasing;
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FORMED, FACING);
+        builder.add(FORMED, APPEARANCE, FACING);
     }
 
     @Nullable

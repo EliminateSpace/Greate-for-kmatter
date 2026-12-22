@@ -1,49 +1,463 @@
 {
   "variants": {
-    "facing=north,formed=false": {
+    "appearance=andesite,facing=north,formed=false": {
       "model": "greate:block/lls_kinetic_energy_hatch"
     },
-    "facing=north,formed=true": {
+    "appearance=brass,facing=north,formed=false": {
       "model": "greate:block/lls_kinetic_energy_hatch"
     },
-    "facing=south,formed=false": {
+    "appearance=copper,facing=north,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch"
+    },
+    "appearance=railway,facing=north,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch"
+    },
+    "appearance=steel,facing=north,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch"
+    },
+    "appearance=aluminium,facing=north,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch"
+    },
+    "appearance=stainless_steel,facing=north,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch"
+    },
+    "appearance=titanium,facing=north,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch"
+    },
+    "appearance=tungsten_steel,facing=north,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch"
+    },
+    "appearance=neutronium,facing=north,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch"
+    },
+    "appearance=andesite,facing=north,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_andesite"
+    },
+    "appearance=brass,facing=north,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_brass"
+    },
+    "appearance=copper,facing=north,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_copper"
+    },
+    "appearance=railway,facing=north,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_railway"
+    },
+    "appearance=steel,facing=north,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_steel"
+    },
+    "appearance=aluminium,facing=north,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_aluminium"
+    },
+    "appearance=stainless_steel,facing=north,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_stainless_steel"
+    },
+    "appearance=titanium,facing=north,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_titanium"
+    },
+    "appearance=tungsten_steel,facing=north,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_tungsten_steel"
+    },
+    "appearance=neutronium,facing=north,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_neutronium"
+    },
+    "appearance=andesite,facing=south,formed=false": {
       "model": "greate:block/lls_kinetic_energy_hatch",
       "y": 180
     },
-    "facing=south,formed=true": {
+    "appearance=brass,facing=south,formed=false": {
       "model": "greate:block/lls_kinetic_energy_hatch",
       "y": 180
     },
-    "facing=east,formed=false": {
+    "appearance=copper,facing=south,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "y": 180
+    },
+    "appearance=railway,facing=south,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "y": 180
+    },
+    "appearance=steel,facing=south,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "y": 180
+    },
+    "appearance=aluminium,facing=south,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "y": 180
+    },
+    "appearance=stainless_steel,facing=south,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "y": 180
+    },
+    "appearance=titanium,facing=south,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "y": 180
+    },
+    "appearance=tungsten_steel,facing=south,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "y": 180
+    },
+    "appearance=neutronium,facing=south,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "y": 180
+    },
+    "appearance=andesite,facing=south,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_andesite",
+      "y": 180
+    },
+    "appearance=brass,facing=south,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_brass",
+      "y": 180
+    },
+    "appearance=copper,facing=south,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_copper",
+      "y": 180
+    },
+    "appearance=railway,facing=south,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_railway",
+      "y": 180
+    },
+    "appearance=steel,facing=south,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_steel",
+      "y": 180
+    },
+    "appearance=aluminium,facing=south,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_aluminium",
+      "y": 180
+    },
+    "appearance=stainless_steel,facing=south,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_stainless_steel",
+      "y": 180
+    },
+    "appearance=titanium,facing=south,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_titanium",
+      "y": 180
+    },
+    "appearance=tungsten_steel,facing=south,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_tungsten_steel",
+      "y": 180
+    },
+    "appearance=neutronium,facing=south,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_neutronium",
+      "y": 180
+    },
+    "appearance=andesite,facing=east,formed=false": {
       "model": "greate:block/lls_kinetic_energy_hatch",
       "y": 90
     },
-    "facing=east,formed=true": {
+    "appearance=brass,facing=east,formed=false": {
       "model": "greate:block/lls_kinetic_energy_hatch",
       "y": 90
     },
-    "facing=west,formed=false": {
+    "appearance=copper,facing=east,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "y": 90
+    },
+    "appearance=railway,facing=east,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "y": 90
+    },
+    "appearance=steel,facing=east,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "y": 90
+    },
+    "appearance=aluminium,facing=east,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "y": 90
+    },
+    "appearance=stainless_steel,facing=east,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "y": 90
+    },
+    "appearance=titanium,facing=east,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "y": 90
+    },
+    "appearance=tungsten_steel,facing=east,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "y": 90
+    },
+    "appearance=neutronium,facing=east,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "y": 90
+    },
+    "appearance=andesite,facing=east,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_andesite",
+      "y": 90
+    },
+    "appearance=brass,facing=east,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_brass",
+      "y": 90
+    },
+    "appearance=copper,facing=east,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_copper",
+      "y": 90
+    },
+    "appearance=railway,facing=east,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_railway",
+      "y": 90
+    },
+    "appearance=steel,facing=east,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_steel",
+      "y": 90
+    },
+    "appearance=aluminium,facing=east,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_aluminium",
+      "y": 90
+    },
+    "appearance=stainless_steel,facing=east,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_stainless_steel",
+      "y": 90
+    },
+    "appearance=titanium,facing=east,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_titanium",
+      "y": 90
+    },
+    "appearance=tungsten_steel,facing=east,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_tungsten_steel",
+      "y": 90
+    },
+    "appearance=neutronium,facing=east,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_neutronium",
+      "y": 90
+    },
+    "appearance=andesite,facing=west,formed=false": {
       "model": "greate:block/lls_kinetic_energy_hatch",
       "y": 270
     },
-    "facing=west,formed=true": {
+    "appearance=brass,facing=west,formed=false": {
       "model": "greate:block/lls_kinetic_energy_hatch",
       "y": 270
     },
-    "facing=up,formed=false": {
+    "appearance=copper,facing=west,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "y": 270
+    },
+    "appearance=railway,facing=west,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "y": 270
+    },
+    "appearance=steel,facing=west,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "y": 270
+    },
+    "appearance=aluminium,facing=west,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "y": 270
+    },
+    "appearance=stainless_steel,facing=west,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "y": 270
+    },
+    "appearance=titanium,facing=west,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "y": 270
+    },
+    "appearance=tungsten_steel,facing=west,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "y": 270
+    },
+    "appearance=neutronium,facing=west,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "y": 270
+    },
+    "appearance=andesite,facing=west,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_andesite",
+      "y": 270
+    },
+    "appearance=brass,facing=west,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_brass",
+      "y": 270
+    },
+    "appearance=copper,facing=west,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_copper",
+      "y": 270
+    },
+    "appearance=railway,facing=west,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_railway",
+      "y": 270
+    },
+    "appearance=steel,facing=west,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_steel",
+      "y": 270
+    },
+    "appearance=aluminium,facing=west,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_aluminium",
+      "y": 270
+    },
+    "appearance=stainless_steel,facing=west,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_stainless_steel",
+      "y": 270
+    },
+    "appearance=titanium,facing=west,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_titanium",
+      "y": 270
+    },
+    "appearance=tungsten_steel,facing=west,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_tungsten_steel",
+      "y": 270
+    },
+    "appearance=neutronium,facing=west,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_neutronium",
+      "y": 270
+    },
+    "appearance=andesite,facing=up,formed=false": {
       "model": "greate:block/lls_kinetic_energy_hatch",
       "x": 270
     },
-    "facing=up,formed=true": {
+    "appearance=brass,facing=up,formed=false": {
       "model": "greate:block/lls_kinetic_energy_hatch",
       "x": 270
     },
-    "facing=down,formed=false": {
+    "appearance=copper,facing=up,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "x": 270
+    },
+    "appearance=railway,facing=up,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "x": 270
+    },
+    "appearance=steel,facing=up,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "x": 270
+    },
+    "appearance=aluminium,facing=up,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "x": 270
+    },
+    "appearance=stainless_steel,facing=up,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "x": 270
+    },
+    "appearance=titanium,facing=up,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "x": 270
+    },
+    "appearance=tungsten_steel,facing=up,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "x": 270
+    },
+    "appearance=neutronium,facing=up,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "x": 270
+    },
+    "appearance=andesite,facing=up,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_andesite",
+      "x": 270
+    },
+    "appearance=brass,facing=up,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_brass",
+      "x": 270
+    },
+    "appearance=copper,facing=up,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_copper",
+      "x": 270
+    },
+    "appearance=railway,facing=up,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_railway",
+      "x": 270
+    },
+    "appearance=steel,facing=up,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_steel",
+      "x": 270
+    },
+    "appearance=aluminium,facing=up,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_aluminium",
+      "x": 270
+    },
+    "appearance=stainless_steel,facing=up,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_stainless_steel",
+      "x": 270
+    },
+    "appearance=titanium,facing=up,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_titanium",
+      "x": 270
+    },
+    "appearance=tungsten_steel,facing=up,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_tungsten_steel",
+      "x": 270
+    },
+    "appearance=neutronium,facing=up,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_neutronium",
+      "x": 270
+    },
+    "appearance=andesite,facing=down,formed=false": {
       "model": "greate:block/lls_kinetic_energy_hatch",
       "x": 90
     },
-    "facing=down,formed=true": {
+    "appearance=brass,facing=down,formed=false": {
       "model": "greate:block/lls_kinetic_energy_hatch",
+      "x": 90
+    },
+    "appearance=copper,facing=down,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "x": 90
+    },
+    "appearance=railway,facing=down,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "x": 90
+    },
+    "appearance=steel,facing=down,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "x": 90
+    },
+    "appearance=aluminium,facing=down,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "x": 90
+    },
+    "appearance=stainless_steel,facing=down,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "x": 90
+    },
+    "appearance=titanium,facing=down,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "x": 90
+    },
+    "appearance=tungsten_steel,facing=down,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "x": 90
+    },
+    "appearance=neutronium,facing=down,formed=false": {
+      "model": "greate:block/lls_kinetic_energy_hatch",
+      "x": 90
+    },
+    "appearance=andesite,facing=down,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_andesite",
+      "x": 90
+    },
+    "appearance=brass,facing=down,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_brass",
+      "x": 90
+    },
+    "appearance=copper,facing=down,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_copper",
+      "x": 90
+    },
+    "appearance=railway,facing=down,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_railway",
+      "x": 90
+    },
+    "appearance=steel,facing=down,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_steel",
+      "x": 90
+    },
+    "appearance=aluminium,facing=down,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_aluminium",
+      "x": 90
+    },
+    "appearance=stainless_steel,facing=down,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_stainless_steel",
+      "x": 90
+    },
+    "appearance=titanium,facing=down,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_titanium",
+      "x": 90
+    },
+    "appearance=tungsten_steel,facing=down,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_tungsten_steel",
+      "x": 90
+    },
+    "appearance=neutronium,facing=down,formed=true": {
+      "model": "greate:block/kinetic_energy_hatch_formed_neutronium",
       "x": 90
     }
   }

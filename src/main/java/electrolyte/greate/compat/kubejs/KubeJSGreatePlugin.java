@@ -58,7 +58,8 @@ public class KubeJSGreatePlugin extends KubeJSPlugin {
                 ModRecipeTypes.MIXING, TieredProcessingRecipeSchema.PROCESSING_WITH_CIRCUIT,
                 ModRecipeTypes.BASIN, TieredProcessingRecipeSchema.PROCESSING_WITH_CIRCUIT,
                 ModRecipeTypes.SPLASHING, TieredProcessingRecipeSchema.PROCESSING_WITH_CIRCUIT,
-                ModRecipeTypes.CUTTING, TieredProcessingRecipeSchema.PROCESSING_WITH_CIRCUIT
+                ModRecipeTypes.CUTTING, TieredProcessingRecipeSchema.PROCESSING_WITH_CIRCUIT,
+                ModRecipeTypes.TURNING, TieredProcessingRecipeSchema.PROCESSING_WITH_TIME
         );
         for(ModRecipeTypes recipeType : ModRecipeTypes.values()) {
             if(recipeType.getSerializer() instanceof TieredProcessingRecipeSerializer<?>) {

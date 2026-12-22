@@ -58,6 +58,28 @@ public class KineticEnergyHatchBlockEntity extends KineticBlockEntity implements
         return tier;
     }
 
+    /** 成型后像总线一样跟随控制器 partAppearance；未成型保留自身默认机壳且不与周围融合。 */
+    private void syncFormedAppearance() {
+        boolean formed = isFormed();
+        KineticEnergyHatchBlock block = (KineticEnergyHatchBlock) getBlockState().getBlock();
+        HatchCasing appearance = block.getDefaultCasing();
+        if (formed) {
+            var state = metaMachine.getFormedAppearance(getBlockState(), worldPosition, null);
+            if (state != null) {
+                HatchCasing matched = HatchCasing.fromBlock(state.getBlock());
+                if (matched != null) {
+                    appearance = matched;
+                }
+            }
+        }
+        if (getBlockState().getValue(KineticEnergyHatchBlock.FORMED) != formed
+                || getBlockState().getValue(KineticEnergyHatchBlock.APPEARANCE) != appearance) {
+            level.setBlock(worldPosition, getBlockState()
+                    .setValue(KineticEnergyHatchBlock.FORMED, formed)
+                    .setValue(KineticEnergyHatchBlock.APPEARANCE, appearance), 3);
+        }
+    }
+
     public NotifiableEnergyContainer getEnergyContainer() {
         return energyContainer;
     }
@@ -66,6 +88,7 @@ public class KineticEnergyHatchBlockEntity extends KineticBlockEntity implements
     public void tick() {
         super.tick();
         if (level == null || level.isClientSide) return;
+        syncFormedAppearance();
 
         long capacity = dynamicCapacity();
         if (energyContainer.getEnergyCapacity() != capacity) {

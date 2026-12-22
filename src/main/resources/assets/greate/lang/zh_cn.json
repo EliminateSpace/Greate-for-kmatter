@@ -375,5 +375,14 @@
   "material.greate.rose_quartz": "玫瑰石英",
   "material.greate.shadow_steel": "暗影钢",
   "tagprefix.alloy": "%s合金",
-  "tagprefix.whisk": "%s搅拌器"
+  "tagprefix.whisk": "%s搅拌器",
+  "block.greate.andesite_alloy_lathe": "安山合金车床",
+  "block.greate.brass_lathe": "黄铜车床",
+  "block.greate.steel_lathe": "钢车床",
+  "block.greate.aluminium_lathe": "硬铝车床",
+  "block.greate.stainless_steel_lathe": "不锈钢车床",
+  "block.greate.titanium_lathe": "钛车床",
+  "block.greate.tungsten_steel_lathe": "钨钢车床",
+  "block.greate.neutronium_lathe": "中子素车床",
+  "greate.recipe.turning": "车削"
 }
