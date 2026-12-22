@@ -64,6 +64,7 @@ public abstract class TieredSingleBlockMachineBlock extends HorizontalKineticBlo
 
     @Override
     public boolean hasShaftTowards(LevelReader level, BlockPos pos, BlockState state, Direction face) {
-        return face.getAxis() == state.getValue(HORIZONTAL_FACING).getAxis();
+        // 默认进轴面为背面（facing 的反方向）；机器模型在背面露出转轴/齿轮。
+        return face == state.getValue(HORIZONTAL_FACING).getOpposite();
     }
 }
