@@ -9,6 +9,8 @@ import dev.engine_room.flywheel.api.visualization.VisualizationContext;
 import dev.engine_room.flywheel.lib.model.Models;
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import electrolyte.greate.Greate;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import org.jetbrains.annotations.Nullable;
 
@@ -46,8 +48,7 @@ public class KineticEnergyHatchVisual extends KineticBlockEntityVisual<KineticEn
         if (initial) {
             shaft.setPosition(getVisualPosition())
                     .rotateToFace(Direction.SOUTH, facing);
-            // 新建实例后立即赋予当前世界光照；否则首帧/重建时可能停留在 light=0，渲染成近黑色。
-            relight(shaft);
+            relightShaft();
         }
         shaft.setChanged();
     }
@@ -59,7 +60,28 @@ public class KineticEnergyHatchVisual extends KineticBlockEntityVisual<KineticEn
 
     @Override
     public void updateLight(float partialTick) {
-        relight(shaft);
+        if (shaft != null) {
+            relightShaft();
+        }
+    }
+
+    /**
+     * 仓体本身是完整不透明方块，光照引擎会把仓体所在格子的存储光照清成 0；
+     * 直接 relight(pos) 会读到 0 而把轴头渲染成黑色。这里取仓体及六个相邻格中
+     * 最亮的一格光照，和原版方块面的邻格采样一致。
+     */
+    private void relightShaft() {
+        BlockPos bestPos = pos;
+        int bestLight = LevelRenderer.getLightColor(level, pos);
+        for (Direction direction : Direction.values()) {
+            BlockPos neighbor = pos.relative(direction);
+            int light = LevelRenderer.getLightColor(level, neighbor);
+            if (light > bestLight) {
+                bestLight = light;
+                bestPos = neighbor;
+            }
+        }
+        relight(bestPos, shaft);
     }
 
     @Override
