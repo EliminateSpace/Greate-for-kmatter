@@ -1,8 +1,0 @@
-{
-  "parent": "greate:block/aluminium/gearbox_shaft_stub",
-  "textures": {
-    "0": "greate:block/aluminium/hatch_axis",
-    "1": "greate:block/aluminium/hatch_axis_top",
-    "particle": "greate:block/aluminium/hatch_axis"
-  }
-}

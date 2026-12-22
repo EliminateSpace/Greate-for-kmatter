@@ -1,8 +1,0 @@
-{
-  "parent": "greate:block/neutronium/gearbox_shaft_stub",
-  "textures": {
-    "0": "greate:block/neutronium/hatch_axis",
-    "1": "greate:block/neutronium/hatch_axis_top",
-    "particle": "greate:block/neutronium/hatch_axis"
-  }
-}

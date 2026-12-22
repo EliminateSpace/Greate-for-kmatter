@@ -82,13 +82,6 @@ class GreateModClientEvents {
         ChainConveyorModel.MODEL_LOCATIONS.forEach(event::register);
         CogwheelModel.MODEL_LOCATIONS.forEach(event::register);
         GearboxModel.MODEL_LOCATIONS.forEach(event::register);
-        java.util.Set<String> hatchShaftFolders = new java.util.HashSet<>();
-        for (HatchCasing casing : HatchCasing.values()) {
-            String folder = casing.shaftTextureFolder();
-            if (hatchShaftFolders.add(folder)) {
-                event.register(Greate.id("block/" + folder + "/hatch_shaft_stub"));
-            }
-        }
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
