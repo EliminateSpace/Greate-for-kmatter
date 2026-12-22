@@ -27,7 +27,6 @@ import com.simibubi.create.content.kinetics.deployer.DeployerRenderer;
 import com.simibubi.create.content.kinetics.deployer.DeployerVisual;
 import electrolyte.greate.content.kinetics.deployer.TieredDeployerBlockEntity;
 import electrolyte.greate.content.kinetics.kinetichatch.KineticEnergyHatchBlockEntity;
-import electrolyte.greate.content.kinetics.kinetichatch.KineticEnergyHatchVisual;
 import electrolyte.greate.content.gtceu.machines.statusdetector.MultiblockStatusDetectorBlockEntity;
 import electrolyte.greate.content.kinetics.sequencer.TieredSequencedGearshiftBlockEntity;
 import electrolyte.greate.content.kinetics.gearbox.TieredAdvancedGearboxBlockEntity;
@@ -253,10 +252,6 @@ public class ModBlockEntityTypes {
 
         SimpleBlockEntityVisualizer.builder(TIERED_SPECIAL_GEARBOX.get())
                 .factory(TieredAdvancedGearboxVisual::new)
-                .apply();
-
-        SimpleBlockEntityVisualizer.builder(KINETIC_ENERGY_HATCH.get())
-                .factory(KineticEnergyHatchVisual::new)
                 .apply();
 
         SimpleBlockEntityVisualizer.builder(TIERED_LATHE.get())
