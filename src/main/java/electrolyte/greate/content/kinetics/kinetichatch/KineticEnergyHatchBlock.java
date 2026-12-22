@@ -27,7 +27,8 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * 单面进轴的动能能量仓：只有 FACING 那一面接传动杆，其余五面是完整机壳。
- * 模型用完整方块 + 进轴面凸起面板，避免 ShaftBlock 只渲染部分侧面的问题。
+ * 进轴面复刻黄铜逆向齿轮箱轴面几何/贴图（核心贴图仅将绿环像素改成绿色），
+ * 并由 KineticEnergyHatchVisual 渲染同款旋转轴头。
  * 放置时进轴面朝向玩家，可用 Create 扳手旋转。
  */
 public class KineticEnergyHatchBlock extends Block implements EntityBlock, IRotate {
