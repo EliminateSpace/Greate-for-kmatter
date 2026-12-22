@@ -60,13 +60,21 @@ public abstract class TieredSingleBlockMachineBlockEntity extends KineticBlockEn
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
         super.addBehaviours(behaviours);
+        if (!shouldAddBeltProcessingBehaviour()) {
+            return;
+        }
         processingBehaviour = new BeltProcessingBehaviour(this);
-        processingBehaviour.whenItemEnters(this::onItemEnter);
-        processingBehaviour.whileItemHeld(this::whileItemHeld);
+        processingBehaviour.whenItemEnters(this::processItemEnter);
+        processingBehaviour.whileItemHeld(this::processItemHeld);
         behaviours.add(processingBehaviour);
     }
 
-    private ProcessingResult onItemEnter(TransportedItemStack item, TransportedItemStackHandlerBehaviour handler) {
+    /** 两格车床由前格床身承载加工行为，后格控制器只接收委托。 */
+    protected boolean shouldAddBeltProcessingBehaviour() {
+        return true;
+    }
+
+    public ProcessingResult processItemEnter(TransportedItemStack item, TransportedItemStackHandlerBehaviour handler) {
         if (level == null || level.isClientSide || item.stack.isEmpty()) {
             return ProcessingResult.PASS;
         }
@@ -84,7 +92,7 @@ public abstract class TieredSingleBlockMachineBlockEntity extends KineticBlockEn
         return ProcessingResult.HOLD;
     }
 
-    private ProcessingResult whileItemHeld(TransportedItemStack item, TransportedItemStackHandlerBehaviour handler) {
+    public ProcessingResult processItemHeld(TransportedItemStack item, TransportedItemStackHandlerBehaviour handler) {
         if (level == null || level.isClientSide) {
             return ProcessingResult.PASS;
         }

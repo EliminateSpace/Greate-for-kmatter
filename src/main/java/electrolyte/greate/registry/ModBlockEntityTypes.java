@@ -35,6 +35,7 @@ import electrolyte.greate.content.kinetics.gearbox.TieredAdvancedGearboxVisual;
 import electrolyte.greate.content.kinetics.gearbox.TieredGearboxBlockEntity;
 import electrolyte.greate.content.kinetics.gearbox.TieredGearboxVisual;
 import electrolyte.greate.content.kinetics.millstone.TieredMillstoneBlockEntity;
+import electrolyte.greate.content.kinetics.lathe.TieredLatheBedBlockEntity;
 import electrolyte.greate.content.kinetics.lathe.TieredLatheBlockEntity;
 import electrolyte.greate.content.kinetics.lathe.TieredLatheVisual;
 import electrolyte.greate.content.kinetics.millstone.TieredMillstoneRenderer;
@@ -154,6 +155,11 @@ public class ModBlockEntityTypes {
     public static final BlockEntityEntry<TieredLatheBlockEntity> TIERED_LATHE = GreateRegistries.REGISTRATE
             .blockEntity("tiered_lathe", TieredLatheBlockEntity::new)
             .validBlocks(Lathes.LATHES)
+            .register();
+
+    public static final BlockEntityEntry<TieredLatheBedBlockEntity> TIERED_LATHE_BED = GreateRegistries.REGISTRATE
+            .blockEntity("tiered_lathe_bed", TieredLatheBedBlockEntity::new)
+            .validBlocks(Lathes.LATHE_BED)
             .register();
 
     public static final BlockEntityEntry<TieredCrushingWheelBlockEntity> TIERED_CRUSHING_WHEEL = GreateRegistries.REGISTRATE

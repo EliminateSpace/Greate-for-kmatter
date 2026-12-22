@@ -1,0 +1,124 @@
+{
+  "variants": {
+    "facing=north,tier=0": {
+      "model": "greate:block/andesite_alloy_lathe_bed"
+    },
+    "facing=east,tier=0": {
+      "model": "greate:block/andesite_alloy_lathe_bed",
+      "y": 90
+    },
+    "facing=south,tier=0": {
+      "model": "greate:block/andesite_alloy_lathe_bed",
+      "y": 180
+    },
+    "facing=west,tier=0": {
+      "model": "greate:block/andesite_alloy_lathe_bed",
+      "y": 270
+    },
+    "facing=north,tier=1": {
+      "model": "greate:block/brass_lathe_bed"
+    },
+    "facing=east,tier=1": {
+      "model": "greate:block/brass_lathe_bed",
+      "y": 90
+    },
+    "facing=south,tier=1": {
+      "model": "greate:block/brass_lathe_bed",
+      "y": 180
+    },
+    "facing=west,tier=1": {
+      "model": "greate:block/brass_lathe_bed",
+      "y": 270
+    },
+    "facing=north,tier=2": {
+      "model": "greate:block/steel_lathe_bed"
+    },
+    "facing=east,tier=2": {
+      "model": "greate:block/steel_lathe_bed",
+      "y": 90
+    },
+    "facing=south,tier=2": {
+      "model": "greate:block/steel_lathe_bed",
+      "y": 180
+    },
+    "facing=west,tier=2": {
+      "model": "greate:block/steel_lathe_bed",
+      "y": 270
+    },
+    "facing=north,tier=3": {
+      "model": "greate:block/aluminium_lathe_bed"
+    },
+    "facing=east,tier=3": {
+      "model": "greate:block/aluminium_lathe_bed",
+      "y": 90
+    },
+    "facing=south,tier=3": {
+      "model": "greate:block/aluminium_lathe_bed",
+      "y": 180
+    },
+    "facing=west,tier=3": {
+      "model": "greate:block/aluminium_lathe_bed",
+      "y": 270
+    },
+    "facing=north,tier=4": {
+      "model": "greate:block/stainless_steel_lathe_bed"
+    },
+    "facing=east,tier=4": {
+      "model": "greate:block/stainless_steel_lathe_bed",
+      "y": 90
+    },
+    "facing=south,tier=4": {
+      "model": "greate:block/stainless_steel_lathe_bed",
+      "y": 180
+    },
+    "facing=west,tier=4": {
+      "model": "greate:block/stainless_steel_lathe_bed",
+      "y": 270
+    },
+    "facing=north,tier=5": {
+      "model": "greate:block/titanium_lathe_bed"
+    },
+    "facing=east,tier=5": {
+      "model": "greate:block/titanium_lathe_bed",
+      "y": 90
+    },
+    "facing=south,tier=5": {
+      "model": "greate:block/titanium_lathe_bed",
+      "y": 180
+    },
+    "facing=west,tier=5": {
+      "model": "greate:block/titanium_lathe_bed",
+      "y": 270
+    },
+    "facing=north,tier=6": {
+      "model": "greate:block/tungsten_steel_lathe_bed"
+    },
+    "facing=east,tier=6": {
+      "model": "greate:block/tungsten_steel_lathe_bed",
+      "y": 90
+    },
+    "facing=south,tier=6": {
+      "model": "greate:block/tungsten_steel_lathe_bed",
+      "y": 180
+    },
+    "facing=west,tier=6": {
+      "model": "greate:block/tungsten_steel_lathe_bed",
+      "y": 270
+    },
+    "facing=north,tier=7": {
+      "model": "greate:block/neutronium_lathe_bed"
+    },
+    "facing=east,tier=7": {
+      "model": "greate:block/neutronium_lathe_bed",
+      "y": 90
+    },
+    "facing=south,tier=7": {
+      "model": "greate:block/neutronium_lathe_bed",
+      "y": 180
+    },
+    "facing=west,tier=7": {
+      "model": "greate:block/neutronium_lathe_bed",
+      "y": 270
+    }
+  }
+}

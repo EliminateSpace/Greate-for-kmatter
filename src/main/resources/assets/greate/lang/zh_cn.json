@@ -383,5 +383,6 @@
   "block.greate.titanium_lathe": "钛车床",
   "block.greate.tungsten_steel_lathe": "钨钢车床",
   "block.greate.neutronium_lathe": "中子素车床",
+  "block.greate.lathe_bed": "车床床身",
   "greate.recipe.turning": "车削"
 }
