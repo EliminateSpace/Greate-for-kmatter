@@ -6,8 +6,6 @@ import com.simibubi.create.foundation.render.AllInstanceTypes;
 import dev.engine_room.flywheel.api.instance.Instance;
 import dev.engine_room.flywheel.api.instance.Instancer;
 import dev.engine_room.flywheel.api.visualization.VisualizationContext;
-import dev.engine_room.flywheel.lib.instance.AbstractInstance;
-import dev.engine_room.flywheel.lib.instance.FlatLit;
 import dev.engine_room.flywheel.lib.model.Models;
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import electrolyte.greate.Greate;
@@ -16,29 +14,43 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Consumer;
 
-/** 动能能量仓进轴面的可旋转轴头（与齿轮箱的轴头渲染一致）。 */
+/** 动能能量仓进轴面的可旋转轴头（与齿轮箱的轴头渲染一致），轴材质跟随当前机壳外观。 */
 public class KineticEnergyHatchVisual extends KineticBlockEntityVisual<KineticEnergyHatchBlockEntity> {
 
-    private final RotatingInstance shaft;
+    private RotatingInstance shaft;
+    private String shaftMaterial;
     private final Direction facing;
 
     public KineticEnergyHatchVisual(VisualizationContext context, KineticEnergyHatchBlockEntity blockEntity, float partialTick) {
         super(context, blockEntity, partialTick);
         facing = blockState.getValue(KineticEnergyHatchBlock.FACING);
-        KineticEnergyHatchBlock block = (KineticEnergyHatchBlock) blockState.getBlock();
-        String material = block.getDefaultCasing().shaftTextureFolder();
-        PartialModel stub = PartialModel.of(Greate.id("block/" + material + "/gearbox_shaft_stub"));
-        Instancer<RotatingInstance> instancer = instancerProvider().instancer(AllInstanceTypes.ROTATING, Models.partial(stub));
-        shaft = instancer.createInstance();
-        shaft.setup(blockEntity, facing.getAxis(), blockEntity.getSpeed())
-                .setPosition(getVisualPosition())
-                .rotateToFace(Direction.SOUTH, facing)
-                .setChanged();
+        refreshShaft(blockEntity, true);
+    }
+
+    private void refreshShaft(KineticEnergyHatchBlockEntity blockEntity, boolean initial) {
+        HatchCasing casing = blockState.getValue(KineticEnergyHatchBlock.APPEARANCE);
+        String material = casing.shaftTextureFolder();
+        if (shaft == null || !material.equals(shaftMaterial)) {
+            if (shaft != null) {
+                shaft.delete();
+            }
+            shaftMaterial = material;
+            PartialModel stub = PartialModel.of(Greate.id("block/" + material + "/gearbox_shaft_stub"));
+            Instancer<RotatingInstance> instancer = instancerProvider().instancer(AllInstanceTypes.ROTATING, Models.partial(stub));
+            shaft = instancer.createInstance();
+            initial = true;
+        }
+        shaft.setup(blockEntity, facing.getAxis(), blockEntity.getSpeed());
+        if (initial) {
+            shaft.setPosition(getVisualPosition())
+                    .rotateToFace(Direction.SOUTH, facing);
+        }
+        shaft.setChanged();
     }
 
     @Override
     public void update(float partialTick) {
-        shaft.setup(blockEntity, facing.getAxis(), blockEntity.getSpeed()).setChanged();
+        refreshShaft(blockEntity, false);
     }
 
     @Override
@@ -48,11 +60,15 @@ public class KineticEnergyHatchVisual extends KineticBlockEntityVisual<KineticEn
 
     @Override
     protected void _delete() {
-        shaft.delete();
+        if (shaft != null) {
+            shaft.delete();
+        }
     }
 
     @Override
     public void collectCrumblingInstances(Consumer<@Nullable Instance> consumer) {
-        consumer.accept(shaft);
+        if (shaft != null) {
+            consumer.accept(shaft);
+        }
     }
 }

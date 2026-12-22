@@ -50,7 +50,9 @@ public class TieredBeltBlock extends BeltBlock implements ITieredBelt {
 
     @Override
     public List<ItemStack> getDrops(BlockState pState, Builder pBuilder) {
-        List<ItemStack> drops = super.getDrops(pState, pBuilder);
+        List<ItemStack> drops = new ArrayList<>(super.getDrops(pState, pBuilder));
+        // Greate 传送带方块没有原版战利品表；对应 Create 的 create:belt 掉落表，任意一段都应掉落 1 条传送带。
+        drops.add(ChemicalHelper.get(beltConnector, beltMaterial));
         BlockEntity be = pBuilder.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
         if(be instanceof TieredBeltBlockEntity tbe) {
             if(tbe.hasPulley()) {

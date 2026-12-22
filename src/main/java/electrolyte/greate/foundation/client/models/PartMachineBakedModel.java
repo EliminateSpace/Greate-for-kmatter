@@ -4,6 +4,8 @@ import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiPart;
 import com.gregtechceu.gtceu.client.model.GTModelProperties;
 import com.gregtechceu.gtceu.client.model.IBlockEntityRendererBakedModel;
+import com.gregtechceu.gtceu.client.util.GTQuadTransformers;
+import com.gregtechceu.gtceu.core.IGTBakedQuad;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllSpriteShifts;
@@ -114,10 +116,19 @@ public class PartMachineBakedModel extends BakedModelWrapper<BakedModel> impleme
         List<BakedQuad> result = null;
         for (int i = 0; i < quads.size(); i++) {
             BakedQuad quad = quads.get(i);
-            if (quad.getSprite() != shift.getOriginal()) {
+            String textureKey = ((IGTBakedQuad) (Object) quad).gtceu$getTextureKey();
+            String normalizedKey = textureKey == null ? "" : (textureKey.startsWith("#") ? textureKey.substring(1) : textureKey);
+            boolean isCasingQuad = quad.getSprite() == shift.getOriginal()
+                    || normalizedKey.equals("side") || normalizedKey.equals("top") || normalizedKey.equals("bottom");
+            if (!isCasingQuad) {
                 continue;
             }
-            Direction face = quad.getDirection();
+            // 即使控制器模型没有 texture_overrides，也按 GT 贴图键把机壳面替换成控制器外观机壳。
+            BakedQuad source = quad;
+            if (source.getSprite() != shift.getOriginal()) {
+                source = GTQuadTransformers.setSprite(source, shift.getOriginal());
+            }
+            Direction face = source.getDirection();
             int index = indexCache.computeIfAbsent(face, dir -> {
                 ConnectedTextureBehaviour.CTContext context = behaviour.buildContext(
                         level, pos, state, dir, type.getContextRequirement());
@@ -129,7 +140,11 @@ public class PartMachineBakedModel extends BakedModelWrapper<BakedModel> impleme
             if (result == null) {
                 result = new ArrayList<>(quads);
             }
-            result.set(i, shiftQuad(quad, shift, index));
+            BakedQuad shifted = shiftQuad(source, shift, index);
+            if (textureKey != null) {
+                ((IGTBakedQuad) (Object) shifted).gtceu$setTextureKey(textureKey);
+            }
+            result.set(i, shifted);
         }
         return result == null ? quads : result;
     }

@@ -77,13 +77,19 @@ public final class MachineTuning {
 
     private static String normalize(ResourceLocation id) {
         String s = id.toString();
-        String prefix = "greate:integration/";
-        if (s.startsWith(prefix)) {
-            String rest = s.substring(prefix.length());
-            int slash = rest.indexOf('/');
-            if (slash > 0) {
-                return rest.substring(0, slash) + ":" + rest.substring(slash + 1);
-            }
+        if (!"greate".equals(id.getNamespace())) {
+            return s;
+        }
+        String path = id.getPath();
+        String marker = "integration/";
+        int idx = path.indexOf(marker);
+        if (idx < 0) {
+            return s;
+        }
+        String rest = path.substring(idx + marker.length());
+        int slash = rest.indexOf('/');
+        if (slash > 0) {
+            return rest.substring(0, slash) + ":" + rest.substring(slash + 1);
         }
         return s;
     }

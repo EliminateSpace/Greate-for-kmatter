@@ -2,7 +2,7 @@
   "parent": "block/block",
   "textures": {
     "0": "create:block/copper_casing",
-    "1": "greate:block/kinetic_energy_hatch_core",
+    "1": "greate:block/kinetic_energy_hatch_core_brass",
     "particle": "create:block/copper_casing"
   },
   "elements": [

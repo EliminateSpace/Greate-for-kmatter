@@ -2,7 +2,7 @@
   "parent": "block/block",
   "textures": {
     "0": "greate:block/stainless_steel_casing",
-    "1": "greate:block/kinetic_energy_hatch_core",
+    "1": "greate:block/kinetic_energy_hatch_core_stainless_steel",
     "particle": "greate:block/stainless_steel_casing"
   },
   "elements": [

@@ -54,7 +54,7 @@ public class TieredCrushingWheelControllerBlockEntity extends CrushingWheelContr
             int itemsPerRecipe = recipe.get().getIngredients().get(0).getItems()[0].getCount();
             int rolls = inventory.getStackInSlot(0).getCount() / itemsPerRecipe;
             ItemStack remainderStack = inventory.getStackInSlot(0).copyWithCount(inventory.getStackInSlot(0).getCount() - (itemsPerRecipe * rolls));
-            inventory.setStackInSlot(0, ItemStack.EMPTY);
+            inventory.clear();
             for(int roll = 0; roll < rolls; roll++) {
                 List<ItemStack> rolledResults = TieredRecipeHelper.INSTANCE.getItemResults(recipe.get(), tier);
                 for(ItemStack stack : rolledResults) {
@@ -80,6 +80,7 @@ public class TieredCrushingWheelControllerBlockEntity extends CrushingWheelContr
             }
         }
         inventory.remainingTime = remainingTime;
+        inventory.recipeDuration = remainingTime;
         inventory.appliedRecipe = false;
     }
 

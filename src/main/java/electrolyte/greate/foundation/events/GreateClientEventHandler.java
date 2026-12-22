@@ -107,7 +107,7 @@ class GreateModClientEvents {
             EncasedCTBehaviour behaviour = new EncasedCTBehaviour(shift);
             for (ModelResourceLocation location : ModelSwapper.getAllBlockStateModelLocations(block)) {
                 BakedModel original = models.get(location);
-                if (original == null || original instanceof CTModel) continue;
+                if (original == null || original instanceof CTModel || original instanceof PartMachineBakedModel) continue;
                 try {
                     if (original instanceof IBlockEntityRendererBakedModel<?>) {
                         models.put(location, new PartMachineBakedModel(original));
@@ -120,26 +120,86 @@ class GreateModClientEvents {
         });
     }
 
+    private static void addPartBlocks(java.util.Set<Block> parts, com.gregtechceu.gtceu.api.machine.MachineDefinition[] definitions) {
+        if (definitions == null) return;
+        for (com.gregtechceu.gtceu.api.machine.MachineDefinition definition : definitions) {
+            addPartBlock(parts, definition);
+        }
+    }
+
+    private static void addPartBlock(java.util.Set<Block> parts, com.gregtechceu.gtceu.api.machine.MachineDefinition definition) {
+        if (definition != null) {
+            Block block = definition.getBlock();
+            if (block != null) parts.add(block);
+        }
+    }
+
+    /** GT 标准多方块部件（各级物品/流体总线与仓等）：成型后统一切成控制器机壳并做 CTM 融合。 */
+    private static java.util.Set<Block> gtPartBlocks() {
+        java.util.Set<Block> parts = new java.util.LinkedHashSet<>();
+        addPartBlocks(parts, GTMachines.ITEM_IMPORT_BUS);
+        addPartBlocks(parts, GTMachines.ITEM_EXPORT_BUS);
+        addPartBlocks(parts, GTMachines.FLUID_IMPORT_HATCH);
+        addPartBlocks(parts, GTMachines.FLUID_IMPORT_HATCH_4X);
+        addPartBlocks(parts, GTMachines.FLUID_IMPORT_HATCH_9X);
+        addPartBlocks(parts, GTMachines.FLUID_EXPORT_HATCH);
+        addPartBlocks(parts, GTMachines.FLUID_EXPORT_HATCH_4X);
+        addPartBlocks(parts, GTMachines.FLUID_EXPORT_HATCH_9X);
+        addPartBlocks(parts, GTMachines.ENERGY_INPUT_HATCH);
+        addPartBlocks(parts, GTMachines.ENERGY_OUTPUT_HATCH);
+        addPartBlocks(parts, GTMachines.ENERGY_INPUT_HATCH_4A);
+        addPartBlocks(parts, GTMachines.ENERGY_OUTPUT_HATCH_4A);
+        addPartBlocks(parts, GTMachines.ENERGY_INPUT_HATCH_16A);
+        addPartBlocks(parts, GTMachines.ENERGY_OUTPUT_HATCH_16A);
+        addPartBlocks(parts, GTMachines.SUBSTATION_ENERGY_INPUT_HATCH);
+        addPartBlocks(parts, GTMachines.SUBSTATION_ENERGY_OUTPUT_HATCH);
+        addPartBlocks(parts, GTMachines.ITEM_PASSTHROUGH_HATCH);
+        addPartBlocks(parts, GTMachines.FLUID_PASSTHROUGH_HATCH);
+        addPartBlocks(parts, GTMachines.DUAL_IMPORT_HATCH);
+        addPartBlocks(parts, GTMachines.DUAL_EXPORT_HATCH);
+        addPartBlocks(parts, GTMachines.DIODE);
+        addPartBlocks(parts, GTMachines.ROTOR_HOLDER);
+        addPartBlocks(parts, GTMachines.LASER_INPUT_HATCH_256);
+        addPartBlocks(parts, GTMachines.LASER_OUTPUT_HATCH_256);
+        addPartBlocks(parts, GTMachines.LASER_INPUT_HATCH_1024);
+        addPartBlocks(parts, GTMachines.LASER_OUTPUT_HATCH_1024);
+        addPartBlocks(parts, GTMachines.LASER_INPUT_HATCH_4096);
+        addPartBlocks(parts, GTMachines.LASER_OUTPUT_HATCH_4096);
+        addPartBlocks(parts, GTMachines.MUFFLER_HATCH);
+        addPartBlock(parts, GTMachines.STEAM_IMPORT_BUS);
+        addPartBlock(parts, GTMachines.STEAM_EXPORT_BUS);
+        addPartBlock(parts, GTMachines.STEAM_HATCH);
+        addPartBlock(parts, GTMachines.COKE_OVEN_HATCH);
+        addPartBlock(parts, GTMachines.PUMP_HATCH);
+        addPartBlock(parts, GTMachines.MAINTENANCE_HATCH);
+        addPartBlock(parts, GTMachines.CONFIGURABLE_MAINTENANCE_HATCH);
+        addPartBlock(parts, GTMachines.CLEANING_MAINTENANCE_HATCH);
+        addPartBlock(parts, GTMachines.AUTO_MAINTENANCE_HATCH);
+        addPartBlock(parts, GTMachines.RESERVOIR_HATCH);
+        return parts;
+    }
+
     private static void wrapPartModels(java.util.Map<ResourceLocation, BakedModel> models) {
-        java.util.List<Block> parts = java.util.List.of(
-                GTMachines.ITEM_IMPORT_BUS[0].getBlock(),
-                GTMachines.ITEM_EXPORT_BUS[0].getBlock(),
-                MultiblockStatusDetectors.STATUS_DETECTOR.get());
-        for (Block block : parts) {
-            CTSpriteShiftEntry shift = AllSpriteShifts.BRASS_CASING;
-            Block appearance = AllBlocks.BRASS_CASING.get();
-            PartCasingCTBehaviour behaviour = new PartCasingCTBehaviour(shift, appearance);
+        // ULV/所有等级的 GT 物品总线、流体仓、能源仓等标准部件：动态按控制器外观做机壳 CTM
+        for (Block block : gtPartBlocks()) {
             for (ModelResourceLocation location : ModelSwapper.getAllBlockStateModelLocations(block)) {
                 BakedModel original = models.get(location);
-                if (original == null || original instanceof CTModel) continue;
+                if (original == null || original instanceof CTModel || original instanceof PartMachineBakedModel) continue;
                 try {
-                    if (original instanceof IBlockEntityRendererBakedModel<?>) {
-                        models.put(location, new PartMachineBakedModel(original));
-                    } else {
-                        models.put(location, new CTModel(original, behaviour));
-                    }
+                    models.put(location, new PartMachineBakedModel(original));
                 } catch (UnsupportedOperationException ignored) {
                 }
+            }
+        }
+        // 状态检测器是 Greate 自己的黄铜机壳部件，保持固定黄铜融合
+        Block detector = MultiblockStatusDetectors.STATUS_DETECTOR.get();
+        PartCasingCTBehaviour behaviour = new PartCasingCTBehaviour(AllSpriteShifts.BRASS_CASING, AllBlocks.BRASS_CASING.get());
+        for (ModelResourceLocation location : ModelSwapper.getAllBlockStateModelLocations(detector)) {
+            BakedModel original = models.get(location);
+            if (original == null || original instanceof CTModel || original instanceof PartMachineBakedModel) continue;
+            try {
+                models.put(location, new CTModel(original, behaviour));
+            } catch (UnsupportedOperationException ignored) {
             }
         }
     }
@@ -170,11 +230,9 @@ class GreateModClientEvents {
                 CreateClient.CASING_CONNECTIVITY.makeCasing(entry.get(), Casings.shiftFor(material)));
         // 让普通黄铜机壳的 CTM 把这两个部件当成机壳，墙面不会在它们周围画边框
         CreateClient.CASING_CONNECTIVITY.makeCasing(MultiblockStatusDetectors.STATUS_DETECTOR.get(), AllSpriteShifts.BRASS_CASING);
-        CreateClient.CASING_CONNECTIVITY.makeCasing(GTMachines.ITEM_IMPORT_BUS[0].getBlock(), AllSpriteShifts.BRASS_CASING);
         CreateClient.CASING_CONNECTIVITY.makeCasing(
                 electrolyte.greate.content.gtceu.machines.GreateMultiblockMachines.ALLOY_FURNACE.getBlock(),
                 AllSpriteShifts.BRASS_CASING);
-        CreateClient.CASING_CONNECTIVITY.makeCasing(GTMachines.ITEM_EXPORT_BUS[0].getBlock(), AllSpriteShifts.BRASS_CASING);
         GreatePartialModels.register();
         PonderIndex.addPlugin(new GreatePonderPlugin());
         ModBlockEntityTypes.registerAllVisuals();
