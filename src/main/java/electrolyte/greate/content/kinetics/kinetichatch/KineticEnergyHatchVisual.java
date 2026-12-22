@@ -35,7 +35,7 @@ public class KineticEnergyHatchVisual extends KineticBlockEntityVisual<KineticEn
                 shaft.delete();
             }
             shaftMaterial = material;
-            PartialModel stub = PartialModel.of(Greate.id("block/" + material + "/gearbox_shaft_stub"));
+            PartialModel stub = PartialModel.of(Greate.id("block/" + material + "/hatch_shaft_stub"));
             Instancer<RotatingInstance> instancer = instancerProvider().instancer(AllInstanceTypes.ROTATING, Models.partial(stub));
             shaft = instancer.createInstance();
             initial = true;

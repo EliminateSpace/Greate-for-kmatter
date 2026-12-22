@@ -1,0 +1,8 @@
+{
+  "parent": "greate:block/andesite_alloy/gearbox_shaft_stub",
+  "textures": {
+    "0": "greate:block/andesite_alloy/hatch_axis",
+    "1": "greate:block/andesite_alloy/hatch_axis_top",
+    "particle": "greate:block/andesite_alloy/hatch_axis"
+  }
+}
