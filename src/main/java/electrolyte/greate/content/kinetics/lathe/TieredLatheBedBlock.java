@@ -1,6 +1,9 @@
 package electrolyte.greate.content.kinetics.lathe;
 
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.level.BlockEvent;
+import net.minecraft.server.level.ServerLevel;
 import com.simibubi.create.foundation.block.IBE;
 import electrolyte.greate.registry.Lathes;
 import electrolyte.greate.registry.ModBlockEntityTypes;
@@ -61,6 +64,33 @@ public class TieredLatheBedBlock extends Block implements IBE<TieredLatheBedBloc
                 && lathe.getMachineTier().projectTier() == state.getValue(TIER)) {
             TieredLatheBlock.removeCompanion(level, mainPos);
         }
+    }
+
+    @Override
+    public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        Player player = context.getPlayer();
+        if (!(level instanceof ServerLevel serverLevel)) {
+            return InteractionResult.SUCCESS;
+        }
+        BlockEvent.BreakEvent event = new BlockEvent.BreakEvent(level, pos, level.getBlockState(pos), player);
+        MinecraftForge.EVENT_BUS.post(event);
+        if (event.isCanceled()) {
+            return InteractionResult.SUCCESS;
+        }
+        Item item = latheItem(state);
+        if (item != Items.AIR) {
+            if (player != null && !player.isCreative()) {
+                player.getInventory().placeItemBackInInventory(new ItemStack(item));
+            } else if (player == null) {
+                Block.popResource(level, pos, new ItemStack(item));
+            }
+        }
+        state.spawnAfterBreak(serverLevel, pos, ItemStack.EMPTY, true);
+        level.removeBlock(pos, false);
+        IWrenchable.playRemoveSound(level, pos);
+        return InteractionResult.SUCCESS;
     }
 
     @Override

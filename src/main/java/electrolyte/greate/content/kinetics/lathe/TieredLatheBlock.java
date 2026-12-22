@@ -57,7 +57,10 @@ public class TieredLatheBlock extends TieredSingleBlockMachineBlock implements I
 
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
-        BlockState state = super.getStateForPlacement(context);
+        Direction preferred = getPreferredHorizontalFacing(context);
+        BlockState state = preferred != null
+                ? defaultBlockState().setValue(HORIZONTAL_FACING, preferred.getOpposite())
+                : super.getStateForPlacement(context);
         if (state == null || !usesTwoBlockLayout()) {
             return state;
         }
