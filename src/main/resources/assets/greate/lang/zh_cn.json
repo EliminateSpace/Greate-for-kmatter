@@ -384,5 +384,15 @@
   "block.greate.tungsten_steel_lathe": "钨钢车床",
   "block.greate.neutronium_lathe": "中子素车床",
   "block.greate.lathe_bed": "车床床身",
-  "greate.recipe.turning": "车削"
+  "greate.recipe.turning": "车削",
+  "item.greate.structure_detect_tool": "结构检测工具",
+  "greate.structure_tool.tooltip": "右键多方块控制器检查结构，未成型时报告第一个错误位置与所需方块。",
+  "greate.structure_tool.formed": "结构已成型",
+  "greate.structure_tool.pattern_ok": "结构检测通过（机器即将成型）",
+  "greate.structure_tool.not_controller": "目标不是多方块控制器或部件",
+  "greate.structure_tool.busy": "多方块正在检查结构，请稍后再试",
+  "greate.structure_tool.no_error": "未找到具体错误位置，可能仍在等待结构刷新",
+  "greate.structure_tool.error_pos": "结构错误位置：(%s, %s, %s)",
+  "greate.structure_tool.error_info": "原因：%s",
+  "greate.structure_tool.error_expected": "此处需要：%s"
 }

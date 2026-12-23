@@ -59,6 +59,7 @@ public final class GreateRegistries {
 		ModBlockEntityTypes.register();
 		KineticEnergyHatches.register();
 		MultiblockStatusDetectors.register();
+		StructureDetectTools.register();
 	}
 
 	@SubscribeEvent
