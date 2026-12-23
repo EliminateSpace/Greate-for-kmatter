@@ -96,6 +96,10 @@ public class StructureDetectToolItem extends Item {
         if (!expected.isEmpty()) {
             player.sendSystemMessage(Component.translatable("greate.structure_tool.error_expected",
                     String.join(" / ", expected)));
+        } else if (state != null && state.predicate != null && state.predicate.isAir()) {
+            // air() 的候选方块为空；单独提示该位置实际上需要是空气。
+            player.sendSystemMessage(Component.translatable("greate.structure_tool.error_expected",
+                    Component.translatable("block.minecraft.air")));
         }
         if (errorPos != null && player instanceof ServerPlayer serverPlayer) {
             GreateNetwork.sendHighlight(serverPlayer, errorPos, level.dimension(),
