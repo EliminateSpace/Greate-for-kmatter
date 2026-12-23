@@ -37,9 +37,9 @@ public class TieredLatheBlock extends TieredSingleBlockMachineBlock implements I
         super(properties, machineTier);
     }
 
-    /** 先只让 T2 钢车床试装两格结构，其余档位保持旧单方块行为。 */
+    /** T0→T7 全部档位统一使用两格结构：后格主轴箱/控制器 + 前格工作台床身。 */
     public boolean usesTwoBlockLayout() {
-        return getMachineTier().projectTier() == 2;
+        return true;
     }
 
     static boolean isRemovingCompanion() {
