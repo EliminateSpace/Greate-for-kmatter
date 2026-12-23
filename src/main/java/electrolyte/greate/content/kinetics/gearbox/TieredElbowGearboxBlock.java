@@ -1,6 +1,7 @@
 package electrolyte.greate.content.kinetics.gearbox;
 
 import com.gregtechceu.gtceu.api.data.chemical.material.Material;
+import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.content.kinetics.base.KineticBlock;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.foundation.block.IBE;
@@ -109,11 +110,24 @@ public class TieredElbowGearboxBlock extends KineticBlock
     }
 
     @Override
+    public BlockState getRotatedBlockState(BlockState originalState, Direction targetedFace) {
+        if (targetedFace == null) {
+            return originalState;
+        }
+        Direction.Axis axis = targetedFace.getAxis();
+        return originalState
+                .setValue(PORT_A, originalState.getValue(PORT_A).getClockWise(axis))
+                .setValue(PORT_B, originalState.getValue(PORT_B).getClockWise(axis));
+    }
+
+    @Override
     public InteractionResult onWrenched(BlockState state, UseOnContext context) {
         Level level = context.getLevel();
         if (level.isClientSide) return InteractionResult.SUCCESS;
+        BlockState rotated = getRotatedBlockState(state, context.getClickedFace());
+        if (rotated.equals(state)) return InteractionResult.PASS;
         BlockPos pos = context.getClickedPos();
-        level.setBlockAndUpdate(pos, cyclePorts(state));
+        level.setBlockAndUpdate(pos, rotated);
         BlockEntity be = level.getBlockEntity(pos);
         if (be instanceof KineticBlockEntity kinetic) {
             kinetic.clearKineticInformation();
@@ -124,33 +138,8 @@ public class TieredElbowGearboxBlock extends KineticBlock
         for (Direction direction : DIRECTIONS) {
             level.updateNeighborsAt(pos.relative(direction), this);
         }
+        IWrenchable.playRotateSound(level, pos);
         return InteractionResult.SUCCESS;
-    }
-
-    private static BlockState cyclePorts(BlockState state) {
-        Direction portA = state.getValue(PORT_A);
-        Direction portB = state.getValue(PORT_B);
-        int currentIndex = 0;
-        int index = 0;
-        for (Direction candidateA : DIRECTIONS) {
-            for (Direction candidateB : DIRECTIONS) {
-                if (candidateA.getAxis() == candidateB.getAxis()) continue;
-                if (candidateA == portA && candidateB == portB) currentIndex = index;
-                index++;
-            }
-        }
-        int targetIndex = (currentIndex + 1) % index;
-        index = 0;
-        for (Direction candidateA : DIRECTIONS) {
-            for (Direction candidateB : DIRECTIONS) {
-                if (candidateA.getAxis() == candidateB.getAxis()) continue;
-                if (index == targetIndex) {
-                    return state.setValue(PORT_A, candidateA).setValue(PORT_B, candidateB);
-                }
-                index++;
-            }
-        }
-        return state;
     }
 
     @Override
