@@ -394,5 +394,10 @@
   "greate.structure_tool.no_error": "未找到具体错误位置，可能仍在等待结构刷新",
   "greate.structure_tool.error_pos": "结构错误位置：(%s, %s, %s)",
   "greate.structure_tool.error_info": "原因：%s",
-  "greate.structure_tool.error_expected": "此处需要：%s"
+  "greate.structure_tool.error_expected": "此处需要：%s",
+  "greate.structure_tool.error.mismatch": "此处方块不符合结构要求",
+  "greate.structure_tool.error.too_many": "此类方块/仓室数量过多（最多 %s 个）",
+  "greate.structure_tool.error.not_enough": "此类方块/仓室数量不足（至少 %s 个）",
+  "greate.structure_tool.error.layer_too_many": "本层同类方块/仓室数量过多（每层最多 %s 个）",
+  "greate.structure_tool.error.layer_not_enough": "本层同类方块/仓室数量不足（每层至少 %s 个）"
 }

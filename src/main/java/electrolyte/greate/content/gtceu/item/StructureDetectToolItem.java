@@ -6,9 +6,12 @@ import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiController;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiPart;
 import com.gregtechceu.gtceu.api.pattern.MultiblockState;
 import com.gregtechceu.gtceu.api.pattern.error.PatternError;
+import com.gregtechceu.gtceu.api.pattern.error.SinglePredicateError;
+import electrolyte.greate.network.GreateNetwork;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -88,16 +91,34 @@ public class StructureDetectToolItem extends Item {
             player.sendSystemMessage(Component.translatable("greate.structure_tool.error_pos",
                     errorPos.getX(), errorPos.getY(), errorPos.getZ()));
         }
-        Component reason = error.getErrorInfo();
-        if (reason != null && !reason.getString().isEmpty()) {
-            player.sendSystemMessage(Component.translatable("greate.structure_tool.error_info", reason));
-        }
+        player.sendSystemMessage(Component.translatable("greate.structure_tool.error_info", reasonFor(error)));
         List<String> expected = expectedNames(error);
         if (!expected.isEmpty()) {
             player.sendSystemMessage(Component.translatable("greate.structure_tool.error_expected",
                     String.join(" / ", expected)));
         }
+        if (errorPos != null && player instanceof ServerPlayer serverPlayer) {
+            GreateNetwork.sendHighlight(serverPlayer, errorPos, level.dimension(),
+                    System.currentTimeMillis() + 15000L);
+        }
         return InteractionResult.SUCCESS;
+    }
+
+    private static Component reasonFor(PatternError error) {
+        if (error instanceof SinglePredicateError single) {
+            return switch (single.type) {
+                case 0 -> Component.translatable("greate.structure_tool.error.too_many",
+                        Math.max(0, single.predicate.maxCount));
+                case 1 -> Component.translatable("greate.structure_tool.error.not_enough",
+                        Math.max(0, single.predicate.minCount));
+                case 2 -> Component.translatable("greate.structure_tool.error.layer_too_many",
+                        Math.max(0, single.predicate.maxLayerCount));
+                case 3 -> Component.translatable("greate.structure_tool.error.layer_not_enough",
+                        Math.max(0, single.predicate.minLayerCount));
+                default -> Component.translatable("greate.structure_tool.error.mismatch");
+            };
+        }
+        return Component.translatable("greate.structure_tool.error.mismatch");
     }
 
     private static @Nullable IMultiController findController(@Nullable BlockEntity blockEntity) {

@@ -19,6 +19,7 @@ import electrolyte.greate.foundation.data.recipe.datagen.GreateItemApplicationRe
 import electrolyte.greate.infrastructure.config.GreateConfigs;
 import electrolyte.greate.infrastructure.config.GreateRecipeConfig;
 import electrolyte.greate.infrastructure.ponder.GreatePonderPlugin;
+import electrolyte.greate.network.GreateNetwork;
 import electrolyte.greate.registry.GreateLang;
 import electrolyte.greate.registry.ModRecipeTypes;
 import it.unimi.dsi.fastutil.objects.ReferenceArrayList;
@@ -68,6 +69,7 @@ public class Greate {
         context.getModEventBus().addListener(this::onRegister);
 
         GreateRegistries.REGISTRATE.registerRegistrate();
+        GreateNetwork.register();
         context.getModEventBus().addGenericListener(MachineDefinition.class, GreateRegistries::registerMachines);
         context.getModEventBus().addGenericListener(GTRecipeType.class, GreateRegistries::registerRecipeTypes);
 
