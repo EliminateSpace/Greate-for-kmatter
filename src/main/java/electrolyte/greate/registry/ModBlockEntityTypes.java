@@ -41,6 +41,7 @@ import electrolyte.greate.content.kinetics.lathe.TieredLatheVisual;
 import electrolyte.greate.content.kinetics.coiler.TieredCoilerBlockEntity;
 import electrolyte.greate.content.kinetics.machine.TieredMachineShaftVisual;
 import electrolyte.greate.content.kinetics.rolling.TieredRollingMillBlockEntity;
+import electrolyte.greate.content.kinetics.rolling.TieredRollingMillVisual;
 import electrolyte.greate.content.kinetics.millstone.TieredMillstoneRenderer;
 import electrolyte.greate.content.kinetics.mixer.TieredMechanicalMixerBlockEntity;
 import electrolyte.greate.content.kinetics.mixer.TieredMechanicalMixerRenderer;
@@ -279,7 +280,7 @@ public class ModBlockEntityTypes {
                 .apply();
 
         SimpleBlockEntityVisualizer.builder(TIERED_ROLLING_MILL.get())
-                .factory(TieredMachineShaftVisual::new)
+                .factory(TieredRollingMillVisual::new)
                 .apply();
 
         SimpleBlockEntityVisualizer.builder(TIERED_COILER.get())

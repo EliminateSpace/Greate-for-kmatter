@@ -10,7 +10,6 @@
     "vent": "greate:block/coiler/coiler_vent",
     "axis": "greate:block/stainless_steel/axis",
     "axis_top": "greate:block/stainless_steel/axis_top",
-    "tool": "greate:block/lathe/lathe_tool",
     "particle": "greate:block/coiler/coiler_shell_stainless_steel"
   },
   "elements": [
@@ -88,7 +87,7 @@
       "from": [
         0,
         3,
-        10
+        11
       ],
       "to": [
         16,
@@ -157,7 +156,7 @@
       "from": [
         0,
         14,
-        8
+        10
       ],
       "to": [
         16,
@@ -222,154 +221,16 @@
       }
     },
     {
-      "name": "SideFrameL",
-      "from": [
-        0,
-        3,
-        3
-      ],
-      "to": [
-        3,
-        11,
-        10
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#frame"
-        },
-        "south": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#frame"
-        },
-        "east": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#frame"
-        },
-        "west": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#frame"
-        },
-        "up": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#frame"
-        },
-        "down": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#frame"
-        }
-      }
-    },
-    {
-      "name": "SideFrameR",
-      "from": [
-        13,
-        3,
-        3
-      ],
-      "to": [
-        16,
-        11,
-        10
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#frame"
-        },
-        "south": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#frame"
-        },
-        "east": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#frame"
-        },
-        "west": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#frame"
-        },
-        "up": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#frame"
-        },
-        "down": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#frame"
-        }
-      }
-    },
-    {
       "name": "Mandrel",
       "from": [
         6,
         7,
-        0
+        1
       ],
       "to": [
         10,
         11,
-        11
+        12
       ],
       "faces": {
         "north": {
@@ -433,12 +294,12 @@
       "from": [
         5,
         6,
-        2
+        4
       ],
       "to": [
         11,
         12,
-        3
+        5
       ],
       "faces": {
         "north": {
@@ -502,12 +363,12 @@
       "from": [
         5,
         6,
-        5
+        7
       ],
       "to": [
         11,
         12,
-        6
+        8
       ],
       "faces": {
         "north": {
@@ -567,16 +428,16 @@
       }
     },
     {
-      "name": "Coil3",
+      "name": "GuideSupportL",
       "from": [
-        5,
-        6,
-        8
+        2,
+        3,
+        3
       ],
       "to": [
-        11,
-        12,
-        9
+        5,
+        8,
+        8
       ],
       "faces": {
         "north": {
@@ -586,7 +447,7 @@
             16,
             16
           ],
-          "texture": "#spring"
+          "texture": "#frame"
         },
         "south": {
           "uv": [
@@ -595,7 +456,7 @@
             16,
             16
           ],
-          "texture": "#spring"
+          "texture": "#frame"
         },
         "east": {
           "uv": [
@@ -604,7 +465,7 @@
             16,
             16
           ],
-          "texture": "#spring"
+          "texture": "#frame"
         },
         "west": {
           "uv": [
@@ -613,7 +474,7 @@
             16,
             16
           ],
-          "texture": "#spring"
+          "texture": "#frame"
         },
         "up": {
           "uv": [
@@ -622,7 +483,7 @@
             16,
             16
           ],
-          "texture": "#spring"
+          "texture": "#frame"
         },
         "down": {
           "uv": [
@@ -631,7 +492,76 @@
             16,
             16
           ],
-          "texture": "#spring"
+          "texture": "#frame"
+        }
+      }
+    },
+    {
+      "name": "GuideSupportR",
+      "from": [
+        11,
+        3,
+        3
+      ],
+      "to": [
+        14,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#frame"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#frame"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#frame"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#frame"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#frame"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#frame"
         }
       }
     },
@@ -639,13 +569,13 @@
       "name": "GuideRollerL",
       "from": [
         3,
-        7,
-        1
+        8,
+        2
       ],
       "to": [
         5,
         10,
-        7
+        9
       ],
       "faces": {
         "north": {
@@ -708,13 +638,13 @@
       "name": "GuideRollerR",
       "from": [
         11,
-        7,
-        1
+        8,
+        2
       ],
       "to": [
         13,
         10,
-        7
+        9
       ],
       "faces": {
         "north": {
@@ -770,75 +700,6 @@
             16
           ],
           "texture": "#roller"
-        }
-      }
-    },
-    {
-      "name": "ToolGuide",
-      "from": [
-        7,
-        11,
-        4
-      ],
-      "to": [
-        9,
-        14,
-        8
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#tool"
-        },
-        "south": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#tool"
-        },
-        "east": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#tool"
-        },
-        "west": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#tool"
-        },
-        "up": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#tool"
-        },
-        "down": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#tool"
         }
       }
     }
