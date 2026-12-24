@@ -32,7 +32,7 @@ public class GreateValues {
     /**
      * The short names for the stress tiers
      */
-    public static final String[] SN = new String[]{"ULS", "LS", "MS", "HS", "ES", "IS", "LuS", "ZPMS", "US", "UHS"};
+    public static final String[] SN = new String[]{"ULS", "LLS", "LS", "MS", "HS", "ES", "IS", "LuS", "ZPMS", "US"};
 
     /**
      * The short names for the stress tiers, formatted for text

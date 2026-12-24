@@ -3,7 +3,7 @@ package electrolyte.greate.content.kinetics.belt;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.chemical.material.Material;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
-import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.content.kinetics.belt.BeltBlock;
 import com.simibubi.create.content.kinetics.belt.BeltPart;
 import com.simibubi.create.content.schematics.requirement.ItemRequirement;
@@ -14,8 +14,11 @@ import electrolyte.greate.registry.GreateSpriteShifts;
 import electrolyte.greate.registry.ModBlockEntityTypes;
 import net.createmod.catnip.data.Iterate;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -27,6 +30,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams.Builder;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.HitResult;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.level.BlockEvent;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -50,17 +55,61 @@ public class TieredBeltBlock extends BeltBlock implements ITieredBelt {
 
     @Override
     public List<ItemStack> getDrops(BlockState pState, Builder pBuilder) {
-        List<ItemStack> drops = new ArrayList<>(super.getDrops(pState, pBuilder));
-        // Greate 传送带方块没有原版战利品表；对应 Create 的 create:belt 掉落表，任意一段都应掉落 1 条传送带。
+        // Greate 传送带方块没有原版战利品表；对应 Create 的 create:belt 掉落表，
+        // 任意一段掉落 1 条传送带；仅当该段带轴（非 MIDDLE）时额外掉落 1 根对应材料轴。
+        List<ItemStack> drops = new ArrayList<>();
         drops.add(ChemicalHelper.get(beltConnector, beltMaterial));
         BlockEntity be = pBuilder.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
-        if(be instanceof TieredBeltBlockEntity tbe) {
-            if(tbe.hasPulley()) {
-                drops.removeIf(s -> s.is(AllBlocks.SHAFT.asItem()));
-                drops.add(ChemicalHelper.get(shaft, tbe.getShaftMaterial()));
+        if(be instanceof TieredBeltBlockEntity tbe && tbe.hasPulley()) {
+            Material shaftMaterial = tbe.getShaftMaterial();
+            if(shaftMaterial != null && shaftMaterial != GTMaterials.NULL) {
+                drops.add(ChemicalHelper.get(shaft, shaftMaterial));
             }
         }
         return drops;
+    }
+
+    @Override
+    public InteractionResult onSneakWrenched(BlockState state, UseOnContext context) {
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        Player player = context.getPlayer();
+        if(!(level instanceof ServerLevel serverLevel)) {
+            return InteractionResult.SUCCESS;
+        }
+        BlockEvent.BreakEvent event = new BlockEvent.BreakEvent(level, pos, state, player);
+        MinecraftForge.EVENT_BUS.post(event);
+        if(event.isCanceled()) {
+            return InteractionResult.SUCCESS;
+        }
+
+        Material shaftMaterial = null;
+        boolean hasPulley = false;
+        BlockEntity be = level.getBlockEntity(pos);
+        if(be instanceof TieredBeltBlockEntity tbe) {
+            shaftMaterial = tbe.getShaftMaterial();
+            hasPulley = tbe.hasPulley();
+        }
+
+        // 扳手拆除传送带只产出 1 条传送带连接器；该段原有的轴保留为轴方块，避免额外掉轴/重复掉落。
+        if(player == null || !player.isCreative()) {
+            ItemStack connector = ChemicalHelper.get(beltConnector, beltMaterial);
+            if(player != null) {
+                player.getInventory().placeItemBackInInventory(connector);
+            } else {
+                Block.popResource(level, pos, connector);
+            }
+        }
+        state.spawnAfterBreak(serverLevel, pos, ItemStack.EMPTY, true);
+        level.removeBlock(pos, false);
+        if(hasPulley && shaftMaterial != null && shaftMaterial != GTMaterials.NULL) {
+            BlockState shaftState = ChemicalHelper.getBlock(shaft, shaftMaterial)
+                    .defaultBlockState()
+                    .setValue(AXIS, getRotationAxis(state));
+            level.setBlock(pos, ProperWaterloggedBlock.withWater(level, shaftState, pos), Block.UPDATE_ALL);
+        }
+        IWrenchable.playRemoveSound(level, pos);
+        return InteractionResult.SUCCESS;
     }
 
     @Override
