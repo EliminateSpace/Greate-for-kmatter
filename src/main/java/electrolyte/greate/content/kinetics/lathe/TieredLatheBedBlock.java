@@ -1,6 +1,7 @@
 package electrolyte.greate.content.kinetics.lathe;
 
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
+import electrolyte.greate.content.kinetics.machine.LowerBeltProcessingBlock;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraft.server.level.ServerLevel;
@@ -33,7 +34,7 @@ import java.util.List;
  * 车床前格：隐藏的通用床身块，状态中的档位决定材质模型。
  * 不注册物品；拆除时与后格主轴箱联动，按当前档位掉落 1 个车床物品。
  */
-public class TieredLatheBedBlock extends Block implements IBE<TieredLatheBedBlockEntity>, IWrenchable {
+public class TieredLatheBedBlock extends Block implements IBE<TieredLatheBedBlockEntity>, IWrenchable, LowerBeltProcessingBlock {
 
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final IntegerProperty TIER = IntegerProperty.create("tier", 0, 7);
