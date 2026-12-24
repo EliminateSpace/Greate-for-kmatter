@@ -16,38 +16,60 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumMap;
+import java.util.EnumSet;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Consumer;
 
 /** 并行 / 6向 / L形 / 逆向齿轮箱的轴视觉。 */
 public class TieredAdvancedGearboxVisual extends KineticBlockEntityVisual<TieredAdvancedGearboxBlockEntity> {
 
     protected final EnumMap<Direction, RotatingInstance> keys = new EnumMap<>(Direction.class);
+    protected final Set<Direction> renderedFaces = EnumSet.noneOf(Direction.class);
+    protected final Instancer<RotatingInstance> instancer;
     protected Direction sourceFacing;
 
     public TieredAdvancedGearboxVisual(VisualizationContext context, TieredAdvancedGearboxBlockEntity blockEntity, float partialTick) {
         super(context, blockEntity, partialTick);
-        updateSourceFacing();
         Block block = blockEntity.getBlockState().getBlock();
-        Instancer<RotatingInstance> instancer = instancerProvider().instancer(
+        this.instancer = instancerProvider().instancer(
                 AllInstanceTypes.ROTATING,
                 Models.partial(GreateModelUtils.getPartialModel(block, "/gearbox_shaft_stub")));
+        updateSourceFacing();
+        rebuildKeys();
+    }
 
+    private Set<Direction> currentShaftFaces() {
+        Set<Direction> faces = EnumSet.noneOf(Direction.class);
+        BlockState state = blockEntity.getBlockState();
+        if (!(state.getBlock() instanceof IRotate rotate)) return faces;
         for (Direction direction : Iterate.directions) {
-            if (!(block instanceof IRotate rotate)
-                    || !rotate.hasShaftTowards(blockEntity.getLevel(), blockEntity.getBlockPos(), blockEntity.getBlockState(), direction)) {
-                continue;
+            if (rotate.hasShaftTowards(blockEntity.getLevel(), blockEntity.getBlockPos(), state, direction)) {
+                faces.add(direction);
             }
-            Axis axis = direction.getAxis();
+        }
+        return faces;
+    }
+
+    private void rebuildKeys() {
+        for (RotatingInstance instance : keys.values()) {
+            instance.delete();
+        }
+        keys.clear();
+        renderedFaces.clear();
+        Set<Direction> faces = currentShaftFaces();
+        for (Direction direction : faces) {
             RotatingInstance instance = instancer.createInstance();
-            instance.setup(blockEntity, axis, getSpeed(direction))
+            instance.setup(blockEntity, direction.getAxis(), getSpeed(direction))
                     .setPosition(getVisualPosition())
                     .rotateToFace(Direction.SOUTH, direction)
                     .setChanged();
             keys.put(direction, instance);
+            renderedFaces.add(direction);
         }
     }
 
@@ -75,6 +97,10 @@ public class TieredAdvancedGearboxVisual extends KineticBlockEntityVisual<Tiered
     @Override
     public void update(float partialTick) {
         updateSourceFacing();
+        if (!currentShaftFaces().equals(renderedFaces)) {
+            rebuildKeys();
+            return;
+        }
         for (Map.Entry<Direction, RotatingInstance> key : keys.entrySet()) {
             Direction direction = key.getKey();
             key.getValue().setup(blockEntity, direction.getAxis(), getSpeed(direction)).setChanged();

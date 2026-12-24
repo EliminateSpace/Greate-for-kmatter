@@ -34,7 +34,8 @@ import java.util.List;
 
 /**
  * Tiered L-shaped (elbow) gearbox: exactly two perpendicular shaft ports.
- * Port cycling follows the MIT-licensed Create: Simple Gearboxes behaviour.
+ * Wrenching rotates both ports around the clicked face axis, clockwise as seen
+ * from the clicked face (including the negative faces, hence the axis-direction check).
  */
 public class TieredElbowGearboxBlock extends KineticBlock
         implements IBE<TieredAdvancedGearboxBlockEntity>, ITieredBlock, TieredTransmissionBlock {
@@ -110,14 +111,24 @@ public class TieredElbowGearboxBlock extends KineticBlock
     }
 
     @Override
+    protected boolean areStatesKineticallyEquivalent(BlockState state1, BlockState state2) {
+        return state1.getBlock() == state2.getBlock()
+                && state1.getValue(PORT_A) == state2.getValue(PORT_A)
+                && state1.getValue(PORT_B) == state2.getValue(PORT_B);
+    }
+
+    @Override
     public BlockState getRotatedBlockState(BlockState originalState, Direction targetedFace) {
         if (targetedFace == null) {
             return originalState;
         }
         Direction.Axis axis = targetedFace.getAxis();
+        boolean clockwise = targetedFace.getAxisDirection() == Direction.AxisDirection.POSITIVE;
+        Direction portA = originalState.getValue(PORT_A);
+        Direction portB = originalState.getValue(PORT_B);
         return originalState
-                .setValue(PORT_A, originalState.getValue(PORT_A).getClockWise(axis))
-                .setValue(PORT_B, originalState.getValue(PORT_B).getClockWise(axis));
+                .setValue(PORT_A, clockwise ? portA.getClockWise(axis) : portA.getCounterClockWise(axis))
+                .setValue(PORT_B, clockwise ? portB.getClockWise(axis) : portB.getCounterClockWise(axis));
     }
 
     @Override
@@ -125,9 +136,10 @@ public class TieredElbowGearboxBlock extends KineticBlock
         Level level = context.getLevel();
         if (level.isClientSide) return InteractionResult.SUCCESS;
         BlockState rotated = getRotatedBlockState(state, context.getClickedFace());
-        if (rotated.equals(state)) return InteractionResult.PASS;
         BlockPos pos = context.getClickedPos();
-        level.setBlockAndUpdate(pos, rotated);
+        if (rotated.equals(state) || !rotated.canSurvive(level, pos)) return InteractionResult.PASS;
+        // 端口集合改变时不能当作同一动力学状态：先让 Create 拆掉旧网络，再刷新相邻连接。
+        KineticBlockEntity.switchToBlockState(level, pos, rotated);
         BlockEntity be = level.getBlockEntity(pos);
         if (be instanceof KineticBlockEntity kinetic) {
             kinetic.clearKineticInformation();
