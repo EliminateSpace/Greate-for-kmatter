@@ -16,8 +16,11 @@ import electrolyte.greate.foundation.recipe.MachineTuning;
 import electrolyte.greate.foundation.recipe.TieredRecipeHelper;
 import net.createmod.catnip.data.Pair;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ItemParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
@@ -116,6 +119,9 @@ public abstract class TieredSingleBlockMachineBlockEntity extends KineticBlockEn
             return ProcessingResult.PASS;
         }
         progressTicks += rpm / minRpm;
+        if (level.getGameTime() % 2 == 0) {
+            spawnProcessingParticles(item.stack);
+        }
 
         int duration = Math.max(1, activeRecipe.getProcessingDuration());
         if (progressTicks < duration) {
@@ -162,6 +168,23 @@ public abstract class TieredSingleBlockMachineBlockEntity extends KineticBlockEn
         progressTicks = 0;
         refreshStress();
         syncProgress(true);
+    }
+
+    /** 粒子发射位置：默认是机器下方一格的传送带/置物台上的物品处。 */
+    protected BlockPos getParticleSourcePos() {
+        return worldPosition.below();
+    }
+
+    /** 加工进行中生成类似 Create 石磨/搅拌器的输入物品碎屑粒子。 */
+    protected void spawnProcessingParticles(ItemStack stack) {
+        if (!(level instanceof ServerLevel serverLevel) || stack.isEmpty()) {
+            return;
+        }
+        BlockPos pos = getParticleSourcePos();
+        ItemParticleOption data = new ItemParticleOption(ParticleTypes.ITEM, stack.copyWithCount(1));
+        serverLevel.sendParticles(data,
+                pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5,
+                1, 0.28, 0.12, 0.28, 0.08);
     }
 
     private TransportedItemStack withStack(TransportedItemStack template, ItemStack stack) {

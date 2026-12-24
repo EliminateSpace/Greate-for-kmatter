@@ -41,6 +41,15 @@ public class TieredLatheBlockEntity extends TieredSingleBlockMachineBlockEntity 
     }
 
     @Override
+    protected BlockPos getParticleSourcePos() {
+        BlockState state = getBlockState();
+        if (state.getBlock() instanceof TieredLatheBlock lathe && lathe.usesTwoBlockLayout()) {
+            return worldPosition.relative(state.getValue(TieredLatheBlock.HORIZONTAL_FACING)).below();
+        }
+        return super.getParticleSourcePos();
+    }
+
+    @Override
     protected RecipeType<?> getRecipeType() {
         return ModRecipeTypes.TURNING.getType();
     }

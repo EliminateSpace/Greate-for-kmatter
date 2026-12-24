@@ -1,6 +1,8 @@
 package electrolyte.greate.mixin.belt;
 
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
+import com.gregtechceu.gtceu.api.data.chemical.material.Material;
+import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -33,17 +35,54 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(BeltSlicer.class)
 public class MixinBeltSlicer {
 
-    @Inject(method = "useWrench", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;removeBlockEntity(Lnet/minecraft/core/BlockPos;)V", remap = true), remap = false)
-    private static void greate_useWrench(BlockState state, Level world, BlockPos pos, Player player, InteractionHand handIn, BlockHitResult hit, Feedback feedBack, CallbackInfoReturnable<InteractionResult> cir) {
-        if(world.getBlockEntity(pos) instanceof TieredBeltBlockEntity tbbe) {
-            player.getInventory().placeItemBackInInventory(
-                    ChemicalHelper.get(GreateTagPrefixes.shaft, tbbe.getShaftMaterial()));
+    private static ItemStack greate_shaftStack(BeltBlockEntity controllerBE) {
+        if(controllerBE instanceof TieredBeltBlockEntity tbbe) {
+            Material shaftMaterial = tbbe.getShaftMaterial();
+            if(shaftMaterial != null && shaftMaterial != GTMaterials.NULL) {
+                return ChemicalHelper.get(GreateTagPrefixes.shaft, shaftMaterial);
+            }
+        }
+        return ItemStack.EMPTY;
+    }
+
+    /** 扳手右键缩短传送带末端：把 Create 轴替换为对应材料的 Greate 轴。 */
+    @WrapOperation(method = "useWrench", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Inventory;placeItemBackInInventory(Lnet/minecraft/world/item/ItemStack;)V", ordinal = 0, remap = true), remap = false)
+    private static void greate_useWrenchShorten(Inventory instance, ItemStack pStack, Operation<Void> original, @Local(argsOnly = true) BlockState state, @Local(name = "controllerBE") BeltBlockEntity controllerBE) {
+        if(!(state.getBlock() instanceof TieredBeltBlock)) {
+            original.call(instance, pStack);
+            return;
+        }
+        ItemStack shaft = greate_shaftStack(controllerBE);
+        if(!shaft.isEmpty()) {
+            instance.placeItemBackInInventory(shaft);
         }
     }
 
-    @WrapOperation(method = "useWrench", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Inventory;placeItemBackInInventory(Lnet/minecraft/world/item/ItemStack;)V", remap = true), remap = false)
-    private static void greate_useWrench(Inventory instance, ItemStack pStack, Operation<Void> original, @Local(argsOnly = true) BlockState state) {
-        if(!(state.getBlock() instanceof TieredBeltBlock)) original.call(instance, pStack);
+    /** 扳手右键分带失败退款：退还先前扣掉的 Greate 轴，而不是 Create 轴。 */
+    @WrapOperation(method = "useWrench", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Inventory;placeItemBackInInventory(Lnet/minecraft/world/item/ItemStack;)V", ordinal = 1, remap = true), remap = false)
+    private static void greate_useWrenchSplitRefundShaft(Inventory instance, ItemStack pStack, Operation<Void> original, @Local(argsOnly = true) BlockState state, @Local(name = "controllerBE") BeltBlockEntity controllerBE) {
+        if(!(state.getBlock() instanceof TieredBeltBlock)) {
+            original.call(instance, pStack);
+            return;
+        }
+        int count = pStack.getCount();
+        if(count <= 0) {
+            return;
+        }
+        ItemStack shaft = greate_shaftStack(controllerBE);
+        if(!shaft.isEmpty()) {
+            instance.placeItemBackInInventory(shaft.copyWithCount(count));
+        }
+    }
+
+    /** 扳手右键分带失败退款：退还先前扣掉的 Greate 传送带连接器，而不是 Create 连接器。 */
+    @WrapOperation(method = "useWrench", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Inventory;placeItemBackInInventory(Lnet/minecraft/world/item/ItemStack;)V", ordinal = 2, remap = true), remap = false)
+    private static void greate_useWrenchSplitRefundConnector(Inventory instance, ItemStack pStack, Operation<Void> original, @Local(argsOnly = true) BlockState state) {
+        if(state.getBlock() instanceof TieredBeltBlock tbb) {
+            instance.placeItemBackInInventory(ChemicalHelper.get(GreateTagPrefixes.beltConnector, tbb.getBeltMaterial()));
+        } else {
+            original.call(instance, pStack);
+        }
     }
 
     @WrapOperation(method = "useWrench", at = @At(value = "INVOKE", target = "Lcom/tterrag/registrate/util/entry/BlockEntry;has(Lnet/minecraft/world/level/block/state/BlockState;)Z"), remap = false)
