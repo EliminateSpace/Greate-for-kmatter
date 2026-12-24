@@ -76,8 +76,10 @@ public class TieredElbowGearboxBlock extends KineticBlock
     @Override
     public float getTransmissionSpeedModifier(BlockState state, Direction sourceFace, Direction targetFace) {
         if (!hasShaftTowards(null, BlockPos.ZERO, state, targetFace)) return 0.0f;
-        if (sourceFace == null) return 1.0f;
-        if (!hasShaftTowards(null, BlockPos.ZERO, state, sourceFace) || sourceFace == targetFace) return 0.0f;
+        // SplitShaft 传播会查询输入面自身（targetFace == sourceFace）来确认上游连接，必须返回 1；
+        // 返回 0 会让整条输入边失效，齿轮箱拿到 0 RPM。
+        if (sourceFace == null || sourceFace == targetFace) return 1.0f;
+        if (!hasShaftTowards(null, BlockPos.ZERO, state, sourceFace)) return 0.0f;
         return TieredTransmissionBlock.keepFaceClockwise(sourceFace, targetFace);
     }
 
