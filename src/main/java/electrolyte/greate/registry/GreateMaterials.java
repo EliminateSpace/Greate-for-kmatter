@@ -111,6 +111,17 @@ public class GreateMaterials {
 		Darmstadtium.addFlags(GENERATE_WHISK, GENERATE_ALLOY);
 		Neutronium.addFlags(GENERATE_ROTOR, GENERATE_WHISK, GENERATE_ALLOY);
 
+		// [PACK PATCH] 双辊轧机/卷绕机：补齐 T0-T7 机器材料的箔/环/弹簧形态。
+		// 中子素按约定不补箔；安山合金没有 GT 杆形态，不补环/弹簧。
+		AndesiteAlloy.addFlags(GENERATE_FOIL);
+		Brass.addFlags(GENERATE_FOIL, GENERATE_RING, GENERATE_SPRING, GENERATE_SPRING_SMALL);
+		Steel.addFlags(GENERATE_FOIL, GENERATE_RING);
+		Aluminium.addFlags(GENERATE_FOIL);
+		StainlessSteel.addFlags(GENERATE_RING, GENERATE_SPRING, GENERATE_SPRING_SMALL);
+		Titanium.addFlags(GENERATE_FOIL, GENERATE_RING, GENERATE_SPRING, GENERATE_SPRING_SMALL);
+		TungstenSteel.addFlags(GENERATE_RING, GENERATE_SPRING_SMALL);
+		Neutronium.addFlags(GENERATE_RING, GENERATE_SPRING, GENERATE_SPRING_SMALL);
+
 		// KMatter：8 级传动材料，两两对应四种传送带；移除聚苯并咪唑传送带。
 		Rubber.setProperty(GreatePropertyKeys.BELT, new BeltProperty(List.of(AndesiteAlloy, Brass)));
 		SiliconeRubber.setProperty(GreatePropertyKeys.BELT, new BeltProperty(List.of(Steel, Aluminium)));
