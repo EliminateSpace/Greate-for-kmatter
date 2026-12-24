@@ -71,6 +71,22 @@
     "greate:stainless_steel_lathe",
     "greate:titanium_lathe",
     "greate:tungsten_steel_lathe",
-    "greate:neutronium_lathe"
+    "greate:neutronium_lathe",
+    "greate:andesite_alloy_rolling_mill",
+    "greate:andesite_alloy_coiler",
+    "greate:brass_rolling_mill",
+    "greate:brass_coiler",
+    "greate:steel_rolling_mill",
+    "greate:steel_coiler",
+    "greate:aluminium_rolling_mill",
+    "greate:aluminium_coiler",
+    "greate:stainless_steel_rolling_mill",
+    "greate:stainless_steel_coiler",
+    "greate:titanium_rolling_mill",
+    "greate:titanium_coiler",
+    "greate:tungsten_steel_rolling_mill",
+    "greate:tungsten_steel_coiler",
+    "greate:neutronium_rolling_mill",
+    "greate:neutronium_coiler"
   ]
 }

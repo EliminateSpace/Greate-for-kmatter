@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "greate:block/neutronium_coiler"
+    },
+    "facing=east": {
+      "model": "greate:block/neutronium_coiler",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "greate:block/neutronium_coiler",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "greate:block/neutronium_coiler",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "greate:block/andesite_alloy_coiler"
+    },
+    "facing=east": {
+      "model": "greate:block/andesite_alloy_coiler",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "greate:block/andesite_alloy_coiler",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "greate:block/andesite_alloy_coiler",
+      "y": 270
+    }
+  }
+}

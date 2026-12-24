@@ -53,6 +53,8 @@ public final class GreateRegistries {
 		MechanicalMixers.register();
 		Millstones.register();
 		Lathes.register();
+		RollingMills.register();
+		Coilers.register();
 		Pumps.register();
 		Saws.register();
 		Windows.register();

@@ -57,6 +57,9 @@ public abstract class TieredSingleBlockMachineBlockEntity extends KineticBlockEn
     /** 机器家族的配方类型（例如 greate:turning）。 */
     protected abstract RecipeType<?> getRecipeType();
 
+    /** 护目镜进度标签（例如 Turning / Rolling / Coiling）。 */
+    protected abstract String getRecipeLabel();
+
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
         super.addBehaviours(behaviours);
@@ -261,7 +264,7 @@ public abstract class TieredSingleBlockMachineBlockEntity extends KineticBlockEn
                 + MachineTuning.blockMinRpm(getBlockState().getBlock(), machineTier) + " RPM)"));
         if (!syncedRecipeId.isEmpty()) {
             int duration = activeRecipe != null ? Math.max(1, activeRecipe.getProcessingDuration()) : 0;
-            tooltip.add(Component.literal(" Turning: " + syncedProgressTicks + "/" + duration + "t"));
+            tooltip.add(Component.literal(" " + getRecipeLabel() + ": " + syncedProgressTicks + "/" + duration + "t"));
         }
         return true;
     }

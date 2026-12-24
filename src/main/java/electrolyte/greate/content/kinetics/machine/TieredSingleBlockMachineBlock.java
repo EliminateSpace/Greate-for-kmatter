@@ -2,6 +2,7 @@ package electrolyte.greate.content.kinetics.machine;
 
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.chemical.material.Material;
+import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.content.kinetics.base.HorizontalKineticBlock;
 import electrolyte.greate.content.kinetics.simpleRelays.ITieredBlock;
 import electrolyte.greate.content.kinetics.simpleRelays.ITieredShaftBlock;
@@ -20,7 +21,7 @@ import static electrolyte.greate.registry.GreateTagPrefixes.shaft;
  * 新单方块机器的公共方块层：水平朝向 + 沿朝向轴进出轴 + T0→T7 材料档位。
  * 交互与配方行为由 BlockEntity/交互适配器提供；此处不绑定库存模型。
  */
-public abstract class TieredSingleBlockMachineBlock extends HorizontalKineticBlock implements ITieredBlock, ITieredShaftBlock {
+public abstract class TieredSingleBlockMachineBlock extends HorizontalKineticBlock implements ITieredBlock, ITieredShaftBlock, IWrenchable {
 
     private int tier;
     private final MachineTier machineTier;

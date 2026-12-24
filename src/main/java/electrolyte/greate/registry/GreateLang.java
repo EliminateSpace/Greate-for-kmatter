@@ -24,6 +24,21 @@ public class GreateLang {
         provider.add("greate.recipe.crushing", "Crushing");
         provider.add("greate.recipe.pressing", "Pressing");
         provider.add("greate.recipe.turning", "Turning");
+        provider.add("greate.recipe.rolling", "Rolling");
+        provider.add("greate.recipe.coiling", "Coiling");
+        String[] machineTierEnglish = {
+                "Andesite Alloy", "Brass", "Steel", "Aluminium",
+                "Stainless Steel", "Titanium", "Tungsten Steel", "Neutronium"
+        };
+        String[] machineTierMaterial = {
+                "andesite_alloy", "brass", "steel", "aluminium",
+                "stainless_steel", "titanium", "tungsten_steel", "neutronium"
+        };
+        for (int i = 0; i < machineTierEnglish.length; i++) {
+            provider.add("block.greate." + machineTierMaterial[i] + "_lathe", machineTierEnglish[i] + " Lathe");
+            provider.add("block.greate." + machineTierMaterial[i] + "_rolling_mill", machineTierEnglish[i] + " Rolling Mill");
+            provider.add("block.greate." + machineTierMaterial[i] + "_coiler", machineTierEnglish[i] + " Coiler");
+        }
         provider.add("greate.recipe.mixing", "Mixing");
         provider.add("greate.recipe.sawing", "Sawing");
         provider.add("greate.recipe.packing", "Packing");

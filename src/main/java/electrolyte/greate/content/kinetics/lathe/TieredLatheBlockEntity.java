@@ -44,4 +44,9 @@ public class TieredLatheBlockEntity extends TieredSingleBlockMachineBlockEntity 
     protected RecipeType<?> getRecipeType() {
         return ModRecipeTypes.TURNING.getType();
     }
+
+    @Override
+    protected String getRecipeLabel() {
+        return "Turning";
+    }
 }

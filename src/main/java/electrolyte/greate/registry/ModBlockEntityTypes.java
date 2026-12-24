@@ -38,6 +38,9 @@ import electrolyte.greate.content.kinetics.millstone.TieredMillstoneBlockEntity;
 import electrolyte.greate.content.kinetics.lathe.TieredLatheBedBlockEntity;
 import electrolyte.greate.content.kinetics.lathe.TieredLatheBlockEntity;
 import electrolyte.greate.content.kinetics.lathe.TieredLatheVisual;
+import electrolyte.greate.content.kinetics.coiler.TieredCoilerBlockEntity;
+import electrolyte.greate.content.kinetics.machine.TieredMachineShaftVisual;
+import electrolyte.greate.content.kinetics.rolling.TieredRollingMillBlockEntity;
 import electrolyte.greate.content.kinetics.millstone.TieredMillstoneRenderer;
 import electrolyte.greate.content.kinetics.mixer.TieredMechanicalMixerBlockEntity;
 import electrolyte.greate.content.kinetics.mixer.TieredMechanicalMixerRenderer;
@@ -162,6 +165,16 @@ public class ModBlockEntityTypes {
             .validBlocks(Lathes.LATHE_BED)
             .register();
 
+    public static final BlockEntityEntry<TieredRollingMillBlockEntity> TIERED_ROLLING_MILL = GreateRegistries.REGISTRATE
+            .blockEntity("tiered_rolling_mill", TieredRollingMillBlockEntity::new)
+            .validBlocks(RollingMills.ROLLING_MILLS)
+            .register();
+
+    public static final BlockEntityEntry<TieredCoilerBlockEntity> TIERED_COILER = GreateRegistries.REGISTRATE
+            .blockEntity("tiered_coiler", TieredCoilerBlockEntity::new)
+            .validBlocks(Coilers.COILERS)
+            .register();
+
     public static final BlockEntityEntry<TieredCrushingWheelBlockEntity> TIERED_CRUSHING_WHEEL = GreateRegistries.REGISTRATE
             .blockEntity("tiered_crushing_wheel", TieredCrushingWheelBlockEntity::new)
             .validBlocks(CrushingWheels.CRUSHING_WHEELS)
@@ -263,6 +276,14 @@ public class ModBlockEntityTypes {
 
         SimpleBlockEntityVisualizer.builder(TIERED_LATHE.get())
                 .factory(TieredLatheVisual::new)
+                .apply();
+
+        SimpleBlockEntityVisualizer.builder(TIERED_ROLLING_MILL.get())
+                .factory(TieredMachineShaftVisual::new)
+                .apply();
+
+        SimpleBlockEntityVisualizer.builder(TIERED_COILER.get())
+                .factory(TieredMachineShaftVisual::new)
                 .apply();
 
         SimpleBlockEntityVisualizer.builder(KINETIC_ENERGY_HATCH.get())

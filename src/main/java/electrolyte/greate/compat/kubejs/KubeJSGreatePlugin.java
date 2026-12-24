@@ -50,16 +50,18 @@ public class KubeJSGreatePlugin extends KubeJSPlugin {
     @Override
     public void registerRecipeSchemas(RegisterRecipeSchemasEvent event) {
         if(!ModList.get().isLoaded("kubejs_create")) return;
-        final Map<ModRecipeTypes, RecipeSchema> RECIPE_SCHEMAS = Map.of(
-                ModRecipeTypes.MILLING, TieredProcessingRecipeSchema.PROCESSING_WITH_TIME,
-                ModRecipeTypes.CRUSHING, TieredProcessingRecipeSchema.PROCESSING_WITH_TIME,
-                ModRecipeTypes.PRESSING, TieredProcessingRecipeSchema.PROCESSING_WITH_CIRCUIT,
-                ModRecipeTypes.COMPACTING, TieredProcessingRecipeSchema.PROCESSING_WITH_CIRCUIT,
-                ModRecipeTypes.MIXING, TieredProcessingRecipeSchema.PROCESSING_WITH_CIRCUIT,
-                ModRecipeTypes.BASIN, TieredProcessingRecipeSchema.PROCESSING_WITH_CIRCUIT,
-                ModRecipeTypes.SPLASHING, TieredProcessingRecipeSchema.PROCESSING_WITH_CIRCUIT,
-                ModRecipeTypes.CUTTING, TieredProcessingRecipeSchema.PROCESSING_WITH_CIRCUIT,
-                ModRecipeTypes.TURNING, TieredProcessingRecipeSchema.PROCESSING_WITH_TIME
+        final Map<ModRecipeTypes, RecipeSchema> RECIPE_SCHEMAS = Map.ofEntries(
+                Map.entry(ModRecipeTypes.MILLING, TieredProcessingRecipeSchema.PROCESSING_WITH_TIME),
+                Map.entry(ModRecipeTypes.CRUSHING, TieredProcessingRecipeSchema.PROCESSING_WITH_TIME),
+                Map.entry(ModRecipeTypes.PRESSING, TieredProcessingRecipeSchema.PROCESSING_WITH_CIRCUIT),
+                Map.entry(ModRecipeTypes.COMPACTING, TieredProcessingRecipeSchema.PROCESSING_WITH_CIRCUIT),
+                Map.entry(ModRecipeTypes.MIXING, TieredProcessingRecipeSchema.PROCESSING_WITH_CIRCUIT),
+                Map.entry(ModRecipeTypes.BASIN, TieredProcessingRecipeSchema.PROCESSING_WITH_CIRCUIT),
+                Map.entry(ModRecipeTypes.SPLASHING, TieredProcessingRecipeSchema.PROCESSING_WITH_CIRCUIT),
+                Map.entry(ModRecipeTypes.CUTTING, TieredProcessingRecipeSchema.PROCESSING_WITH_CIRCUIT),
+                Map.entry(ModRecipeTypes.TURNING, TieredProcessingRecipeSchema.PROCESSING_WITH_TIME),
+                Map.entry(ModRecipeTypes.ROLLING, TieredProcessingRecipeSchema.PROCESSING_WITH_TIME),
+                Map.entry(ModRecipeTypes.COILING, TieredProcessingRecipeSchema.PROCESSING_WITH_TIME)
         );
         for(ModRecipeTypes recipeType : ModRecipeTypes.values()) {
             if(recipeType.getSerializer() instanceof TieredProcessingRecipeSerializer<?>) {

@@ -32,7 +32,9 @@ import electrolyte.greate.content.kinetics.fan.TieredEncasedFanBlock;
 import electrolyte.greate.content.kinetics.fan.processing.TieredHauntingRecipe;
 import electrolyte.greate.content.kinetics.fan.processing.TieredSplashingRecipe;
 import electrolyte.greate.content.kinetics.press.TieredPressingRecipe;
+import electrolyte.greate.content.kinetics.coiler.TieredCoilingRecipe;
 import electrolyte.greate.content.kinetics.lathe.TieredTurningRecipe;
+import electrolyte.greate.content.kinetics.rolling.TieredRollingRecipe;
 import electrolyte.greate.content.kinetics.saw.TieredCuttingRecipe;
 import electrolyte.greate.content.processing.basin.TieredBasinRecipe;
 import electrolyte.greate.registry.*;
@@ -124,6 +126,20 @@ public class GreateJEI implements IModPlugin {
                         .doubleIconItem(Lathes.latheForRecipeTier(2).get(), AllItems.IRON_SHEET.get())
                         .emptyBackground(177, 85)
                         .build("turning", TieredTurningCategory::new),
+
+                rolling = builder(TieredRollingRecipe.class)
+                        .addTypedRecipes(ModRecipeTypes.ROLLING::getType)
+                        .catalysts(RollingMills.ROLLING_MILLS)
+                        .doubleIconItem(RollingMills.rollingMillForRecipeTier(2).get(), AllItems.IRON_SHEET.get())
+                        .emptyBackground(177, 85)
+                        .build("rolling", TieredRollingCategory::new),
+
+                coiling = builder(TieredCoilingRecipe.class)
+                        .addTypedRecipes(ModRecipeTypes.COILING::getType)
+                        .catalysts(Coilers.COILERS)
+                        .doubleIconItem(Coilers.coilerForRecipeTier(2).get(), AllItems.IRON_SHEET.get())
+                        .emptyBackground(177, 85)
+                        .build("coiling", TieredCoilingCategory::new),
 
                 mixing = builder(TieredBasinRecipe.class)
                         .addTypedRecipes(ModRecipeTypes.MIXING::getType)

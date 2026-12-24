@@ -4,6 +4,7 @@ import com.google.common.collect.ImmutableSet;
 import com.simibubi.create.Create;
 import com.simibubi.create.foundation.recipe.IRecipeTypeInfo;
 import electrolyte.greate.Greate;
+import electrolyte.greate.content.kinetics.coiler.TieredCoilingRecipe;
 import electrolyte.greate.content.kinetics.crusher.TieredCrushingRecipe;
 import electrolyte.greate.content.kinetics.fan.processing.TieredHauntingRecipe;
 import electrolyte.greate.content.kinetics.fan.processing.TieredSplashingRecipe;
@@ -13,6 +14,7 @@ import electrolyte.greate.content.kinetics.mixer.TieredCompactingRecipe;
 import electrolyte.greate.content.kinetics.mixer.TieredMixingRecipe;
 import electrolyte.greate.content.kinetics.lathe.TieredTurningRecipe;
 import electrolyte.greate.content.kinetics.press.TieredPressingRecipe;
+import electrolyte.greate.content.kinetics.rolling.TieredRollingRecipe;
 import electrolyte.greate.content.kinetics.saw.TieredCuttingRecipe;
 import electrolyte.greate.content.processing.basin.TieredBasinRecipe;
 import electrolyte.greate.content.processing.recipe.TieredProcessingRecipe;
@@ -50,7 +52,9 @@ public enum ModRecipeTypes implements IRecipeTypeInfo {
 	CUTTING(TieredCuttingRecipe::new),
 	SPLASHING(TieredSplashingRecipe::new),
 	HAUNTING(TieredHauntingRecipe::new),
-	TURNING(TieredTurningRecipe::new);
+	TURNING(TieredTurningRecipe::new),
+	ROLLING(TieredRollingRecipe::new),
+	COILING(TieredCoilingRecipe::new);
 
 	private final ResourceLocation id;
 	private final RegistryObject<RecipeSerializer<?>> serializerObject;

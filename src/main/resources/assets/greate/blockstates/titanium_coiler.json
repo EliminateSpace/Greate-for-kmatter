@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "greate:block/titanium_coiler"
+    },
+    "facing=east": {
+      "model": "greate:block/titanium_coiler",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "greate:block/titanium_coiler",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "greate:block/titanium_coiler",
+      "y": 270
+    }
+  }
+}
