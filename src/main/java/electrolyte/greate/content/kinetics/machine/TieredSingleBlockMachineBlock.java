@@ -21,7 +21,7 @@ import static electrolyte.greate.registry.GreateTagPrefixes.shaft;
  * 新单方块机器的公共方块层：水平朝向 + 沿朝向轴进出轴 + T0→T7 材料档位。
  * 交互与配方行为由 BlockEntity/交互适配器提供；此处不绑定库存模型。
  */
-public abstract class TieredSingleBlockMachineBlock extends HorizontalKineticBlock implements ITieredBlock, ITieredShaftBlock, IWrenchable, LowerBeltProcessingBlock {
+public abstract class TieredSingleBlockMachineBlock extends HorizontalKineticBlock implements ITieredBlock, ITieredShaftBlock, IWrenchable {
 
     private int tier;
     private final MachineTier machineTier;

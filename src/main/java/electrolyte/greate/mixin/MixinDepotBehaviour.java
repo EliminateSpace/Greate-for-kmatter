@@ -15,7 +15,10 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(DepotBehaviour.class)
 public class MixinDepotBehaviour {
 
-    /** 标准 above(2) 找不到时，允许 Greate 车床/机器紧贴置物台正上方一格 (above(1)) 加工。 */
+    /**
+     * Create 原生机器仍按 above(2) 查找；Greate 标记机器只接受紧贴置物台正上方一格 (above(1))，
+     * above(2) 的 Greate 机器会被忽略。
+     */
     @WrapOperation(
             method = "tick()V",
             at = @At(
@@ -27,13 +30,19 @@ public class MixinDepotBehaviour {
     @SuppressWarnings("unchecked")
     private static <T extends BlockEntityBehaviour> T greate$lowerDepotProcessing(BlockGetter level, BlockPos pos, BehaviourType<T> type, Operation<T> original) {
         T value = original.call(level, pos, type);
-        if (value != null || type != BeltProcessingBehaviour.TYPE) {
+        if (value != null && !(level.getBlockState(pos).getBlock() instanceof LowerBeltProcessingBlock)) {
+            return value;
+        }
+        if (type != BeltProcessingBehaviour.TYPE) {
             return value;
         }
         BlockPos lowerPos = pos.below();
-        if (!(level.getBlockState(lowerPos).getBlock() instanceof LowerBeltProcessingBlock)) {
-            return null;
+        if (level.getBlockState(lowerPos).getBlock() instanceof LowerBeltProcessingBlock) {
+            T lower = BlockEntityBehaviour.get(level, lowerPos, type);
+            if (lower != null) {
+                return lower;
+            }
         }
-        return BlockEntityBehaviour.get(level, lowerPos, type);
+        return null;
     }
 }

@@ -23,23 +23,33 @@ public abstract class MixinBeltInventory {
     @Final
     BeltBlockEntity belt;
 
+    /**
+     * Create 原生机器仍查找 above(2)；Greate 标记机器只允许紧贴传送带正上方一格 (above(1))，
+     * 旧的 above(2) 摆法不再被识别。
+     */
     @Inject(method = "getBeltProcessingAtSegment", at = @At("RETURN"), cancellable = true, remap = false)
-    private void greate$lowerProcessingFallback(int segment, CallbackInfoReturnable<BeltProcessingBehaviour> cir) {
-        if (cir.getReturnValue() != null) {
-            return;
-        }
+    private void greate$lowerProcessingOnly(int segment, CallbackInfoReturnable<BeltProcessingBehaviour> cir) {
         Level level = belt.getLevel();
         if (level == null) {
             return;
         }
-        BlockPos lowerPos = BeltHelper.getPositionForOffset(belt, segment).above();
-        BlockState lowerState = level.getBlockState(lowerPos);
-        if (!(lowerState.getBlock() instanceof LowerBeltProcessingBlock)) {
+        BlockPos upperPos = BeltHelper.getPositionForOffset(belt, segment).above(2);
+        BlockState upperState = level.getBlockState(upperPos);
+        BeltProcessingBehaviour original = cir.getReturnValue();
+        if (original != null && !(upperState.getBlock() instanceof LowerBeltProcessingBlock)) {
             return;
         }
-        BlockEntityBehaviour behaviour = BlockEntityBehaviour.get(level, lowerPos, BeltProcessingBehaviour.TYPE);
-        if (behaviour instanceof BeltProcessingBehaviour bpb) {
-            cir.setReturnValue(bpb);
+        BlockPos lowerPos = upperPos.below();
+        BlockState lowerState = level.getBlockState(lowerPos);
+        if (lowerState.getBlock() instanceof LowerBeltProcessingBlock) {
+            BlockEntityBehaviour behaviour = BlockEntityBehaviour.get(level, lowerPos, BeltProcessingBehaviour.TYPE);
+            if (behaviour instanceof BeltProcessingBehaviour bpb) {
+                cir.setReturnValue(bpb);
+                return;
+            }
+        }
+        if (original != null) {
+            cir.setReturnValue(null);
         }
     }
 }
