@@ -1,6 +1,7 @@
 package electrolyte.greate.content.kinetics.rolling;
 
 import com.simibubi.create.foundation.block.IBE;
+import electrolyte.greate.content.kinetics.machine.LowerBeltProcessingBlock;
 import electrolyte.greate.content.kinetics.machine.MachineTier;
 import electrolyte.greate.content.kinetics.machine.TieredSingleBlockMachineBlock;
 import electrolyte.greate.registry.ModBlockEntityTypes;
@@ -10,7 +11,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class TieredRollingMillBlock extends TieredSingleBlockMachineBlock implements IBE<TieredRollingMillBlockEntity> {
+public class TieredRollingMillBlock extends TieredSingleBlockMachineBlock implements IBE<TieredRollingMillBlockEntity>, LowerBeltProcessingBlock {
 
     public TieredRollingMillBlock(Properties properties, MachineTier machineTier) {
         super(properties, machineTier);
