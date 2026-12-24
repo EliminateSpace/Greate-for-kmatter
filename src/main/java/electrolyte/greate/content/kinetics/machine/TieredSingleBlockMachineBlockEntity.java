@@ -170,9 +170,9 @@ public abstract class TieredSingleBlockMachineBlockEntity extends KineticBlockEn
         syncProgress(true);
     }
 
-    /** 粒子发射位置：默认是机器下方一格的传送带/置物台上的物品处。 */
+    /** 粒子发射位置：默认是机器所在格（车床取前格床身所在格）。 */
     protected BlockPos getParticleSourcePos() {
-        return worldPosition.below();
+        return worldPosition;
     }
 
     /** 加工进行中生成类似 Create 石磨/搅拌器的输入物品碎屑粒子。 */
@@ -183,8 +183,8 @@ public abstract class TieredSingleBlockMachineBlockEntity extends KineticBlockEn
         BlockPos pos = getParticleSourcePos();
         ItemParticleOption data = new ItemParticleOption(ParticleTypes.ITEM, stack.copyWithCount(1));
         serverLevel.sendParticles(data,
-                pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5,
-                1, 0.28, 0.12, 0.28, 0.08);
+                pos.getX() + 0.5, pos.getY() + 1.02, pos.getZ() + 0.5,
+                1, 0.3, 0.04, 0.3, 0.06);
     }
 
     private TransportedItemStack withStack(TransportedItemStack template, ItemStack stack) {

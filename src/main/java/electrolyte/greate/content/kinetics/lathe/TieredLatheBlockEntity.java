@@ -44,7 +44,7 @@ public class TieredLatheBlockEntity extends TieredSingleBlockMachineBlockEntity 
     protected BlockPos getParticleSourcePos() {
         BlockState state = getBlockState();
         if (state.getBlock() instanceof TieredLatheBlock lathe && lathe.usesTwoBlockLayout()) {
-            return worldPosition.relative(state.getValue(TieredLatheBlock.HORIZONTAL_FACING)).below();
+            return worldPosition.relative(state.getValue(TieredLatheBlock.HORIZONTAL_FACING));
         }
         return super.getParticleSourcePos();
     }
