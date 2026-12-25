@@ -113,17 +113,24 @@ public abstract class TieredSingleBlockMachineBlockEntity extends KineticBlockEn
         }
 
         float rpm = Math.abs(getSpeed());
-        float minRpm = MachineTuning.effectiveMinRpm(getBlockState().getBlock(), machineTier, activeRecipe);
-        if (minRpm <= 0f || rpm <= 0f) {
+        float gateMinRpm = MachineTuning.effectiveMinRpm(getBlockState().getBlock(), machineTier, activeRecipe);
+        if (gateMinRpm <= 0f || rpm < gateMinRpm) {
             resetProgress();
             return ProcessingResult.PASS;
         }
-        progressTicks += rpm / minRpm;
+        // 启动门槛用 gateMinRpm；计时基准与机器档位解耦，只取配方显式 min_rpm（缺失回退方块门槛）
+        float timingMinRpm = MachineTuning.timingMinRpm(activeRecipe,
+                MachineTuning.blockMinRpm(getBlockState().getBlock(), machineTier));
+        double rate = Math.min(1_000_000.0, (double) rpm / timingMinRpm);
+        progressTicks += rate;
         if (level.getGameTime() % 2 == 0) {
             spawnProcessingParticles(item.stack);
         }
 
-        int duration = Math.max(1, activeRecipe.getProcessingDuration());
+        Integer configuredTime = MachineTuning.timeAtMinTicks(activeRecipe);
+        int duration = configuredTime != null && configuredTime > 0
+                ? configuredTime
+                : Math.max(1, activeRecipe.getProcessingDuration());
         if (progressTicks < duration) {
             if (level.getGameTime() % 10 == 0) {
                 syncProgress(false);
@@ -286,7 +293,10 @@ public abstract class TieredSingleBlockMachineBlockEntity extends KineticBlockEn
         tooltip.add(Component.literal(" Tier: T" + machineTier.projectTier() + " (threshold "
                 + MachineTuning.blockMinRpm(getBlockState().getBlock(), machineTier) + " RPM)"));
         if (!syncedRecipeId.isEmpty()) {
-            int duration = activeRecipe != null ? Math.max(1, activeRecipe.getProcessingDuration()) : 0;
+            Integer configuredTime = activeRecipe == null ? null : MachineTuning.timeAtMinTicks(activeRecipe);
+            int duration = configuredTime != null && configuredTime > 0
+                    ? configuredTime
+                    : (activeRecipe != null ? Math.max(1, activeRecipe.getProcessingDuration()) : 0);
             tooltip.add(Component.literal(" " + getRecipeLabel() + ": " + syncedProgressTicks + "/" + duration + "t"));
         }
         return true;
@@ -297,7 +307,10 @@ public abstract class TieredSingleBlockMachineBlockEntity extends KineticBlockEn
         super.write(tag, clientPacket);
         tag.putString("KmRecipe", activeRecipe == null ? "" : activeRecipe.getId().toString());
         tag.putDouble("KmProgress", progressTicks);
-        tag.putInt("KmDuration", activeRecipe == null ? 0 : activeRecipe.getProcessingDuration());
+        Integer configuredTime = activeRecipe == null ? null : MachineTuning.timeAtMinTicks(activeRecipe);
+        tag.putInt("KmDuration", configuredTime != null && configuredTime > 0
+                ? configuredTime
+                : (activeRecipe != null ? activeRecipe.getProcessingDuration() : 0));
     }
 
     @Override

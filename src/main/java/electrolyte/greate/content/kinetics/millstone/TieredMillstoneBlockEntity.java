@@ -10,7 +10,6 @@ import electrolyte.greate.foundation.recipe.TieredRecipeHelper;
 import electrolyte.greate.registry.ModRecipeTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -35,16 +34,18 @@ public class TieredMillstoneBlockEntity extends MillstoneBlockEntity implements 
     }
 
     /**
-     * ULS 基准 8 RPM：每 8 RPM 记 1 点进度。
-     * 低于配方等级对应的最低转速时返回 0，石磨完全不工作（不是按 8 RPM 硬算）。
+     * 统一转速公式的实际推进由 kmatter-patch 的 MixinMillstoneRecipeTime 接管；
+     * 这里保留无上限的线性实现，供其他调用方读取（不再使用 512 上限 / 位移）。
      */
     @Override
     public int getProcessingSpeed() {
         float speed = Math.abs(getSpeed());
-        int recipeTier = lastRecipe != null ? lastRecipe.getRecipeTier() : tier;
-        int minRpm = 8 << Math.max(0, recipeTier);
+        Float recipeMin = electrolyte.greate.foundation.recipe.MachineTuning.recipeMinRpm(lastRecipe);
+        float minRpm = recipeMin != null && recipeMin > 0f ? recipeMin : 8f;
         if (speed < minRpm) return 0;
-        return Mth.clamp((int) (speed / minRpm), 1, 512);
+        double value = speed / (double) minRpm;
+        if (value > 1_000_000.0) value = 1_000_000.0;
+        return (int) value;
     }
 
     public void setupRecipe() {

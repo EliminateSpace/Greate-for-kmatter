@@ -30,7 +30,7 @@ public final class MachineTuning {
     private MachineTuning() {
     }
 
-    public record RecipeParam(Float minRpm, Float stressPerRpm) {
+    public record RecipeParam(Float minRpm, Float stressPerRpm, Integer timeAtMinTicks) {
     }
 
     public static float blockMinRpm(Block block, MachineTier tier) {
@@ -63,6 +63,17 @@ public final class MachineTuning {
         return param == null ? null : param.stressPerRpm();
     }
 
+    public static Integer timeAtMinTicks(Recipe<?> recipe) {
+        RecipeParam param = recipeParam(recipe);
+        return param == null ? null : param.timeAtMinTicks();
+    }
+
+    /** 计时基准只取配方 min_rpm；缺失时回退到传入的方块门槛。 */
+    public static float timingMinRpm(Recipe<?> recipe, float fallback) {
+        Float recipeMin = recipeMinRpm(recipe);
+        return recipeMin != null && recipeMin > 0f ? recipeMin : fallback;
+    }
+
     private static RecipeParam recipeParam(Recipe<?> recipe) {
         if (recipe == null || recipe.getId() == null) {
             return null;
@@ -89,7 +100,13 @@ public final class MachineTuning {
         String rest = path.substring(idx + marker.length());
         int slash = rest.indexOf('/');
         if (slash > 0) {
-            return rest.substring(0, slash) + ":" + rest.substring(slash + 1);
+            String namespace = rest.substring(0, slash);
+            String recipePath = rest.substring(slash + 1);
+            // KubeJS/ResourceLocation 会给数字开头的路径补一个前导下划线
+            if (recipePath.length() > 1 && recipePath.charAt(0) == '_' && Character.isDigit(recipePath.charAt(1))) {
+                recipePath = recipePath.substring(1);
+            }
+            return namespace + ":" + recipePath;
         }
         return s;
     }
@@ -135,8 +152,9 @@ public final class MachineTuning {
                 JsonObject o = e.getValue().getAsJsonObject();
                 Float min = o.has("min_rpm") ? o.get("min_rpm").getAsFloat() : null;
                 Float stress = o.has("stress_per_rpm") ? o.get("stress_per_rpm").getAsFloat() : null;
-                if (min != null || stress != null) {
-                    values.put(e.getKey(), new RecipeParam(min, stress));
+                Integer time = o.has("time_at_min_ticks") ? o.get("time_at_min_ticks").getAsInt() : null;
+                if (min != null || stress != null || time != null) {
+                    values.put(e.getKey(), new RecipeParam(min, stress, time));
                 }
             }
         } catch (Exception ignored) {

@@ -47,6 +47,11 @@ public class TieredCrushingWheelControllerBlockEntity extends CrushingWheelContr
                         .and(TieredRecipeConditions.firstIngredientCountMatches(wrapper.getItem(0))));
     }
 
+    /** 供 kmatter-patch 统一转速公式读取当前配方参数。 */
+    public Optional<Recipe<?>> km$findCurrentRecipe() {
+        return findValidRecipe();
+    }
+
     public void applyValidRecipe() {
         Optional<Recipe<?>> recipe = findValidRecipe();
         List<ItemStack> list = new ArrayList<>();
